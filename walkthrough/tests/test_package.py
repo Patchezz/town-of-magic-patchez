@@ -25,3 +25,18 @@ def test_package_creates_dist_in_a_fresh_checkout(
 def test_expect_tag_must_match_the_version_file() -> None:
     assert package.main(["mclg", "--expect-tag", common.tag_name("mclg")]) == 0
     assert package.main(["mclg", "--expect-tag", "mclg/v0.0.1-r9"]) == 1
+
+
+def test_walkthrough_release_builds_the_smallest_pdf(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen: dict[str, object] = {}
+
+    def fake_build_all(out: Path, **kwargs: object) -> int:
+        seen.update(kwargs)
+        return 1  # stop before anything is written
+
+    monkeypatch.setattr(package, "build_all", fake_build_all)
+    with pytest.raises(SystemExit):
+        package.package("walkthrough")
+    assert seen.get("small_pdf") is True

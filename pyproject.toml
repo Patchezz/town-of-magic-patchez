@@ -18,7 +18,6 @@ dependencies = [
 
 [project.scripts]
 tom-build = "townofmagic.site.build_site:main"
-tom-contact-sheet = "townofmagic.site.contact_sheet:main"
 tom-pdf = "townofmagic.walkthrough.pdf:main"
 tom-update = "townofmagic.walkthrough.update:main"
 tom-extract = "townofmagic.walkthrough.extract:main"

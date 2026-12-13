@@ -29,10 +29,9 @@ class Check:
 
 
 UV = shutil.which("uv") or "uv"
-UVX = shutil.which("uvx") or "uvx"
 CHECKS: list[Check] = [
-    Check("ruff check", [UVX, "ruff", "check", "-q", "."]),
-    Check("ruff format", [UVX, "ruff", "format", "--check", "-q", "."]),
+    Check("ruff check", [UV, "run", "ruff", "check", "-q", "."]),
+    Check("ruff format", [UV, "run", "ruff", "format", "--check", "-q", "."]),
     Check("mypy --strict", [UV, "run", "mypy"]),
     Check("pyrefly", [UV, "run", "pyrefly", "check"]),
     Check("pytest", [UV, "run", "pytest", "-q"]),

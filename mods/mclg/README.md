@@ -3,6 +3,12 @@
 "More Celica, Less Grinding" (MCLG), original mod by **Fantasmic** ([original thread](https://f95zone.to/threads/town-of-magic-more-celica-less-grinding-mod-0-77-002b-deimus.139846/)). Ported to 0.77.5 as a patch file by **Patchez**.
 Game by **Deimus**. See [../../CREDITS.md](../../CREDITS.md).
 
+## Compatibility
+
+Designed and tested only for Town of Magic **0.77.5** on a **clean** game, and for this mod
+alone. Other mods that change the same enemies, items, or the daily reset may conflict; no
+combination with other mods has been tested.
+
 ## Install
 
 1. Use a clean Town of Magic **0.77.5** (remove any older full-copy MCLG files from `game/`).
@@ -38,7 +44,7 @@ Two tiers, both in `mods/mclg/tests/`. The expected values are the committed che
 `tests/fixtures/game-0.77.5-targets.json` (facts only: object, attribute, original value,
 expected value).
 
-1. **Static** (no game): `uv run pytest mods` or `uv run python -m townofmagic.mclg.verify_patch`.
+1. **Static** (no game): `uv run pytest mods`.
    Parses the patch, checks every snapshot target is set to the expected value and that the
    patch touches nothing that is not in the snapshot.
 2. **Game** (local only, `-m game`): copies the clean game to a temp folder, adds the mod and

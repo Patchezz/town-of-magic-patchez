@@ -15,11 +15,12 @@ The site's "Highlight changes since" switch diffs the current data against these
 import argparse
 import ast
 import datetime
+import math
 import re
 import sys
 from collections import defaultdict
 from pathlib import Path
-lazy from collections.abc import Iterable
+lazy from collections.abc import Iterator
 
 from townofmagic.paths import GENERATED
 from townofmagic.walkthrough import scripts, yamlio
@@ -206,6 +207,21 @@ def collect_affinity_caps(src: Path) -> list[Obj]:
 # ---------------------------------------------------------------------------
 
 
+def _source(o: Obj) -> str:
+    """Where a game object is defined: `file:line`."""
+    return f"{o.get('_file')}:{o.get('_line')}"
+
+
+def _of_class(objects: dict[str, Obj], cls: str) -> Iterator[tuple[str, Obj]]:
+    """The (id, object) pairs of one Ren'Py class (Item, Enemy, Formula, ...)."""
+    return ((k, o) for k, o in objects.items() if o.get("_class") == cls)
+
+
+def _strings(values: object) -> list[str]:
+    """The str members of a game list (property lists may hold other nodes)."""
+    return [v for v in values if isinstance(v, str)] if isinstance(values, list) else []
+
+
 def _extra(o: Obj) -> Obj:
     """The `extra` dict of a game object (empty when it has none)."""
     extra = o.get("extra")
@@ -218,9 +234,7 @@ def _clean(d: Obj) -> Obj:
 
 def shape_items(objects: dict[str, Obj]) -> dict[str, Obj]:
     items: dict[str, Obj] = {}
-    for k, o in objects.items():
-        if o.get("_class") != "Item":
-            continue
+    for k, o in _of_class(objects, "Item"):
         props = o.get("properties") or []
         name = o.get("name")
         mv = move_dict(o.get("move")) if o.get("move") else None
@@ -242,9 +256,9 @@ def shape_items(objects: dict[str, Obj]) -> dict[str, Obj]:
             else None,
             "cost": o.get("cost"),
             "rarity": o.get("rarity"),
-            "properties": [p for p in props if isinstance(p, str)],
+            "properties": _strings(props),
             "image": o.get("image"),
-            "source": f"{o.get('_file')}:{o.get('_line')}",
+            "source": _source(o),
         }
         if "hidden" in props:
             it["hidden"] = True
@@ -293,7 +307,7 @@ def shape_locations(
     locs: dict[str, Obj] = {}
     worlds: dict[str, Obj] = {}
     for k, o in objects.items():
-        source = f"{o.get('_file')}:{o.get('_line')}"
+        source = _source(o)
         if o.get("_class") == "World":
             worlds[k] = {
                 "id": k,
@@ -310,7 +324,7 @@ def shape_locations(
             "name": o.get("name"),
             "world": ref(o.get("world")),
             "order": o.get("order"),
-            "properties": [p for p in props if isinstance(p, str)],
+            "properties": _strings(props),
             "explorable": "explorable" in props,
             "open_hours": list(o["time_active"])
             if isinstance(o.get("time_active"), list)
@@ -353,10 +367,8 @@ def shape_enemies(
         for enemy_id in v["enemies"]:
             found_at[enemy_id].append(loc)
     out: dict[str, Obj] = {}
-    for k, o in objects.items():
-        if o.get("_class") != "Enemy":
-            continue
-        props = [p for p in (o.get("properties") or []) if isinstance(p, str)]
+    for k, o in _of_class(objects, "Enemy"):
+        props = _strings(o.get("properties"))
         elements = [p for p in props if p in ELEMENTS]
         attacks = [a for m in (o.get("moves") or []) if (a := attack(m))]
         extra = _extra(o)
@@ -375,29 +387,20 @@ def shape_enemies(
             "found_at": sorted(found_at.get(k, [])),
             "original_name": extra.get("original_name"),
             "attacks": attacks,
-            "source": f"{o.get('_file')}:{o.get('_line')}",
+            "source": _source(o),
         }
         if elements:
             e["damage_taken"] = {
-                a: round(_product(element_table[a][d] for d in elements), 3)
+                a: round(math.prod(element_table[a][d] for d in elements), 3)
                 for a in ELEMENTS
             }
         out[k] = _clean(e)
     return out
 
 
-def _product(values: Iterable[float]) -> float:
-    m = 1.0
-    for v in values:
-        m *= v
-    return m
-
-
 def shape_formulas(objects: dict[str, Obj]) -> dict[str, Obj]:
     out: dict[str, Obj] = {}
-    for k, o in objects.items():
-        if o.get("_class") != "Formula":
-            continue
+    for k, o in _of_class(objects, "Formula"):
         ings = [
             {"item": ref(x[0]), "qty": x[1] if len(x) > 1 else 1}
             for x in o.get("ingredients") or []
@@ -409,22 +412,20 @@ def shape_formulas(objects: dict[str, Obj]) -> dict[str, Obj]:
             "ingredients": ings,
             "alchemy_level": o.get("level"),
             "properties": o.get("properties"),
-            "source": f"{o.get('_file')}:{o.get('_line')}",
+            "source": _source(o),
         }
     return out
 
 
 def shape_statuses(objects: dict[str, Obj]) -> dict[str, Obj]:
     out: dict[str, Obj] = {}
-    for k, o in objects.items():
-        if o.get("_class") != "Status":
-            continue
+    for k, o in _of_class(objects, "Status"):
         s = {
             "id": k,
             "name": o.get("name"),
             "description": strip_tags(o.get("bookdesc") or o.get("desc") or None),
             "properties": o.get("properties"),
-            "source": f"{o.get('_file')}:{o.get('_line')}",
+            "source": _source(o),
         }
         out[k] = {kk: vv for kk, vv in s.items() if vv not in (None, "", [])}
     return out
@@ -436,25 +437,22 @@ def shape_attributes(objects: dict[str, Obj]) -> dict[str, Obj]:
             "id": k,
             "name": o.get("name"),
             "max": o.get("max_value"),
-            "source": f"{o.get('_file')}:{o.get('_line')}",
+            "source": _source(o),
         }
-        for k, o in objects.items()
-        if o.get("_class") == "Attribute"
+        for k, o in _of_class(objects, "Attribute")
     }
 
 
 def shape_pins(objects: dict[str, Obj]) -> dict[str, Obj]:
     out: dict[str, Obj] = {}
-    for k, o in objects.items():
-        if o.get("_class") != "Pin":
-            continue
+    for k, o in _of_class(objects, "Pin"):
         d = {
             kk: (strip_tags(vv) if isinstance(vv, str) else vv)
             for kk, vv in o.items()
             if not kk.startswith("_") and isinstance(vv, str | int | float)
         }
         d["id"] = k
-        d["source"] = f"{o.get('_file')}:{o.get('_line')}"
+        d["source"] = _source(o)
         out[k] = d
     return out
 

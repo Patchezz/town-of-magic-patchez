@@ -16,7 +16,7 @@ from townofmagic.walkthrough import yamlio
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from townofmagic.walkthrough.book import Book
+    from townofmagic.walkthrough.book_core import BookCore
     from townofmagic.walkthrough.models import Obj
 
 TIER_NAMES = {
@@ -62,7 +62,7 @@ def _is_plumbing(cond: str) -> bool:
 
 
 class ItemSources:
-    def __init__(self, book: Book, extra: Path | None = None) -> None:
+    def __init__(self, book: BookCore, extra: Path | None = None) -> None:
         self.book = book
         self.extra: Obj = {}
         if extra and extra.is_file():

@@ -1,4 +1,4 @@
-"""Minimal stub of the parts of PyMuPDF that this project uses (it ships no types)."""
+"""Minimal stub of the parts of PyMuPDF that this project uses (its own inline types are too loose for mypy --strict)."""
 
 from collections.abc import Iterator
 from os import PathLike

@@ -5,9 +5,8 @@ The guide is written as YAML files and built into a website that looks like the 
 chapters, pictures, drop lists and relationship walkthroughs. Everything links to everything else.
 
 Build with `uv run tom-build` from the repository root, then open **`public/index.html`**
-in a browser. `public/print.html` holds the whole guide on one page.
-To get a PDF, open that page and use your browser's Print → Save as PDF, or run
-`uv run tom-pdf` (needs `uv run playwright install chromium`); `tom-build` already builds it into `public/` unless you pass `--no-pdf`.
+in a browser. The build also writes the A4 PDF into `public/` (pass `--no-pdf` to skip it;
+it needs `uv run playwright install chromium`). `uv run tom-pdf` rebuilds only the PDF.
 
 ## Folder layout
 

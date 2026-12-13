@@ -146,7 +146,8 @@ def package(component: str, *, with_pdf: bool = True) -> list[Path]:
     elif component == "walkthrough":
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp) / "public"
-            if build_all(site, with_pdf=with_pdf) != 0:
+            # a release download: the smallest PDF (f95's 10 MB limit), however slow
+            if build_all(site, with_pdf=with_pdf, small_pdf=True) != 0:
                 sys.exit("site build failed")
             if with_pdf:
                 pdf = out.with_suffix(".pdf")

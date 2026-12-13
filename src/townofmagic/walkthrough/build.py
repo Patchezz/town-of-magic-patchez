@@ -33,13 +33,8 @@ from markupsafe import Markup
 
 from townofmagic.release import common
 from townofmagic.site.images import Picture, convert_all
-from townofmagic.walkthrough.book import (
-    BASELINE_VERSION,
-    HIDDEN_ITEMS,
-    PAGE,
-    TIER_ICONS,
-    Book,
-)
+from townofmagic.walkthrough.book import BASELINE_VERSION, TIER_ICONS, Book
+from townofmagic.walkthrough.book_core import HIDDEN_ITEMS, PAGE
 from townofmagic.walkthrough.changes import version_key as changes_version_key
 from townofmagic.walkthrough.sources import TIER_NAMES
 
