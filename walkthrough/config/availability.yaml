@@ -1,0 +1,366 @@
+note: Facts found in the 0.77.5 code; see docs/RESEARCH.md. `unverified` means the code does not settle
+  it.
+achievements:
+  ach_win_1_battle:
+    status: always
+    why: A counter or level that only goes up; an earned achievement is never taken back.
+  ach_win_500_battles:
+    status: always
+    why: A counter or level that only goes up; an earned achievement is never taken back.
+  ach_win_1000_battles:
+    status: always
+    why: A counter or level that only goes up; an earned achievement is never taken back.
+  ach_junior_alchemist:
+    status: always
+    why: A counter or level that only goes up; an earned achievement is never taken back.
+  ach_intermediate_alchemist:
+    status: always
+    why: A counter or level that only goes up; an earned achievement is never taken back.
+  ach_advanced_alchemist:
+    status: always
+    why: A counter or level that only goes up; an earned achievement is never taken back.
+  ach_mating_season:
+    status: always
+    why: Any lewd attack raises Lewdness; nothing can prevent it.
+  ach_slime_boss_beater:
+    status: always
+    why: The lake opens when you beat the Giant Slime, which every route needs.
+  ach_junior_fuser:
+    status: always
+    why: Morden's Lab fusions are always available.
+  ach_tailored_clothes:
+    status: always
+    why: The tailor's items can always be ordered.
+  ach_auct_ion_time:
+    status: always
+    why: The auction is repeated; winning any item counts.
+  ach_magic_hourglass:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_magic_mirror:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_crystal_fortune:
+    status: always
+    why: Needs a story stage of that character; stages only go up, and the code has no branch that skips
+      or closes it.
+  ach_magic_lamp:
+    status: always
+    why: Needs a story stage of that character; stages only go up, and the code has no branch that skips
+      or closes it.
+  ach_cursed_chest:
+    status: always
+    why: Mimic chests can be fought again and again.
+  ach_nel_s_toy:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_faylen_s_toy:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_my_body_now_:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_nel_s_body:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_milky_magic:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_slime_mount:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_possessive_personality:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_full_sized_fairy:
+    status: always
+    why: Needs a story stage of that character; stages only go up, and the code has no branch that skips
+      or closes it.
+  ach_mistress_s_setback:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_mistress_s_punishment:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_mistress_s_violet:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_mistress_s_slime_suit:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_capt__ceres_s_stumble:
+    status: always
+    why: Needs a boss win; a lost fight can be retried (a defeat reloads your save).
+  ach_penelope_s_body_adventure:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_valen_vanquished:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_elize_s_bodylicious:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_elize_s_firm_grip:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_genie_s_magic_makeover:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_faylen_s_shelf_discovery_book:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_faylen_s_meditation_therapy:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_bellona_s_bummer:
+    status: always
+    why: Needs a boss win; a lost fight can be retried (a defeat reloads your save).
+  ach_elith_s_loss:
+    status: always
+    why: You get Cephrina's eye the first time you beat Elith, or you beat her a second time; a fight
+      can be repeated.
+  ach_glace_s_disgrace:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_celestian_glace:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_time_stoping_fingers:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_pissed_panties:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_sylvia_s_spectral_style:
+    status: always
+    why: Needs a story stage of that character; stages only go up, and the code has no branch that skips
+      or closes it.
+  ach_sylvia_s_second_self:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_hot_springs_haven:
+    status: always
+    why: Visiting the hot springs once is enough.
+  ach_smooth_shower_intruder:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_spirit_vessel_paper:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_mirror_match:
+    status: always
+    why: Needs a story stage of that character; stages only go up, and the code has no branch that skips
+      or closes it.
+  ach_celestian_awakening:
+    status: always
+    why: Needs a story stage of that character; stages only go up, and the code has no branch that skips
+      or closes it.
+  ach_the_mindflayer__part_i:
+    status: always
+    why: Needs a story stage of that character; stages only go up, and the code has no branch that skips
+      or closes it.
+  ach_the_mindflayer__part_ii:
+    status: always
+    why: Needs a boss win; a lost fight can be retried (a defeat reloads your save).
+  ach_evil_unmasked:
+    status: always
+    why: Needs a story stage of that character; stages only go up, and the code has no branch that skips
+      or closes it.
+  ach_hat_handled:
+    status: always
+    why: Needs a story stage of that character; stages only go up, and the code has no branch that skips
+      or closes it.
+  ach_celestian_velvetia:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_velvet_touch:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_busted_out:
+    status: always
+    why: Needs a story stage of that character; stages only go up, and the code has no branch that skips
+      or closes it.
+  ach_booted_out:
+    status: always
+    why: Needs a story stage of that character; stages only go up, and the code has no branch that skips
+      or closes it.
+  ach_celestian_noxtar:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_lilith_s_loot:
+    status: unverified
+    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
+      traced to the end.
+  ach_orchid_s_favorite_joyride:
+    status: always
+    why: Counts once the Shade story reaches its third stage or the chateau is opened; neither can be
+      lost.
+  ach_amber_s_favorite_joyride:
+    status: always
+    why: Counts once the Shade story reaches its third stage or the chateau is opened; neither can be
+      lost.
+  ach_jade_s_favorite_joyride:
+    status: always
+    why: Counts once the Shade story reaches its third stage or the chateau is opened; neither can be
+      lost.
+  ach_defeat_wrath:
+    status: always
+    why: Needs a boss win; a lost fight can be retried (a defeat reloads your save).
+  ach_defeat_gluttony:
+    status: always
+    why: Needs a boss win; a lost fight can be retried (a defeat reloads your save).
+  ach_defeat_lust:
+    status: always
+    why: Needs a boss win; a lost fight can be retried (a defeat reloads your save).
+  ach_defeat_pride:
+    status: always
+    why: Needs a boss win; a lost fight can be retried (a defeat reloads your save).
+  ach_defeat_greed:
+    status: always
+    why: Needs a boss win; a lost fight can be retried (a defeat reloads your save).
+  ach_defeat_sloth:
+    status: always
+    why: Needs a boss win; a lost fight can be retried (a defeat reloads your save).
+  ach_defeat_envy:
+    status: always
+    why: Needs a boss win; a lost fight can be retried (a defeat reloads your save).
+scenes:
+- id: evie_thief
+  title: Evie's stolen spellbook (Jack and Joanna at the East Gate)
+  status: exclusive
+  link: e_evie
+  why: 'Two exclusive choices in one scene: "Let them go" or "This book looks suspicious". The second
+    raises Evie''s bond and she hands over the book later; the first leaves a blank copy at the Pawn Shop
+    that you bring to her instead. You can get the spellbook either way.'
+- id: events_bert_asks_celica_masquerade
+  title: Bert asks Celica to the masquerade
+  status: unverified
+  link: null
+  why: Only plays with the Cornel, Avalloc and Edgar stories at matching exact stages; another storyline
+    might move that stage on first. Not traced to the end.
+- id: events_celica_demonenvy_encounter
+  title: The first Envy encounter
+  status: unverified
+  link: null
+  why: Only plays with the Envy story at stage 2 exactly; another storyline might move that stage on first.
+    Not traced to the end.
+- id: events_search_for_fairy_village
+  title: The search for the fairy village
+  status: unverified
+  link: null
+  why: Only plays with Kimiko's story at stage 1 exactly; another storyline might move that stage on first.
+    Not traced to the end.
+- id: events_ghosttraining_puppet_meets_faylen
+  title: Nel's training meets Faylen
+  status: unverified
+  link: null
+  why: Only plays with Faylen's story at stage 2 exactly; another storyline might move that stage on first.
+    Not traced to the end.
+- id: events_guild_seaside_enable
+  title: The guild opens the seaside
+  status: unverified
+  link: null
+  why: Only plays with Nel's story at stage 2 exactly; another storyline might move that stage on first.
+    Not traced to the end.
+- id: events_icearmor_fight
+  title: The fight with Glace
+  status: unverified
+  link: null
+  why: Only plays with Glace's story at stage 2 exactly; another storyline might move that stage on first.
+    Not traced to the end.
+- id: events_joanna_reveals_real_sword
+  title: Joanna reveals the real sword
+  status: unverified
+  link: null
+  why: Only plays with Valen's and Liam's stories at exact stages; another storyline might move that stage
+    on first. Not traced to the end.
+- id: events_lilith_finds_her_treasure
+  title: Lilith finds her treasure
+  status: unverified
+  link: null
+  why: Only plays with the Lust demon story at stage 3 exactly; another storyline might move that stage
+    on first. Not traced to the end.
+- id: events_lilith_search_for_fairyvillage
+  title: Lilith at the fairy village
+  status: unverified
+  link: null
+  why: Only plays with Lily's story at stage 8 exactly; another storyline might move that stage on first.
+    Not traced to the end.
+- id: events_miriam_battle_in_misty_marsh
+  title: Miriam in the Misty Marsh
+  status: unverified
+  link: null
+  why: Only plays with Selena's story at stage 9 exactly; another storyline might move that stage on first.
+    Not traced to the end.
+- id: events_phantompirate_first_talk
+  title: The phantom pirates' first talk
+  status: unverified
+  link: null
+  why: Only plays with Joanna's story at stage 1 exactly; another storyline might move that stage on first.
+    Not traced to the end.
+- id: events_phantompirate_offers_her_bed
+  title: The phantom pirate offers her bed
+  status: unverified
+  link: null
+  why: Only plays with Elize's story at stage 2 exactly; another storyline might move that stage on first.
+    Not traced to the end.
+- id: events_valen_becomes_a_hero_pirate
+  title: Valen becomes a hero pirate
+  status: unverified
+  link: null
+  why: Only plays with Liam's story at stage 8 exactly; another storyline might move that stage on first.
+    Not traced to the end.
+- id: events_slimegirl_fargrim_found_miragetemple
+  title: Fargrim found at the Mirage Temple
+  status: unverified
+  link: null
+  why: Only plays with Violet's story at stage 13 exactly; another storyline might move that stage on
+    first. Not traced to the end.
+- id: events_violet_gets_a_lighthouse
+  title: Violet gets a lighthouse
+  status: unverified
+  link: null
+  why: Only plays with Fargrim's story at stage 10 exactly; another storyline might move that stage on
+    first. Not traced to the end.
+- id: events_trixi_first_meet
+  title: Meeting Trixi
+  status: unverified
+  link: null
+  why: Only plays with the Envy story at stage 3 exactly; another storyline might move that stage on first.
+    Not traced to the end.
+- id: events_sabreshade_first_meet
+  title: The first Sabre Shade meeting
+  status: unverified
+  link: null
+  why: Only plays with the Shade story below stage 3; another storyline might move that stage on first.
+    Not traced to the end.

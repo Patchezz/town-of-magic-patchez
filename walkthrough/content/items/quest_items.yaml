@@ -1,0 +1,449 @@
+# Quest items - shadow's PDF pages 30-33, checked against the 0.77.5 code,
+# plus every Key item added since 0.67.
+id: quest_items
+chapter: items
+order: 60
+title: Quest items
+blocks:
+  - text: |
+      Here will be listed all the key items, either to unlock doors, give to other NPCs or
+      enable functions in the game, etc. Crafting materials (elemental stones, threads,
+      silks…) are in [[dropped_items]].
+
+  - heading: Town and early game
+    items:
+      - item: i_housekey
+        text: >-
+          Found in [[l_plaza|Agranor central plaza]] after you met [[e_selena|Selena]] and return
+          there. You give this item to Selena in the [[l_library|library]]; it unlocks
+          [[l_witchhome|Selena's house]] as a travel location and she gives you the
+          [[i_silver_allure_pendant]].
+      - item: i_small_wallet
+        text: >-
+          Lets you carry 300 coins. It can be bought in the [[l_pawnshop|Pawn Shop]] (Southern
+          District) on the first day. After Morden has introduced you to fusions, the
+          [[i_normal_wallet]] (500 coins) is sold there too, if you carry more than 100 coins.
+      - item: i_big_wallet
+        since: "0.77"
+        text: >-
+          The bigger wallets are made at [[l_lab|Morden's Lab]] by fusing a wallet with a
+          decorative stone: Wallet + [[i_turquoisestone]] = Big Wallet (1000 coins),
+          Big Wallet + [[i_rubystone]] = [[i_huge_wallet]] (3000 coins), Huge Wallet +
+          [[i_topazstone]] = [[i_enormous_wallet]] (5000 coins). Where to get the stones is in
+          [[dropped_items]].
+      - item: i_wait_hourglass
+        text: >-
+          It's a key item; it will let you pass the time, either by selecting the object or
+          using the shortcut below the stamina bar. Bought in the [[l_pawnshop|Pawn Shop]]
+          (Southern District) for 200 coins.
+      - item: i_book_alchemy
+        text: >-
+          Will enable the alchemy function in the game; you can buy more recipes for new
+          potions. Sold in [[l_alchemyshop|The alchemy and technique shop]] (10 coins).
+      - item: i_book_autoalchemy
+        text: >-
+          Enables autocraft of the potions of your choice, to always have at least one, so long
+          as you have the ingredients. Sold in [[l_alchemyshop|The alchemy and technique shop]]
+          once your Alchemy is 5 or higher.
+      - item: i_book_equipzoom
+        text: >-
+          Enables the zoom in the equipment menu, to zoom on Celica's model. Sold in
+          [[l_alchemyshop|The alchemy and technique shop]] from day 8.
+      - item: i_book_equipunder
+        text: >-
+          Enables showing Celica's underwear in the equipment menu. Sold in
+          [[l_alchemyshop|The alchemy and technique shop]] once clothes can be changed.
+      - item: i_book_f_antipoison_potion_1
+        name: Alchemy Formula Book
+        text: >-
+          There are multiple versions of it; each teaches you to make the resist potion linked to
+          the book (anti-poison, anti-paralysis, anti-sleep, anti-confusion, and one for
+          [[i_alchemite_2]]). Sold in [[l_alchemyshop|The alchemy and technique shop]].
+      - item: i_book_intermediatealchemy
+        since: "0.77"
+        text: >-
+          Raises the Alchemy limit. Sold in [[l_alchemyshop|The alchemy and technique shop]]
+          once your Alchemy reaches 10. The [[i_book_advancedalchemy]] is sold in the
+          [[l_elethshop|Eleth General Shop]] once your Alchemy reaches 55.
+      - item: i_book_partyenable
+        since: "0.77"
+        text: >-
+          Enables the party screen. Sold in [[l_alchemyshop|The alchemy and technique shop]] after
+          you have learned alchemy. Once you have it, the [[i_book_bondlinks]] and
+          [[i_book_bodyproficiency]] books (party screen tabs) appear there too.
+      - item: i_book_shrinebodyratio
+        since: "0.77"
+        text: >-
+          Enables Body Ratios at the [[l_onsenshrine|Mystic Fox Shrine]]. Sold by the
+          [[l_wagonshop|Wandering Wagon of Wonders]] once two bodies are registered at the shrine
+          and you have the Body Proficiency book.
+      - item: i_book_abilityreset
+        text: >-
+          A book you get at the [[l_pawnshop|pawn shop]]; just like its name says it will reset
+          all your allocated points for your spells, so you can distribute them again. It
+          appears once Celica knows ten spells, and only three are ever sold.
+      - item: i_lightcrystal
+        text: >-
+          One of the items required to fuse the [[i_lantern]] in [[l_lab|Morden's Lab]]. Sold
+          in [[l_alchemyshop|The alchemy and technique shop]] after the forest boss.
+      - item: i_lanternempty
+        text: >-
+          The other item required to fuse the [[i_lantern]] in [[l_lab|Morden's Lab]], found in
+          a gold chest in the [[l_palmtree|Palmtree Spot]].
+      - item: i_cupbeer
+        text: >-
+          Bought from the barkeeper in the [[l_tavern|Tavern]] for 5 coins (you get the first
+          one in the guild when [[e_bert|Bert]] has his first drink). You can only have one cup
+          at a time: give the beer to Bert (he drinks only one a day) and return the
+          [[i_cupempty]] to the barkeeper before ordering another.
+      - item: i_cupempty
+        since: "0.77"
+        text: >-
+          What's left after Bert drinks his beer. Return it to the barkeeper in the
+          [[l_tavern|Tavern]] so you can order another beer.
+
+  - heading: Story and relationship items
+    items:
+      - item: i_stoneslab
+        text: >-
+          You get this item from [[e_morden|Morden]] when you encounter him in the
+          [[l_plaza|plaza]]. This item is used at the [[l_fishermandock|fisherman]] to 'repair'
+          his chair. Later you need it back to read the inscribed wall of the
+          [[l_miragetemple|Mirage Temple]] (see [[i_indestructiblebread]]).
+      - item: i_bluefish
+        since: "0.77"
+        text: >-
+          The fisherman gives you a fish for the stone slab. Give it to the black cat in the
+          [[l_plaza|plaza]] (it appears once you are level 8 or higher and a day after meeting
+          Morden); in exchange you get the [[i_funnyshoe]].
+      - item: i_funnyshoe
+        since: "0.77"
+        text: >-
+          The shoe Phineas the toymaker is missing. Bring it to the
+          [[l_toystore|Magical Toy Wonderland]] and he gives you the [[i_crystalball]].
+      - item: i_crystalball
+        since: "0.77"
+        text: >-
+          Give it to the [[l_fortuneteller|fortune teller]] when she needs a crystal ball; she
+          gives you the [[i_magicbeans]].
+      - item: i_magicbeans
+        text: >-
+          This is a key item; it's used during the Fetch quest to make a climbing plant at
+          [[l_willowsend|Willow's End]].
+      - item: i_honeyjar
+        text: >-
+          This is a key item. After getting to Bellona's place during the Fetch quest, you need
+          to defeat [[e_bellona|Bellona]] to get this item. Give it to [[e_mirania|Mirania]] at
+          the [[l_miragetempleentrance|Mirage Temple]] when she asks for something sweet.
+      - item: i_forklockpick
+        since: "0.77"
+        text: >-
+          To get the stone slab back, ask [[e_fargrim|Fargrim]] about the Mirage Temple's
+          inscription (you must own Violet's slime suit). He lends you his special lockpick,
+          which is actually a fork. Give it to [[e_everard|Everard]] at
+          [[l_auction|Giltlock's Auction House]]; he rewards you with the [[i_rockcandy]].
+      - item: i_rockcandy
+        since: "0.77"
+        text: >-
+          Give it to [[e_margarilda|Margarilda]] at the [[l_bakery|Sweetway Bakery]] (you must
+          have visited her before). She gives you the [[i_indestructiblebread]].
+      - item: i_indestructiblebread
+        since: "0.77"
+        text: >-
+          Give it to the fisherman at the [[l_fishermandock|Fisherman's Dock]] as a new seat
+          and he returns the [[i_stoneslab]]. Use the slab on the inscribed wall of the Mirage
+          Temple to find the [[i_magiclamp]].
+      - item: i_fairydust
+        text: >-
+          This is one of the quest items for the puppet to become available, gained from trading
+          a [[i_plumberry]] to the [[e_fairy|fairy]] in the [[l_fairytree|Fairy tree]].
+      - item: i_cavekey
+        text: >-
+          A Stone Emblem. You get it by trading the Fairy dust to Phineas in the
+          [[l_toystore|Magical Toy Wonderland]]. Insert it in the slot in the
+          [[l_cave|Dimore Cave]] (after winning 3 battles there) to unlock the
+          [[l_magmamounds|Magma Mounds]] location.
+      - item: i_keepkey
+        since: "0.77"
+        text: >-
+          Shadow's "Forsaken Emblem" (in game it's also called Stone Emblem). After you have met
+          Liam, talk to the maid at [[l_mansion|Gergant's Mansion]]: the Count left it for you.
+          It opens the door of the [[l_keep|Forsaken Keep]].
+      - item: i_spirit_stone
+        text: >-
+          With this stone you can see ghosts ([[e_ghost|Nel]] and the pirate girl); it will also
+          help you to possess [[e_faylen|Faylen]] in the future. Bought in the
+          [[l_pawnshop|pawn shop]] (it's an equipment item).
+      - item: i_darkorb
+        since: "0.77"
+        text: >-
+          A required material to make the demonic bra/panties and the succubus set in the
+          [[l_tailorshop|tailor shop]]. You get it by letting [[e_slimegirl|Violet]] have her way
+          with you (losing to her) the first 2 times. Later, [[e_selena|Selena]] can bring you
+          up to 3 more when she visits you in the dream world.
+      - item: i_spellbook_cleanse_dummy
+        since: "0.77"
+        text: >-
+          Evie's spellbook. If you let the thieves at the [[l_eastgate|main gate]] go, it ends up
+          in the [[l_pawnshop|Pawn Shop]] for 300 coins; buy it and return it to
+          [[e_evie|Evie]] at her home to get your own [[i_spellbook_cleanse]]. If you tell them
+          the book looks suspicious instead, Evie gets it back on the spot.
+      - item: i_selenamemento
+        text: >-
+          You get this item from the puppet ([[e_puppet|Candy]]) during Selena's second event,
+          "get her Memento back" (ask her if she found anything else in the crates). Giving it
+          back to [[e_selena|Selena]] will give you the [[i_spellbook_charm|charm book]].
+      - item: i_fusionbook
+        text: >-
+          After the event of retrieving Selena's memento, a dwarf (Silgri) will appear in the
+          [[l_library|library]]. Talk with him, then go to the toy maker and ask
+          [[e_godrin|Godrin]] to get it; after that return to the library with the book in hand.
+      - item: i_succubus_ring
+        since: "0.77"
+        text: >-
+          After you have returned Selena's memento, met the black cat in the plaza and the Order
+          of Mages has visited the guild (wait 2 more days), go to [[l_witchhome|Selena's home]]:
+          the cat leaves this ring on the floor. This event also opens the Old Harbor. It's an
+          equipment item (see [[equipment]]).
+      - item: i_dildo
+        since: "0.77"
+        text: >-
+          A gift from [[e_ghost|Nel]] the first time she visits your home (her bond bar full at
+          1.9). In battle, with enough Lewdness (30 or more), Celica can use it on herself.
+      - item: i_talk_stone
+        since: "0.77"
+        text: >-
+          The [[e_demoness|demoness]] gives it to you when you ask her to give Violet back. With
+          it she can speak to you wherever you are; it starts the demon egg quest.
+      - item: i_sleepvial
+        text: >-
+          During the event of the demoness to retrieve the demonic egg she will give you this
+          item to make Bert go to sleep. You have to fuse it with a [[i_cupbeer]] at
+          [[l_lab|Morden's Lab]].
+      - item: i_cupbeersleep
+        text: >-
+          You make this beer by fusing a beer with the sleep vial. You have to give it to
+          [[e_bert|Bert]] to retrieve the demonic egg; if you already gave Bert a beer that day,
+          you have to wait a day.
+      - item: i_demonegg_alpha
+        text: >-
+          You will get this item while doing the demoness relationship events: you need to steal
+          it from Captain Edgar's office in the guild HQ while Bert sleeps, then bring it to
+          the demoness.
+      - item: i_celestianruinkey
+        text: >-
+          You get this item from [[e_faylen|Faylen]] during the event in the
+          [[l_eleth|Eleth elven enclave]] when you finally enter the elves' home. You use this
+          item in the [[l_desertruins|Celestian ruins]] to make the
+          [[l_pyramid|Ancient Pyramid]] location appear.
+      - item: i_dwarfcrest
+        text: >-
+          Once you have reached the [[l_dwarfcitydoor|Dirn Kibhar Entrance]], you need to attend
+          another masquerade of the Count; you will meet the dwarf king, who will give you this
+          item. Now go show it to the guard at the Dirn Kibhar entrance to unlock the city and
+          the mine.
+      - item: i_magicmirror
+        text: >-
+          With this mirror, when you are about to change locations or in the item menu, you can
+          select one of the different key locations to get teleported there. You get this item
+          in the [[l_deserttowntreasurecave|Treasure Cave]], your second visit. Used after
+          midnight it also takes you to Capt. Ceres's ship.
+      - item: i_inferno_globe
+        since: "0.77"
+        text: >-
+          With this you can melt frozen doors. You obtain it in the
+          [[l_liontemple|Lion's Temple]] after meeting the dwarf king. Give it to the dwarf
+          guarding the [[l_dwarfcitysnowdoor|Dirn Kibhar Northern Gate]] to open the way to the
+          Snowy Haven. Later, after Glace and Nel's past is revealed, a second globe appears in
+          the Lion's Temple; you need it to open the [[l_icecavedoor|Glacial Grotto]] (see
+          [[e_icearmor|Glace]]).
+      - item: i_mindflayer_ring
+        text: >-
+          This is an equipment; wear it in the [[l_mistymarsh|Misty Marsh]] for a chance of one of the
+          enemies to turn white and continue with the mission to obtain the Dark Nova spell.
+          You obtain this item by defeating the warden as Faylen in the Darkgate prison.
+      - item: i_cephrinaeye
+        since: "0.77"
+        text: >-
+          This is an item to use; it summons Cephrina to your location. You can talk to her, ask
+          her to take you to [[e_elith|Elith]] or fight her; defeating her gives 150 coins, XP and
+          SP (she no longer drops lustians, those now only come from [[mimic_chests|Mimic
+          chests]]). You get this item by defeating Elith the first time.
+
+  - heading: Summoning and transformation items
+    since: "0.77"
+    items:
+      - item: i_magiclamp
+        since: "0.77"
+        text: >-
+          Found when you use the [[i_stoneslab]] on the inscribed wall of the
+          [[l_miragetemple|Mirage Temple]]. It contains the [[e_genie|Genie]]; use it to call her.
+      - item: i_topiegg
+        since: "0.77"
+        text: >-
+          Sold by the [[l_wagonshop|Wandering Wagon of Wonders]] for 2000 coins once Elith's
+          story has progressed far enough. Show it to [[e_elith|Elith]]; two days later visit
+          her residence to receive [[i_topieye]].
+      - item: i_topieye
+        since: "0.77"
+        text: >-
+          Given by Elith at [[l_elithbedroom|her residence]] two days after you gave her the Topi
+          Egg. Use it to summon [[e_topi|Topi]].
+      - item: i_mysticmallet
+        since: "0.77"
+        text: >-
+          A legendary treasure that turns people into fairies. You get it when you arrive at the
+          fairy village with [[e_lilith|Lilith]] in your party, during her story.
+      - item: i_noxtaridol
+        since: "0.77"
+        text: >-
+          [[e_noctriel|Noctriel]] gives it to you in the [[l_amaranthinewoods|Amaranthine Woods]]
+          during her story (Celica must have unlocked her Celestian form). Use it to summon a
+          Noxtar.
+      - item: i_luststrapon
+        since: "0.77"
+        text: >-
+          When you bring [[e_lilith|Lilith]] through the Abyssal Archway into Granoria, she asks
+          you to keep her "special little treasure" safe. While you carry it, some extra
+          wake-up events can happen.
+
+  - heading: Void Vale (Lucina's shop)
+    since: "0.77"
+    items:
+      - item: i_dark_bell
+        text: >-
+          Key item; you get this item in the [[l_fireportal|Inferno archway]] the first time
+          you use the portal (after Bert and Celica find the archway, and once you have the
+          Dwarven Royal Crest). It's needed to travel to the Void Vale.
+      - item: i_light_bell
+        since: "0.77"
+        text: >-
+          Key item; you buy this item from Lucina's shop in the Void Vale for 30 Crystalized
+          Soul Gems (it appears after you have visited the [[l_graveyard|Cryptic Chasm
+          Cemetary]]). It's needed to return from the Void Vale.
+      - item: i_soul_gem
+        since: "0.77"
+        text: >-
+          The currency of [[l_lucinashop|Lucina's shop]]. Dropped by the monsters of the Void
+          Vale (5 per win, 10 from the Cellshroom). Lucina also heals you for 5 gems.
+      - item: i_invisibilityvial
+        since: "0.77"
+        text: >-
+          Turns you invisible in battle and frees you from grabs. Lucina gives you the first one
+          to sneak into the [[l_cursedcitadeldoor|Cursed Citadel]]; later it's sold in her shop
+          for 5 soul gems.
+      - item: i_healthvial
+        since: "0.77"
+        text: >-
+          Regenerates your Health over time. Lucina's shop, 3 soul gems. The
+          [[i_magicvial]] does the same for Magic (3 soul gems).
+      - item: i_allurevial
+        since: "0.77"
+        text: >-
+          Puts you in a trance that greatly increases your Allure. Lucina's shop, 5 soul gems.
+      - item: i_lightvial
+        since: "0.77"
+        text: >-
+          Restores Celica's Celestian (Light) power. Lucina's shop, 20 soul gems, once Celica
+          has awakened her Celestian power further.
+      - item: i_warpvial
+        since: "0.77"
+        text: >-
+          Teleports you back to [[l_lucinahut|Lucina's hut]]. Lucina gives you one when she
+          sends you to another place in the Void Vale.
+      - item: i_grimoire
+        since: "0.77"
+        text: >-
+          Lucina asks you to sneak into the [[l_cursedcitadel|Cursed Citadel]] with an
+          invisibility vial; the Abyssal Grimoire is found inside. Bring it back to Lucina.
+
+  - heading: Demon towers and Sovereign Soul Shards
+    since: "0.77"
+    text: >-
+      Each of the seven towers of the Void Vale has a locked door. After winning 3 battles in
+      the area of a tower door (4 for the Scarlet Maw), you discover the door and see a Skull Imp.
+      From then on Skull Imps appear in that area; defeat one to get the tower key, open the
+      door and meet the demon inside to get its Sovereign Soul Shard. The main story needs
+      these shards to make the Demon King vulnerable.
+    items:
+      - item: i_demonwrathkey
+        since: "0.77"
+        text: Skull Imps in the [[l_toxicbrink|Toxic Brink]]. Opens the [[l_wrathtower|Tower of Wrath]].
+      - item: i_demongluttonykey
+        since: "0.77"
+        text: Skull Imps in the [[l_forsakenrift|Forsaken Rift]] (the door is found during Lilith's first meeting). Opens the [[l_gluttonytower|Tower of Gluttony]].
+      - item: i_demonlustkey
+        since: "0.77"
+        text: Skull Imps in the [[l_scarletmaw|Scarlet Maw]] (Lilith's story must have started). Opens the [[l_lusttower|Tower of Lust]].
+      - item: i_demonpridekey
+        since: "0.77"
+        text: Skull Imps in the [[l_greenthornfields|Greenthorn Fields]]. Opens the [[l_pridetower|Tower of Pride]].
+      - item: i_demongreedkey
+        since: "0.77"
+        text: Skull Imps in the [[l_goldveinwastes|Goldvein Wastes]]. Opens the [[l_greedtower|Tower of Greed]].
+      - item: i_demonslothkey
+        since: "0.77"
+        text: Skull Imps in the [[l_bonebattlefield|Bone Battlefield]]. Opens the [[l_slothtower|Tower of Sloth]].
+      - item: i_demonenvykey
+        since: "0.77"
+        text: Skull Imps in the [[l_duskfallruins|Duskfall Ruins]]. Opens the [[l_envytower|Tower of Envy]].
+      - item: i_soulshardwrath
+        since: "0.77"
+        text: From the demon in the Tower of Wrath.
+      - item: i_soulshardgluttony
+        since: "0.77"
+        text: From the demon in the Tower of Gluttony.
+      - item: i_soulshardlust
+        since: "0.77"
+        text: From the demon in the Tower of Lust.
+      - item: i_soulshardpride
+        since: "0.77"
+        text: From the demon in the Tower of Pride.
+      - item: i_soulshardgreed
+        since: "0.77"
+        text: From the demon in the Tower of Greed.
+      - item: i_soulshardsloth
+        since: "0.77"
+        text: From the demon in the Tower of Sloth.
+      - item: i_soulshardenvy
+        since: "0.77"
+        text: From your third meeting with Trixi at the [[l_duskfallruins|Duskfall Ruins]].
+
+  - heading: Mystic Fox Shrine and the wagon
+    since: "0.77"
+    items:
+      - item: i_spiritvesselpaper
+        since: "0.77"
+        text: >-
+          Registers a body (vessel) at the [[l_onsenshrine|Mystic Fox Shrine]]; only bodies that
+          have been shared by two or more spirits can be registered. [[e_kitsune|Kimiko]] gives
+          you one when she shows you the shrine (at the hot springs' guestroom balcony, once
+          Celica has reached Celestian level 1 and someone else has used her body). More are
+          sold by the [[l_wagonshop|wagon]] for 1000 coins while there is a body left to register.
+      - item: i_spirittalisman_dec_bundle
+        since: "0.77"
+        text: >-
+          Five Spirit Sealing Talismans, given by Kimiko together with the vessel paper. Used at
+          the shrine to dampen the power of a spirit. Single [[i_spirittalisman_dec]] talismans
+          can be won at the auction house (up to 3).
+      - item: i_spirittalisman_inc_bundle
+        since: "0.77"
+        text: >-
+          Five Spirit Amplification Talismans, used at the shrine to amplify the power of a
+          spirit. Sold once by the [[l_wagonshop|wagon]] for 500 coins after the shrine is
+          enabled. Single [[i_spirittalisman_inc]] talismans can be won at the auction house
+          (up to 3).
+      - item: i_mystery_box
+        since: "0.77"
+        text: >-
+          Sold by the [[l_wagonshop|Wandering Wagon of Wonders]] at a random price (lower with
+          high Luck). Use it to get a random item. It can hold one [[i_enchantedthread]], one
+          [[i_dwarvencogwheel]] and, while you still need it for the wallet, the
+          [[i_turquoisestone]].
+
+  - heading: Crafting materials
+    text: >-
+      [[i_firestone]], [[i_iceflake]], [[i_windcone]], [[i_earthpine]], [[i_electricshard]],
+      [[i_waterjewel]] (spell book ingredients) and [[i_enchantedthread]], [[i_elfsage]],
+      [[i_asayuhsilk]], [[i_dwarvencogwheel]], [[i_winterfluff]] (tailor materials) are also
+      listed as key items. Where to find them is in [[dropped_items]].

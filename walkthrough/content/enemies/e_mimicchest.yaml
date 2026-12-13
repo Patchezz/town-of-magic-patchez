@@ -1,0 +1,24 @@
+id: e_mimicchest
+chapter: enemies
+order: 180
+group: Regular enemies
+title: Mimic
+image: char:mimicchest
+blocks:
+  - auto: enemy
+    of: [e_mimicchest]
+  - heading: Location
+    text: |
+      Any exploration zone in the normal world. Sometimes a treasure chest you find while exploring
+      turns out to be a Mimic. It can only happen once you are level 10 or higher and have found the
+      [[l_keep|Forsaken Keep]], at most once a day; the chance grows with every day since the last
+      Mimic and with your Luck. It never appears in the Netherworld.
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      It has no element; all spells deal normal damage. Its level is the same as yours and its Spikeballs
+      hit your whole party. Beat it and you get 777 coins, 777 XP and 777 SP plus the chest's treasure:
+      one of the cursed items ([[i_cursed_talisman]], [[i_lust_ring]], [[i_cursed_watch]],
+      [[i_cursed_skullring]], [[i_cursed_magic_regenring]], [[i_cursed_health_regenring]],
+      [[i_cursed_exhibitionism_seal]]), each only once, or a [[i_lustian]].

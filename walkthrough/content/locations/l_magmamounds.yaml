@@ -1,0 +1,30 @@
+# Magma Mounds (PDF p45).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_magmamounds
+chapter: locations
+order: 50
+title: Magma Mounds
+image: pdf:p045_1
+blocks:
+  - heading: How to unlock
+    text: |
+      While exploring the [[l_cave|Dimore Cave]] you will end up at a stone door, where you need to use
+      the [[i_cavekey|Stone Emblem]] to unlock this section (the Furnace Fields area of the map).
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      Pairs of [[e_fireray_A|Fire Rays]], level 20 in the morning up to 24 before dawn.
+
+  - heading: Events
+    since: "0.77"
+    list:
+      - Once you have won 7 battles here, with any Treasure Finder equipped the next treasure chest is
+        guaranteed to be the [[i_enchantedthread|Enchanted Thread]].
+      - "Much later, after the masquerade where you learn the demon king's identity and the report at the
+        guild, you come here with [[e_bert|Bert]] in your party. You fight Fire Rays and a Fire Wyvern, and
+        afterwards the [[l_fireportal|Inferno Archway]] is found. This is the way to the Dark World, see
+        [[l_graveyard|Cryptic Chasm Cemetary]] for the details."

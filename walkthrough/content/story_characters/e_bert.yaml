@@ -1,0 +1,47 @@
+# Bert - the guild's receptionist (shadow's p150, rewritten for 0.77.5).
+id: e_bert
+chapter: story_characters
+order: 30
+title: Bert
+image: chibi:bert
+blocks:
+  - text: |
+      Bert works at the [[l_guild|guild]]: ask him for new assignments to move the story along. Just
+      like with Edgar, most of his events are story related, but you can raise his bond yourself,
+      and in 0.77.5 he can also fight by your side. His bar now goes up to **2.9**.
+
+  - heading: Perks
+    since: "0.77"
+    list:
+      - After Edgar learns the Demon King's identity you can ask Bert to join your party at the
+        guild. He is an ally like Evie or Lily.
+      - He goes with you to the [[l_magmamounds|Magma Mounds]], where the two of you find the
+        [[l_fireportal|Inferno Archway]], the way into the Dark World.
+
+  - heading: Increase relationship method
+    since: "0.77"
+    text: |
+      - Give him a beer: talk to him, pick "I want to give you something…" and choose a
+        [[i_cupbeer|Beer Cup]]. Each beer gives **0.3**, but he only accepts one a day. You get the empty
+        cup back; return it to the barkeeper at the [[l_tavern|Tavern]] and buy another beer there
+        (5 coins).
+      - Take him monster hunting: every battle you win with him in the party (and not knocked out)
+        gives 0.1.
+
+  - heading: Relationship levels
+    since: "0.77"
+    levels:
+      - range: "0 – 1"
+        text: |
+          Once [[e_ghost|Nel]] has moved into Celica's home and you have met the fisherman, go to the
+          guild carrying at least 5 coins. Bert invites you for a drink, you get your first beer
+          cup, and his bond becomes 1.
+      - range: "1 – 1.9"
+        text: Bring him beer (once a day).
+      - range: "1.9 – 2"
+        text: Story. When Edgar learns the Demon King's identity, Bert's bond becomes 2.
+      - range: "2 – 2.9"
+        text: Beer, and battles with him in your party.
+
+  - text: As of version 0.77.5 this is as far as his relationship goes.
+    since: "0.77"

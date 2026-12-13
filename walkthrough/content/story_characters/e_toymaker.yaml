@@ -1,0 +1,28 @@
+# Phineas Pholly, the toymaker. New short entry for 0.77.5.
+id: e_toymaker
+chapter: story_characters
+order: 100
+title: Phineas the toymaker
+image: chibi:toymaker
+since: "0.77"
+blocks:
+  - heading: Who is he
+    text: |
+      "I am Phineas Pholly… toymaker extraordinaire…!" The owner of the
+      [[l_toystore|Magical Toy Wonderland]], with a very strange "wife": the puppet Candy.
+  - heading: Where to find him
+    text: |
+      At the toy store, until you have seen his puppet wife. After that he is gone and
+      [[e_godrin|Godrin]] minds the store.
+  - heading: What he does for you
+    list:
+      - He visits the guild after the forest boss, which unlocks the toy store.
+      - His first job is to get fairy dust from a fairy in the [[l_blossomwoods|Fullblossom Woods]];
+        this is how you first meet [[e_fairy|Lily]]. He rewards you with the
+        [[i_cavekey|Stone Emblem]], which opens a new exploration area and is needed later in the story.
+      - His second job is to find a missing shoe. For it he gives you the
+        [[i_crystalball|Crystal Ball]]; take it to the [[e_fortuneteller|fortune teller]].
+      - Then he wants you to see his wife in the evening, which is how you meet [[e_puppet|the puppet]]
+        that Celica can later possess.
+      - "[[e_selena|Selena]] says he stole her locket, and Silgri says he borrowed the Book of Illusions. Both
+        lead you to his toy store."

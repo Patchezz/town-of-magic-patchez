@@ -1,0 +1,24 @@
+id: e_noxtar_A
+aliases: [e_noxtar_B, e_noxtar_C, e_noxtar_head, e_noxtar_top, e_noxtar_bottom]
+chapter: enemies
+order: 230
+group: Regular enemies
+title: Noxtar
+image: char:noxtar
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_noxtar_A, e_noxtar_B, e_noxtar_C]
+  - heading: Location
+    text: |
+      [[l_forsakenrift|Forsaken Rift]] in the Netherworld, sometimes together with the Gluttony
+      [[e_skullimpwrath_A|Skull Imp]]. They are also summoned by [[e_noctriel|Noctriel]]. They match
+      your level until you are above level 85, then they are level 85 to 89.
+  - heading: Status ailments
+    text: Its Sleep Stare can put you to sleep (once per battle).
+  - heading: Notes
+    text: |
+      A Noxtar can split into another Noxtar (up to three at once) and regenerates Health every turn,
+      so use multi-target Light or dark spells and don't let the fight drag on. They start without MP.
+      If Celica climaxes while a Noxtar is clinging to her head, chest or hips, it can stay on her as a
+      living hat, top or bottom.

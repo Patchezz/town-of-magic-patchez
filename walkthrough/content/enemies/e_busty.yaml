@@ -1,0 +1,22 @@
+id: e_busty
+chapter: enemies
+order: 750
+group: Bosses
+title: Busty
+image: char:busty
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_busty]
+  - heading: When
+    text: |
+      Trapped in a glowing [[e_cellshroom_A|Cellshroom]] in the [[l_mushroomforest|Mushroom Forest]]. Defeat that
+      Cellshroom in your Celestian form to free her (see [[q_velvetia]]). Afterwards she can join the fights in the
+      [[l_cursedcitadel|Cursed Citadel]] at level 90 or your level if higher, as long as you are not wearing her.
+  - heading: Status ailments
+    text: |
+      Nothing.
+  - heading: Notes
+    text: |
+      A living bra. Every attack she has is lewd: she grabs Celica's top, takes it off and fondles her. Once
+      freed you can wear her as Celica's top.

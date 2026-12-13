@@ -1,0 +1,25 @@
+# Cursed Citadel - new section for 0.77.
+id: l_cursedcitadeldoor
+chapter: places
+order: 410
+title: Cursed Citadel
+image: map:l_cursedcitadeldoor
+since: "0.77"
+aliases: [l_cursedcitadel]
+blocks:
+  - text: |
+      A tower in the Void Vale. It appears on the map the first time you go through the
+      [[l_fireportal|Inferno Archway]], together with [[l_lucinashop|Lucina's shop]] and the
+      [[l_abyssportal|Abyssal Archway]].
+
+  - heading: How to enter
+    text: |
+      Use the **Enter** button at the door. The first times you try, the door slams shut in front of you:
+      the tower sees you. Lucina gives you an [[i_invisibilityvial|Invisibility Vial]] when she asks you for
+      the spellbook inside the tower (after you learn about the Sovereign Soul shards). Be invisible when
+      you try the door and you can get in. Inside you fight your way up through the tower's enemies.
+
+  - heading: Events
+    list:
+      - "Getting the spellbook from the tower and bringing it to Lucina continues the main story and adds
+        new vials to [[l_lucinashop|her shop]]."

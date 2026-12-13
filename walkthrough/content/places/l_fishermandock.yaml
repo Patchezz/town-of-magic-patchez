@@ -1,0 +1,25 @@
+# Fisherman's Dock - new section for 0.77.
+id: l_fishermandock
+chapter: places
+order: 135
+title: Fisherman's Dock
+image: map:l_fishermandock
+since: "0.77"
+blocks:
+  - text: |
+      The dock of a grumpy old fisherman, in the bay south of the forest.
+
+  - heading: How to unlock
+    text: |
+      Win 3 battles at the [[l_palmtree|Palmtree Spot]]; the next time you explore it you meet the fisherman
+      and the dock opens.
+
+  - heading: Events
+    list:
+      - "His chair is broken. Give him the [[i_stoneslab|Stone Slab]] (**I have something for your broken
+        chair**) and he gives you a [[i_bluefish|Fish]], which you need for the black cat in the
+        [[l_plaza|plaza]] (the shoe quest of the [[l_toystore|Magic Toy Wonderland]])."
+      - "Later in the story you need the Stone Slab back. Ask him for it and give him the
+        [[i_indestructiblebread|Indestructible Bread]] as a new chair leg; anything else is refused."
+      - "Meeting the fisherman is also needed for Bert's first drink at the guild and for the thieves'
+        event at the [[l_eastgate|Main Eastern Gate]]."

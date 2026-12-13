@@ -1,0 +1,33 @@
+# Liam - the would-be hero. New short entry for 0.77.5.
+id: e_liam
+aliases: [e_liammask, e_liamspirit]
+chapter: story_characters
+order: 40
+title: Liam
+image: char:liam
+blocks:
+  - heading: Who is he
+    text: |
+      A young swordsman who badly wants to be a hero. His story runs through the middle of the
+      main story and opens up a lot of the map.
+  - heading: Where to find him
+    text: |
+      Mostly at the [[l_inn|Inn]] above the [[l_tavern|Tavern]]. At times he is out in the
+      [[l_desertruins|Sundry Celestian Ruins]], or in the [[l_shipwarehouse|Cargo Hold]] of the
+      ghost ship while his body is not his own.
+  - heading: His story and what it gives you
+    list:
+      - The day after your first visit to the [[l_ruins|Ancient Ruins]] you meet him at the guild. The
+        next day, at the Tavern, he "becomes a hero" and moves into the Inn (from then on you can go
+        upstairs to the Inn from the Tavern).
+      - At the Inn he meets [[e_avalloc|Avalloc]], which unlocks the [[l_sands|Sands]] and the desert.
+        After 5 wins in the Sands you find him at the Sundry Celestian Ruins, which unlocks them.
+      - Back at the guild, Liam has lost his sword to thieves; this unlocks the [[l_oasis|Oasis]].
+        He gets it back in the desert ruins when Jack reveals who he is.
+      - After 3 wins at [[l_waterfall|Emerline Falls]] (with Avalloc already knowing about your
+        Celestian origin), Liam travels with you and meets Graham.
+      - In the desert town's [[l_deserttowntreasurecave|Treasure Cave]] the phantom pirate Valen takes
+        over Liam's body. Later Liam asks you to get his body back, which is done on the ghost ship.
+        While Valen holds his body, once you have beaten "Valen-Liam" in a fight, you can even ask
+        him to join your party.
+      - "[[e_edgar|Edgar]]'s bond goes up when Liam loses his sword."

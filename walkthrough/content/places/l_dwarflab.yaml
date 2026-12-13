@@ -1,0 +1,45 @@
+# Galgatin's Lab - text from shadow's 0.67 guide (p88), checked against 0.77.5.
+id: l_dwarflab
+chapter: places
+order: 330
+title: Galgatin's lab
+image: pdf:p088_1
+aliases: [l_dwarflabtank]
+blocks:
+  - text: |
+      For this location to become available you need to have explored the [[l_mine|Dirn Kibhar Mine]] and
+      triggered its event (it happens after you have won 3 battles there), where you meet Rusty and
+      Galgatin. The lab is in [[l_dwarfcitycenter|Dirn Kibhar]] and is open from 06:30 to 00:00.
+
+  - heading: Events
+    list:
+      - text: "In here you will see multiple events. The first one is Rusty and Galgatin's attempt to time
+          travel: it plays any day after meeting Galgatin, once Avalloc has learned that Celica is a
+          Celestian."
+        since: "0.77"
+      - text: "Then ask Galgatin if you can use the time machine to get Rusty back, and say yes to all the
+          questions: Celica uses the time machine for the first time. Come back another day for the
+          second trip; after it Galgatin knows about Celica's Celestian origin."
+        since: "0.77"
+      - text: "From then on you can ask Galgatin to use the time machine, **once per day**, whenever there
+          is a past event available for you. You need to let a day pass (sleep) between trips."
+        since: "0.77"
+      - "These first 2 time machine trips show Celica's past (with [[e_elith|Elith]]); they are necessary
+        for Elith's relationship to start."
+      - text: "Past events you can unlock with the time machine:"
+        since: "0.77"
+      - text: "Nel's past (2 events, one after the other): available once Nel's first ghost training is done
+          (Celica has learned invisibility)."
+        since: "0.77"
+      - text: "[[e_icearmor|Glace]]'s background story: after the second Nel past event, once Nel has got Celica's body back from Glace
+          (after you find Glace with Nel)."
+        since: "0.77"
+      - text: "[[e_pirate|Capt. Ceres]] and the pirates' past: after the second Nel past event, once Ceres sunbathes on the ship during the
+          day (far along in her story) and after Valen has become a hero."
+        since: "0.77"
+      - text: "[[e_genie|Genie]]'s origin story: once Genie is free (she has made her first
+          wishes) and Nel can possess Celica."
+        since: "0.77"
+      - text: "[[e_elith|Elith]], Gaius and the egg: once Elith has learned her human form and her bar is at
+          2.9."
+        since: "0.77"

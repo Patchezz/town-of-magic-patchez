@@ -1,0 +1,48 @@
+# Forsaken Keep (PDF p48-49).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_keep
+chapter: locations
+order: 80
+title: Forsaken Keep
+image: pdf:p048_1
+blocks:
+  - heading: How to unlock
+    text: |
+      To enter this place you first need to have met the [[e_demoness|Demoness]] (the story event where
+      you party with Evie and meet her in the [[l_ruins|Ancient Ruins]]). The next day, going to the guild
+      HQ will trigger an event where you meet [[e_liam|Liam]]. Now, on the next day, go to the
+      [[l_tavern|Tavern]] to have a cutscene with Liam and the Count.
+
+      Now while exploring the [[l_darkwoods|Dark Woods]] (after 3 battles won there) you will find the
+      entrance, a door with an empty slot ([[l_keepdoor|Forsaken Keep Entrance]]). To open it you need
+      the [[i_keepkey|Stone Emblem]]: go to the Count's mansion ([[l_mansion|Gergant's Mansion]]) and talk
+      with the [[e_maid|maid]] (pick "…" once you have met Liam), she will give it to you. Then go to the
+      door, press "Check" and use the emblem.
+    since: "0.77"
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      [[e_darkknight_A|Dark Knight]], level 35 in the morning up to 39 before dawn.
+
+  - heading: Events
+    list:
+      - text: "The first time you enter (alone), you are asked if you want to engage a powerful enemy; say
+          \"No\" to come back later. Then you fight the [[e_demoness|Demoness]] (at least level 40, you
+          can't escape). Unless you have learned the light magic, upgraded your equipment and are a high
+          enough level, you will not be able to beat her. If you do beat her, the first time you get the
+          [[i_spellbook_darkbomb]] and she challenges you again on a later visit; her story only goes on
+          once you lose to her. After the first battle you can explore the keep."
+        since: "0.77"
+      - text: "After you have lost to the Demoness, winning **3 battles** here leads you to her again in
+          the [[l_keep_chamber|Keep's Chamber]] (see [[e_demoness]])."
+        since: "0.77"
+      - text: "Later, going to the guild HQ will trigger an event that takes you here, where you first meet
+          [[e_icearmor|Glace]]. For this, Nel must have taught you possession and you must have possessed
+          the puppet, the puppet must have met Faylen during Nel's ghost training, you must have attended
+          the first masquerade with Edgar, and Evie must be free to join you. You can't avoid the outcome of
+          this fight; win or lose, it ends the same way."
+        since: "0.77"

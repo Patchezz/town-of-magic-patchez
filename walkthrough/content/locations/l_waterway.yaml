@@ -1,0 +1,44 @@
+# Fairlily Lake (PDF p56).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_waterway
+chapter: locations
+order: 140
+title: Fairlily Lake
+image: pdf:p056_1
+blocks:
+  - heading: How to unlock
+    text: |
+      You unlock this location by exploring the [[l_waterfall|Emerline Falls]] alone and triggering the
+      event where Liam joins your party. Continuing with the event, you will meet [[e_graham|Graham]] here.
+
+      The bee-girls here poison you, like the hornets of the [[l_blossomwoods|Fullblossom woods]], so bring
+      [[i_antipoison_potion_1|Anti-Poison potions]].
+    since: "0.77"
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      [[e_beegirl_A|Bee-Girl]], level 65 in the morning up to 69 before dawn.
+
+  - heading: Events
+    list:
+      - text: "After you have won **3 battles** here, while exploring you will finally reach the dwarves'
+          gate ([[l_dwarfcitydoor|Dirn Kibhar Entrance]]), but the guard will not let you pass. See
+          [[l_mine|Dirn Kibhar Mine]] for how to get in."
+        since: "0.77"
+      - text: "Under the same conditions, exploring here **alone** triggers another event, where you meet
+          [[e_miriam|Miriam]]. If you agree to help her you discover the [[l_waterwayruins|Fairlily
+          Ruins]], and a fight will take place with the queen bee, [[e_bellona|Bellona]] (level 75). This is
+          the start of a series of events to get the Dark Nova spellbook."
+        since: "0.77"
+      - text: "Now let at least two days pass and come back here alone: a new event takes place where you
+          see Bellona again, and you will follow her to [[l_willowsend|Willow's End]]. In this new location
+          press \"Check\" on the soft dirt, plant the [[i_magicbeans|magic beans]] (from the
+          [[e_fortuneteller|fortune teller]]) and go to sleep for the magic beans to grow. Now you will be
+          able to reach the [[l_honeycliffhive|Honeycliff Hive]], where you meet Bellona again and can
+          fight her or talk to her (the first time is a fight though). Defeating her grants you a
+          [[i_honeyjar|Honey Jar]]."
+        since: "0.77"

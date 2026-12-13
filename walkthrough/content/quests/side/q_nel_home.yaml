@@ -1,0 +1,57 @@
+# Rebuilding Nel's home with Godrin.
+# Written for 0.77.5 from renpy_events_abandonedhouse.rpy (events_nel_wants_dreamhome ..
+# events_nelhomenew_is_completed), renpy_events_godrin.rpy, renpy_events.rpy (night event),
+# scheduler.rpy and location.rpy (set home / travel).
+id: q_nel_home
+chapter: quests
+order: 55
+title: Rebuilding Nel's home
+subtitle: (Godrin)
+since: "0.77"
+blocks:
+  - text: |
+      [[e_ghost|Nel]]'s old home, the [[l_abandonedhouse|Abandoned House]], has been rubble for years.
+      Nel once dreamed of turning it into a place where she could teach magic. Late in Nel's
+      storyline Celica offers to make that dream come true with the help of [[e_godrin|Godrin]], the dwarf
+      who works at the [[l_toystore|Magical Toy Wonderland]]. The reward is a brand new home,
+      [[l_nelhomenew|Nel's Home]], that Celica can live in.
+
+  - heading: Prerequisites
+    text: All of these must be true before the first scene can play.
+  - list:
+      - "You have asked Godrin at the toy store *What happened to that talking mannequin?* (he lets you
+        see the puppet)."
+      - "Nel's relationship is at **10.9 or higher**, and her storyline has reached the point where she
+        has taught Celica **spirit expulsion**. Nel's anchor training must also have happened (see
+        [[e_ghost]])."
+      - Nel has taught Celica to possess (the night Celica possesses the puppet for the first time),
+        and you have found Selena's memento with the puppet.
+      - "[[e_faylen|Faylen]]'s body prefers Nel (Faylen's story), and Faylen's spirit has talked with
+        Celica about abusing possession. This talk plays the first time Celica's spirit possesses Faylen
+        after that point."
+      - "You have found the Book of Fusions for [[e_silgri|Silgri]] (see [[q_silgri_books]])."
+
+  - heading: Steps
+    steps:
+      - "Go to the [[l_abandonedhouse|Abandoned House]]. Nel tells Celica about the dreams she had for
+        her home: a place to teach magic, one student at a time. Celica offers to repair it and suggests
+        asking Godrin."
+      - "Go to the [[l_toystore|Magical Toy Wonderland]] **as Celica** and pick *Ask about getting Nel's
+        home repaired.* when you talk to Godrin. He used to build half of Dirn Kibhar, but he is chained
+        to the toy store until his debt to Phineas Pholly is paid: **5000 coins**."
+      - "Get 5000 coins, then talk to Godrin again as Celica and pick *About repaying your debt…* →
+        *Yes.*. Celica pays his debt. Godrin quits the toy store and starts working on Nel's home, and
+        Phineas hires a new helper, [[e_balloon|Balloon]]."
+      - "Wait **two days**, then visit the Abandoned House again. Godrin is still at work."
+      - "Now go to sleep as Celica (not at the hot springs). If Nel can possess Celica, she takes Celica's
+        body during the night to help finish the house with magic. Godrin has never seen a house go up
+        so quickly."
+      - "Visit the new location, [[l_nelhomenew|Nel's Home]], to see the finished home. Godrin then goes
+        back to his own workshop."
+
+  - heading: Rewards
+    list:
+      - "[[l_nelhomenew|Nel's Home]] in the forest area of the map, with a study room, a bedroom and
+        Nel's bed. You can choose it as Celica's home with the set-home button."
+      - "Godrin is free of his debt. From now on you find him at his own workshop,
+        [[l_godrinworkshop]]."

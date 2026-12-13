@@ -1,0 +1,28 @@
+# Shattered Keep - new section for 0.77.
+id: l_snowcastlehall
+chapter: places
+order: 380
+title: Shattered Keep
+image: map:l_snowcastlehall
+since: "0.77"
+aliases: [l_snowcastlegate, l_snowcastleroof, l_snowcastleportal, l_snowgrave, l_snowcastlebedroom,
+  l_snowcastlebed, l_xantherusbedroom, l_xantherusbed]
+blocks:
+  - text: |
+      A ruined castle with a gate, main hall, rooftop, archway, chambers and a memorial stone. It is part of
+      the main story with Noctyra and Xantherus.
+
+  - heading: How to unlock
+    text: |
+      After Lucina tells you about the Sovereign Soul shards, Noctyra visits the [[l_guild|guild HQ]] and
+      then waits for you by the [[l_eastgate|Main Eastern Gate]]. Talk to her, choose **About heading to the
+      Shattered Keep…** and say you are ready. The introduction opens the keep.
+
+  - heading: Events
+    list:
+      - "On the rooftop, at least two days after the introduction and once you can set your home, you meet
+        Wolfbourne and Miriam (Miriam's story must have started)."
+      - "In the main hall, at least two days after the introduction and once the Fungal Archway is open,
+        Xantherus tells you about the portals and the dark world shards (main story, later than Avalloc's
+        and Edgar's Demon King events)."
+      - "After the introduction Lucina has news for you at [[l_lucinashop|her shop]]."

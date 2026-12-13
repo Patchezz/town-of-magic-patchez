@@ -1,0 +1,10 @@
+# Older game versions offered by the "Highlight changes since" switch (top bar).
+#
+# Every folder under data/generated/versions/<version>/ (written by `tom-extract
+# --snapshot-only` for an older build) becomes a button, except the current version.
+# The baseline (0.67.010, shadow's last guide edition, see BASELINE_VERSION) has no data
+# snapshot, only the `since:` marks in the text. `label` is the button's hover text; a
+# label containing "DEV" also puts a DEV tag on the button.
+labels:
+  "0.67.010": last edition of the original guide
+  "0.77.002": DEV build

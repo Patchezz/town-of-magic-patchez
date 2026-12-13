@@ -1,0 +1,42 @@
+# Deepwood Forest - the first exploration zone.
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_forest
+chapter: locations
+order: 10
+title: Deepwood forest
+image: pdf:p040_4
+blocks:
+  - heading: How to unlock
+    text: |
+      Available from the start. After the guild sends you monster hunting, go through the
+      [[l_eastgate|Main Eastern Gate]] and the forest is right there.
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      [[e_slime_A|Slimes]], always level 1. Until you are level 3 you only meet one at a time; later, up
+      to three slimes can show up together, more often in the evening and at night.
+
+  - heading: Events
+    list:
+      - "[[e_galiene|Galiene]] will gift you your first [[i_health_potion_2|Health potion II]] and will
+        tell you to get the [[i_book_alchemy|alchemy book]] to craft potions. This happens once you are
+        carrying enough coins to buy the book."
+      - When you get molested for the first time, Celica will comment on how weird it is the next
+        time you select explore.
+      - "You will fight your first 'Boss' here, a giant Slime that can spawn normal ones. Evie will
+        help you defeat it. It appears once you are **level 5** and Evie has shown you the
+        [[l_magicshop|Spells and Magic Shop]]. Before the battle there is a prompt asking if you want
+        to start it or not, so you can make potions first if you want. Defeating it unlocks the
+        [[l_blossomwoods|Fullblossom woods]], the [[l_cave|Dimore Cave]] and the lake area of the map."
+      - When the bandits steal a magic box where [[e_slimegirl|Violet]] is sealed, you need to come here
+        to unlock the [[l_oldwell|Old well]].
+      - "[[e_faylen|Faylen]]'s first visit: once you have found the [[l_eleth|elves' enclave]], Liam has
+        lost his sword, and you have done the guild events with Galiene and Avalloc, exploring here
+        triggers the event to \"meet\" Faylen. Galiene takes her to the lighthouse, where Avalloc
+        will meet you."
+      - When you play as [[e_puppet|Candy]] (the puppet) at level 5 or higher, exploring here starts
+        the meeting with Faylen that begins her relationship (see [[e_faylen]]).

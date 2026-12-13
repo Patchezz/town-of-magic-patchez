@@ -1,0 +1,21 @@
+id: e_grimm
+chapter: enemies
+order: 730
+group: Bosses
+title: Grimm
+image: char:grimm
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_grimm]
+  - heading: When
+    text: |
+      In the [[l_cursedcitadel|Cursed Citadel]] in the Dark World, together with the other residents (see [[q_velvetia]] for the whole story). A fight there has up to four residents at once, each at level 90 or your level if that is higher. You cannot run away and cursed items are switched off, but you can surrender.
+      Grimm is in every Cursed Citadel fight.
+  - heading: Status ailments
+    text: |
+      Bound (Crus and Nex: these bind you in place).
+  - heading: Notes
+    text: |
+      A living book. Besides Darkbomb he casts two binding spells and has a lewd Pussylick and two undress
+      attacks. He is weak to Fire ([[i_spellbook_fireball|Fireball]]).

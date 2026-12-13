@@ -1,0 +1,73 @@
+# The Mystic Fox Shrine at the Snowy Haven hot springs (body influence / Body Proficiency).
+# Written for 0.77.5 from renpy_events_kitsune.rpy (events_kitsune_shows_shrine, kitsune_talk),
+# renpy_events_kitsuneshrine.rpy, body_influence.rpy, book.rpy (the in-game tutorial),
+# inventory.rpy, renpy_battle.rpy (item use), renpy_events_lena.rpy (wagon stock), renpy_reset_day.rpy.
+id: q_kitsune_shrine
+chapter: quests
+order: 56
+title: The Mystic Fox Shrine
+subtitle: (Kimiko)
+since: "0.77"
+blocks:
+  - text: |
+      When a spirit possesses a body it slowly gains **influence** over it. The more influence it has,
+      the better it can use the body in battle and in other things. Once its share is bigger than the
+      owner's, it can even expel the owner. [[e_kitsune|Kimiko]] knows a forbidden way to control this:
+      the [[l_onsenshrine|Mystic Fox Shrine]] behind her hot springs. There you assign talismans to every
+      spirit that has touched a body, to make its influence grow faster or to seal it away. This section
+      explains how to unlock the shrine and how to use it.
+
+  - heading: Prerequisites
+    list:
+      - You have unlocked the Celestian Form (see [[q_celestian_form]]).
+      - Another spirit has possessed Celica's body at least once, so that Celica's body is influenced by
+        someone besides herself. If you did the Celestian quest with [[e_ghost|Nel]] meditating in your
+        body, that's already the case.
+
+  - heading: Steps
+    steps:
+      - "Go to the [[l_onsenentrance|Snowy Haven Hot Springs]] and enter the **Guestroom Balcony**.
+        Kimiko finds you there. She senses that your body has been touched by foreign spirits and takes
+        you to the [[l_onsenshrine|Mystic Fox Shrine]], which is now on the hot springs map."
+      - "She gives you a [[i_spiritvesselpaper|Spirit Vessel Paper]] and a
+        [[i_spirittalisman_dec_bundle|Spirit Sealing Talisman x5]]. A tutorial book about the shrine is
+        added to your journal. It explains everything below, with the exact numbers."
+      - "**Use** the Spirit Vessel Paper from your inventory. The first one always registers Celica's
+        body at the shrine (achievement *Spirit Vessel Paper*). If you ask Kimiko about the Spirit Talisman
+        before doing this, she reminds you to do it."
+      - "Talismans you get are added to the shrine as soon as they enter your inventory. Go to the shrine
+        and press **Check the shrine…**. For each spirit that has influence over a registered body you can
+        place up to **5** talismans: green Amplification talismans or pink Sealing talismans. Press the
+        reset button to take them all back, and confirm to keep the new layout. You can't change anything
+        while Nel is possessing you."
+
+  - heading: What the talismans do
+    text: |
+      The shrine changes how a spirit's **Body Influence Level** goes up or down over time:
+
+      * **Spirit possessing the body:** without talismans its influence rises slowly. Each Amplification
+        talisman makes it rise faster (up to 10 times faster with 5). Each Sealing talisman slows it
+        down. With 5 Sealing talismans it doesn't rise at all.
+      * **Body not possessed:** Amplification talismans do nothing. Sealing talismans make the spirit's
+        influence go down over time, faster the more you place.
+      * **Body possessed by another spirit:** the other spirits' influence slowly drops (not the owner's).
+        One Amplification talisman is enough to stop that. Sealing talismans make it drop faster.
+
+      The influence can't go above the spirit's maximum (usually five bars) or below its minimum. Long
+      possession gives a spirit a minimum that can never be removed. The talismans also change how
+      the spirits **behave in battle** when they are in the body, and how often they try to
+      **interrupt** your adventure to take Celica's body. For example, Sealing talismans on Glace or
+      Violet make them try less often, and Amplification talismans make them try more often.
+
+  - heading: More papers, talismans and books
+    items:
+      - {item: i_spirittalisman_inc, text: "3 of these, and 3 [[i_spirittalisman_dec|Spirit Sealing Talismans]], can be won at the auction (see [[q_auction]])."}
+      - {item: i_spirittalisman_inc_bundle, text: "Sold once at the [[l_wagonshop|Wandering Wagon of Wonders]] after the shrine is unlocked."}
+      - {item: i_spiritvesselpaper, text: "The wagon sells another one whenever some other body (Faylen, Galiene, …) has been influenced by a second spirit and you don't already have a paper. Use it to register that body."}
+      - {item: i_book_bodyproficiency, text: "Sold at the [[l_alchemyshop|Alchemy shop]]. Read it to show every body's proficiency in the party screen."}
+      - {item: i_book_shrinebodyratio, text: "Sold at the wagon once two bodies are registered and you have read Body Proficiency. Read it to show body ratios at the shrine."}
+
+  - heading: Rewards
+    list:
+      - Access to the Mystic Fox Shrine and control over who influences Celica's body (and other bodies).
+      - "[[i_spiritvesselpaper|Spirit Vessel Paper]] and [[i_spirittalisman_dec_bundle|5 Spirit Sealing Talismans]] from Kimiko."

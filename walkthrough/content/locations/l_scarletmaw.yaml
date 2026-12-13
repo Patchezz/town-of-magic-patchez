@@ -1,0 +1,43 @@
+# Scarlet Maw - new since the 0.67 guide, Dark World zone of the Lust Demon.
+id: l_scarletmaw
+chapter: locations
+order: 220
+title: Scarlet Maw
+image: map:l_scarletmaw
+since: "0.77"
+blocks:
+  - heading: How to unlock
+    text: |
+      Meet [[e_lilith|Lilith]] on the Forsaken Bridge (win 3 battles in the
+      [[l_forsakenrift|Forsaken Rift]]). After that, [[e_lucina|Lucina]] can teleport you here from
+      [[l_lucinashop|her shop]]: 50 [[i_soul_gem|Crystalized Soul Gems]] the first time, 5 after that.
+      Allies can't come along. On your first arrival Celica spots another of the demon towers.
+
+  - heading: Drop list
+    items:
+      - item: i_soul_gem
+        text: "the chests here only contain soul gems."
+
+  - heading: Enemies
+    text: |
+      [[e_voidgazer_A|Voidgazers]]. Below level 90 they have your level; from level 90 on they are level
+      90–94. While you are looking for the Tower of Lust key, [[e_skullimplust_A|Skull Imps]] also show up
+      (about one fight in four alone, one in four together with a Voidgazer).
+
+  - heading: Events
+    list:
+      - "**Lilith's deal:** after you win 3 battles here, Lilith meets you again in the
+        [[l_amaranthinewoods|Amaranthine Woods]], which are added to the map. She makes a deal with Celica:
+        help her find a treasure from this world."
+      - "**Tower of Lust:** after that, once you have won 4 battles here, Celica finds the door of the Tower
+        of Lust and a Skull Imp runs off with the key. Defeat one of the Skull Imps that now appear to get
+        the [[i_demonlustkey|Tower of Lust Key]], use it at the door and face the Lust Demon (level 92) inside.
+        You get the [[i_soulshardlust|Sovereign Soul Shard: Lust]]."
+      - "The next time you are in the Tower of Lust after defeating the Lust Demon, Lilith finds her
+        treasure there and asks you to meet her at the [[l_abyssportal|Abyssal Archway]]. Go there and use
+        the [[i_light_bell|Bell of Dawn]] with her: she comes through to the [[l_fireportal|Inferno Archway]]
+        and enters your world. This lets Lucina teleport you to the
+        [[l_greenthornfields|Greenthorn Fields]], the [[l_goldveinwastes|Goldvein Wastes]] and the
+        [[l_bonebattlefield|Bone Battlefield]]."
+      - "Once the Lust and Gluttony Demons are defeated and Lilith has entered your world, you can meet
+        [[e_noctriel|Noctriel]] in the Amaranthine Woods (see her section)."

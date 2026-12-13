@@ -1,0 +1,29 @@
+id: e_demonsloth
+aliases: [e_demonslothblimp_high, e_demonslothblimp_low, e_demonslothdick]
+chapter: enemies
+order: 650
+group: Bosses
+title: Sloth Demon
+image: char:demonsloth
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_demonsloth]
+  - heading: When
+    text: |
+      Defeat the Sloth [[e_skullimpwrath_A|Skull Imp]] at the [[l_bonebattlefield|Bone Battlefield]] to
+      get the [[i_demonslothkey]], then enter the [[l_slothtower|Tower of Sloth]]. The demon is
+      level 94. Winning gives you the [[i_soulshardsloth]].
+  - heading: Status ailments
+    text: |
+      When he is close to death he can use Sloth Gaze, which puts your whole party into a deep sleep.
+      Each hit you take shortens it. Celica in Celestian Form is immune.
+  - heading: Notes
+    text: |
+      He regenerates a lot of Health every turn, sometimes lies down or falls asleep, and summons
+      floating blimps that fire Fire missiles. The blimps are Water and have a hidden resistance to
+      Light, so use Electric ([[i_spellbook_thunderbolt|Thunderbolt]], [[i_spellbook_maelstorm|Maelstorm]])
+      on them. Against the demon himself Light (×2.5) and Electric (×1.2) work best.
+  - heading: Blimps
+    auto: enemy
+    of: [e_demonslothblimp_high, e_demonslothblimp_low]

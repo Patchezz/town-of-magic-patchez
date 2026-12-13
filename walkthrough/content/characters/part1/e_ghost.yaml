@@ -1,0 +1,271 @@
+# Nel - the ghost of the Abandoned House.
+# Text kept from shadow's 0.67 guide (p101-106), checked against the 0.77.5 code and
+# continued from 10.9 up to the current cap (11.9, the bar has 12 hearts).
+id: e_ghost
+aliases: [e_nel]
+chapter: characters
+order: 10
+title: Nel
+subtitle: (Ghost girl)
+image: pdf:p101_1
+blocks:
+  - heading: Meeting conditions
+    text: |
+      When you get the mission from [[e_bert|Bert]] at the [[l_guild|guild]] to assist Evie in dealing
+      with a Ghost in the [[l_abandonedhouse|Abandoned House]] (**level 8** required, the Deepwood
+      Forest boss beaten and at least a day passed since; if you ask him in the evening he tells you
+      to come back in the morning), first go there during the day (7:00 to 17:00) to meet
+      [[e_evie|Evie]]. Then you have to come back to this place around midnight (between 0:00 and
+      3:30) **without** the spirit stone. For that you need to be able to create potions and drink an
+      [[i_energy_potion_1|energy potion]] so you can stay awake (a [[i_wait_hourglass|Magic Hourglass]]
+      helps to pass the time).
+
+      Now after Celica gets her scare, talk with Evie and pick "I saw the ghost!". Her house
+      ([[l_eviehome]]) will be unlocked as a travel location, and the [[i_spirit_stone|Spirit Stone]]
+      will appear in the [[l_pawnshop|pawn shop]]. Buy it, equip it, and go to the Abandoned House
+      again between 0:00 and 3:30.
+
+  - heading: Enemy drop
+    text: |
+      You don't gain anything by defeating Nel. Beating her in a fight actually **lowers her bond
+      by 0.1**, so if you want her relationship, give up instead.
+
+  - heading: Perks
+    list:
+      - With Nel you can have her possess you and grind for you (getting levels, items, etc.).
+        Once she has moved in you call her at home; after meeting the spirit medium you can call her
+        anywhere.
+      - "Also, if you advance Evie's and Ceres' relationships, she can take them with her to explore,
+        effectively leveling up both Ceres ([[e_galiene|Galiene]]) and [[e_evie|Evie]]."
+      - text: "From relationship level 6, \"Can I offer some suggestions?\" lets you pick where she
+          goes exploring and whether she always, sometimes or never brings Evie or Ceres along. Later
+          the same menu lets you allow her to change your clothes and to use your Celestian form in
+          battle."
+        since: "0.77"
+      - text: "From level 10 she can help you train in spirit form: she ejects your spirit and you can
+          possess [[e_puppet|Candy]] (the puppet) and, later, other bodies."
+        since: "0.77"
+      - text: "When you are in another body and Nel walks around in Celica's body, you can talk to
+          her, kiss her (this raises her bond) and take her along to fight monsters."
+        since: "0.77"
+      - text: "At level 11 her old home is rebuilt as [[l_nelhomenew|Nel's Home]], which you can use
+          as a home, and [[l_godrinworkshop|Godrin's Workshop]] opens in the dwarf city."
+        since: "0.77"
+
+  - heading: Events with other characters
+    text: |
+      So far Nel has events with [[e_slimegirl|Violet]], [[e_evie|Evie]],
+      [[e_pirate|Capt. Ceres]] ([[e_galiene|Galiene]] possessed), [[e_faylen|Faylen]] and
+      [[e_icearmor|Glace]]. Since 0.67 she also has scenes with [[e_bert|Bert]] (the beer),
+      [[e_drylia|Drylia]] (the spirit medium), [[e_puppet|Candy]], [[e_genie|the Genie]] and
+      [[e_godrin|Godrin]] (who rebuilds her house).
+
+  - heading: Increase relationship method
+    list:
+      - "Let her possess you to grind for yourself. Each possession gives +0.2, and **+0.8 if you
+        are wearing the [[i_spirit_stone|Spirit Stone]]** when she takes over, so keep it equipped."
+      - text: "Once she lives with you, use the [[i_dildo|Dildo]] in your bed while Nel is with you
+          (once a day): +0.1, or +0.2 with the Spirit Stone equipped."
+        since: "0.77"
+      - text: "Later, the scenes she has with Faylen, and kissing her while she is in Celica's body,
+          also raise her bond."
+        since: "0.77"
+      - "Buy her relationship item, [[i_affection_ghost|Nel's Affection]], from the
+        [[l_wagonshop|Wandering Wagon of Wonders]]. It is offered once her story has started and her
+        bar isn't already full, and costs 55 coins for every 0.1 it fills (up to x.9)."
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 1"
+        since: "0.77"
+        text: >-
+          In your first encounter (with the Spirit Stone equipped) choose the option to give up; she
+          possesses you. Come back another night (between 0:00 and 5:00), talk to her and she will
+          fight you again: give up again. After this second possession her relationship is set to 1
+          (answer "No… Don't go…!" when she leaves for a little extra).
+      - range: "1 – 1.9"
+        since: "0.77"
+        text: >-
+          Go back to the Abandoned House during the day (6:30 to 19:00) and talk with Nel twice. The
+          second time she asks to borrow your body: choose yes. A new event will play and she will
+          unpossess you in the [[l_plaza|central plaza]] with Evie and Bert. Now visit the
+          [[l_guild|guild]] with the Spirit Stone equipped for the event where the ghost is declared gone (this also opens the
+          seaside). After that Nel is back at the Abandoned House during the day: talk with her and
+          choose yes as often as you like until the bar is full.
+      - range: "1.9 – 2"
+        text: >-
+          Return home without the spirit stone equipped, and you will meet Nel. Talk with her, it
+          doesn't matter which option you choose, she will possess you and masturbate. You will gain
+          the [[i_dildo|Dildo]].
+      - range: "2 – 2.9"
+        text: Let Nel possess you multiple times until you fill the bar.
+      - range: "2.9 – 3"
+        text: >-
+          Ignore her (don't let her possess you) for at least a day, then go to sleep at home. An
+          event will trigger in the middle of the night.
+      - range: "3 – 3.9"
+        text: Let Nel possess you multiple times until you fill the bar.
+      - range: "3.9"
+        text: >-
+          Go talk with Nel in the Abandoned House, select the new option "…", then select "Why don't
+          you move into my place!?". Now Nel will be living in your house and you can call for her to
+          possess you.
+      - range: "3.9 – 4"
+        since: "0.77"
+        text: >-
+          Just go to sleep and Nel will use your body to masturbate first thing in the morning.
+          (From level 5 on, this morning scene keeps happening now and then and gives +0.1 each time.)
+      - range: "Note"
+        since: "0.77"
+        text: >-
+          Once Nel has moved in, going to the guild (after you have met the fisherman at the
+          [[l_palmtree|Palmtree Spot]] and with at least 5 coins on you) has an event where Nel
+          possesses Celica and gives Bert a cup of beer. This is important to continue with the
+          [[e_demoness|Demoness/Demonea/Mistress]] relationship, and starts Bert's relationship.
+      - range: "4 – 4.9"
+        text: Let Nel possess you multiple times until you fill the bar.
+      - range: "4.9 – 5"
+        since: "0.77"
+        text: >-
+          You must return home early (with at least half of your energy left). Simply go to
+          another location like the fortune teller and then go back to the house. From the options
+          select "…my body is not mine alone… it belongs to both of us…"; she will force possess you
+          and then go exploring. The other answer drops her back to 4.0 and you have to fill the bar
+          again.
+      - range: "5 – 5.9"
+        text: Let Nel possess you multiple times until you fill the bar.
+      - range: "5.9 – 6"
+        text: >-
+          Ask her again to take over ("Can you take over?"). A new conversation will ensue where
+          Celica notices that her body feels stronger, and you will get a little of the story of
+          Nel's past. After that she will go exploring again. By this point you are able to ask her
+          where you want her to take you to explore ("Can I offer some suggestions?").
+      - range: "6 – 6.9"
+        text: Let Nel possess you multiple times until you fill the bar.
+      - range: "6.9 – 7"
+        since: "0.77"
+        text: >-
+          You need **at least 350 coins** on you before going to sleep, so buy a bigger wallet than the
+          starting one at the [[l_pawnshop|pawn shop]] (the fortune teller also suggests mastering 4
+          skills and finding the [[l_tailorshop|tailor]] first). You will wake up to find Nel getting
+          ready to go out: select "Go back to sleep and let Nel do whatever she wants". She spends your
+          money (you are left with 200 coins) and you get the [[i_jammietop|Jammie Top]] at the end
+          of the event. Waking up instead costs 0.1 bond and you have to try again.
+      - range: "7 – 7.9"
+        text: Let Nel possess you multiple times until you fill the bar.
+      - range: "7.9 – 8"
+        since: "0.77"
+        text: >-
+          Have money saved like last time, but now **at least 400 coins**. This time Celica's
+          spirit will stay in the house, and Nel will come back with the [[i_pinkbriefs|Pink Briefs]]
+          equipped alongside the Jammie Top.
+      - range: "Spirit medium"
+        text: >-
+          In that event they decide to talk with a spirit medium, so go to the
+          [[l_fortuneteller|fortune teller]] (you need to have unlocked the Sandine Bay area of the map)
+          and the [[l_beachtreehouse|Beach Treehouse]] will be unlocked. Go there now, it's located to
+          the west of the Palmtree Spot. Talking with the elf lady ([[e_drylia|Drylia]]) will unlock
+          the ability to call Nel at any location, not just Celica's house. She will take the spirit
+          stone for the moment.
+      - range: "8 – 8.9"
+        text: Let Nel possess you multiple times until you fill the bar.
+      - range: "8.9 – 9"
+        text: >-
+          First, if you have already started Ceres' relationship and Galiene is still possessed, ask
+          Ceres to give Galiene back. Now go to sleep. You will be out of your body again, and the
+          event will show Celica learning what it is like to be a ghost (Galiene will notice Celica's
+          spirit). Celica will not be able to get back inside her body; you will visit the dark elf
+          lady again, get your body back and the [[i_spirit_stone|Spirit Stone]].
+      - range: "9 – 9.9"
+        since: "0.77"
+        text: >-
+          Let Nel possess you multiple times until you fill the bar. From the day after the previous
+          event (with the bar above 9.0, Galiene being herself and the Spirit Stone in your inventory),
+          asking Nel to take over starts the first spirit training lesson at home. Two days later,
+          asking her to take over again starts the second lesson.
+      - range: "9.9 – 10"
+        since: "0.77"
+        text: >-
+          You need both spirit trainings done, and two things from the
+          [[l_toystore|Magical Toy Wonderland]] story: you must have met the toymaker's "wife" (the
+          puppet, after the sun sets, once his fairy dust and shoe quests are done), and you must have
+          gotten [[i_selenamemento|Selena's Memento]] from the puppet during Selena's story. Now go to
+          sleep: Celica will wake up to find that her body is gone, and she will find herself inside
+          the puppet, named [[e_puppet|Candy]]. You get the [[i_nightcap|Night Cap]]. From this point
+          on you can ask Nel to help you with spirit training: she will eject your spirit and you can
+          go possess Candy.
+      - range: "10 – 10.9"
+        text: >-
+          Let Nel possess you multiple times until you fill the bar, or go possess Candy, go to your
+          house, talk with Nel and they will make out. Both work.
+      - range: "10.9 – 11"
+        since: "0.77"
+        text: >-
+          This is a long chain that needs a lot of other progress first (see the list below). Once it
+          is all done, go to the [[l_abandonedhouse|Abandoned House]] (Candy must be back in the toy
+          store warehouse and not possessed by anyone): Nel tells you about her dream of fixing up her
+          old home, and Celica offers to ask [[e_godrin|Godrin]], the dwarf at the toy store, for help.
+          Talk to Godrin and pick "Ask about getting Nel's home repaired"; he needs **5000 coins** to
+          pay off a debt first. Bring the coins and pick "About repaying your debt…". Two days later,
+          visit the Abandoned House to see him at work. Go to sleep: the next morning Nel takes your
+          body to finish the house, and the Abandoned House becomes [[l_nelhomenew|Nel's Home]]. Visit
+          Nel's Home for the final event and her relationship goes to 11.
+      - range: "Requirements"
+        since: "0.77"
+        text: >-
+          For the event at the Abandoned House you need, at the same time: Nel's bar full at 10.9;
+          Nel has taught you how to expel a spirit (this happens in [[e_faylen|Faylen]]'s
+          relationship, at her level 4.9, after you heard Nel's past, see Hidden events); the spirit
+          "anchor" training with Nel is done (also during Faylen's story); Faylen has talked with you
+          about abusing possession; you asked Godrin "What happened to that talking mannequin?"; and you
+          got the Book of Fusions ([[i_fusionbook]]) from Godrin for [[e_silgri|Silgri]]'s library
+          request.
+      - range: "11 – 11.9"
+        since: "0.77"
+        text: Let Nel possess you multiple times until you fill the bar.
+
+  - heading: Hidden events
+    text: |
+      Nel has a lot of hidden events that are tied to the story progress of the game. Here are the
+      events and where to trigger them (it's assumed that you already filled her relationship bar for
+      the events to trigger).
+    list:
+      - "**Nel's Past:** When seeing the events from the past in [[l_dwarflab|Galgatin's lab]]
+        (the time machine), after seeing Celica's memories, you will unlock more events where you
+        see Nel's life and how she ended up becoming a ghost (you must have had the first spirit
+        training lesson with her)."
+      - "**Nel unlocks the Celestian form:** When doing the mission to unlock the Celestian form at
+        the hot springs, you need Nel's relationship at 6 or more. Once Celica has meditated there
+        more than 6 times, Nel will appear in the hot springs guest room, tease Celica, possess her
+        and unlock the Celestian form."
+      - "**Nel's preferences:** After seeing her history in the time machine, talk to Nel and Celica
+        will ask about her preferences in lovers."
+      - text: "**Candy meets Faylen:** At level 10, possess Candy, carry the Spirit Stone, level Candy
+          to 5 or more and explore the [[l_forest|Deepwood Forest]] (Faylen's story must have reached
+          the point where she has been to Asayuh). This starts [[e_faylen|Faylen]]'s relationship,
+          where Nel plays a big part (possessing Faylen, training her body, and more)."
+        since: "0.77"
+      - text: "**Glace takes your body:** At level 10, once Candy has met Faylen, you have been to the
+          first masquerade party with Edgar, Evie can join your party and the Forsaken Keep is
+          unlocked, visit the guild. [[e_icearmor|Glace]] steals Celica's body; Nel helps you get it
+          back (see Glace)."
+        since: "0.77"
+      - text: "**Nel's past, told by her:** After Glace's event and the time machine memories, talk to
+          Nel at home. She tells you about her past and from then on decides your wardrobe now and
+          then (you can switch this off in the suggestions menu)."
+        since: "0.77"
+      - text: "**New hairstyle:** After that, if Nel spends a lot of time in Celica's body while you
+          are in another body, coming home triggers an event where she changes your hair. You get
+          the [[i_himecut|Blonde Hime Cut]]."
+        since: "0.77"
+      - text: "**Nel and the Genie:** Once you have met the [[e_genie|Genie]] and Nel is at level 10,
+          a new talk option about the Genie appears."
+        since: "0.77"
+      - text: "Nel also has hidden events with Violet (she meets her while you sleep, and later
+          introduces her to Evie), with Evie and with Capt. Ceres. They are listed in
+          [[e_slimegirl|Violet]]'s, [[e_evie|Evie]]'s and [[e_pirate|Capt. Ceres]]'s sections."
+        since: "0.77"
+
+  - text: As of version 0.77.5 this is as far as her relationship goes (max bond 11.9, the bar
+      has 12 hearts).
+    since: "0.77"

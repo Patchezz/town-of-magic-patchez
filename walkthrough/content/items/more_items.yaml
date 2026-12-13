@@ -1,0 +1,15 @@
+# Items that no other section of this chapter describes, grouped by where they mainly come
+# from. Generated from the game data: nothing here is typed by hand.
+id: more_items
+chapter: items
+order: 90
+title: More items
+subtitle: (not described above)
+blocks:
+  - text: |
+      Every other item has its own row in the sections above. These are the rest. Each card
+      lists **all** the ways to get the item: shops (with price and conditions), chests, enemy
+      drops, recipes and fusions, event rewards and starting items. Items are grouped by their
+      main source, in that order of priority. "Other" holds the items for which the game code
+      shows no source.
+  - auto: item_catalog

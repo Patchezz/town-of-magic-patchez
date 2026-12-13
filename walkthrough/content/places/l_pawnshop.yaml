@@ -1,0 +1,39 @@
+# Southern District pawn shop - text from shadow's 0.67 guide (p61-62), checked against 0.77.5.
+id: l_pawnshop
+chapter: places
+order: 70
+title: Southern District (Pawn shop)
+image: pdf:p061_1
+blocks:
+  - text: |
+      This is a shop where various items, and story related items, will be bought. If you sell one of your
+      items (for example a potion's bottle), you can buy it back here.
+  - note: The pawn shop is only open at night, from 20:00 to 02:00.
+    since: "0.77"
+  - text: |
+      Prices here are one and a half times the item's normal value. In exchange, the pawn shop pays a bit
+      more when you sell (60% of the value instead of 50% in the other shops).
+    since: "0.77"
+
+  - heading: Item list
+    items:
+      - {item: i_small_wallet, text: "96 coins, at the start of the game"}
+      - {item: i_wait_hourglass, text: "200 coins", since: "0.77"}
+      - {item: i_lucky_cat, text: "240 coins"}
+      - {item: i_xp_talisman, text: "300 coins"}
+      - {item: i_silver_dice, text: "116 coins"}
+      - {item: i_normal_wallet, text: "300 coins, once Morden has shown you how to fuse items and you are
+          carrying more than 100 coins with the small wallet", since: "0.77"}
+      - {item: i_spirit_stone, text: "30 coins, appears during Nel's story when Evie's own Spirit Stone has
+          been stolen (see [[l_abandonedhouse]])"}
+      - {item: i_book_abilityreset, text: "998 coins the first time, 1995 the second and 2997 the third
+          (it can only be bought 3 times). It appears once Celica knows more than 9 moves", since: "0.77"}
+      - {item: i_spellbook_cleanse_dummy, text: "300 coins, only if you let the thieves go at the
+          [[l_eastgate|Main Eastern Gate]]. This is Evie's book; give it back to her", since: "0.77"}
+
+  - heading: Events
+    list:
+      - text: "After you have defeated the Demon of Wrath (in the [[l_wrathtower|Tower of Wrath]]), come
+          back here (you must have visited the shop before) and you will meet Emma, the shop's new
+          clerk."
+        since: "0.77"

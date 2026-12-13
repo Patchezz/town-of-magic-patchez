@@ -1,0 +1,164 @@
+# What's new since the 0.67 guide - overview of content added or first covered in this edition.
+id: whats_new
+chapter: introduction
+order: 20
+title: What's new since the 0.67 guide
+image: char:demonwrath
+since: "0.77"
+blocks:
+  - text: |
+      Shadow's guide stopped at version 0.67.009, right when Celica first reached the
+      [[w_voidvale|Void Vale]] through the [[l_graveyard|Cryptic Chasm Cemetery]]. Version
+      0.77.5 adds a lot after that point. This page is a quick map of what's new: content added
+      to the game after 0.67, and a few older things the old guide never covered. Every name
+      links to the section (or item entry) with the details.
+
+  - heading: Changes to things you already know
+    list:
+      - Celica's level cap is now **95** (it was 90), and so is the cap of most allies.
+        [[e_faylen|Faylen]]'s cap went up from 20 to **45**, and the puppet's from 15 to **60**.
+        See [[faq]].
+      - There are now **7** cursed items (one more than before) and **5**
+        [[i_solarite|Solarites]] (one more), with a new legendary treasure at
+        [[l_snowrockplateau|Snowrock Plateau]].
+      - Many of the old relationships go further, and several characters can now join your
+        party ([[e_miriam|Miriam]], [[e_slimegirl|Violet]] in her own body (late in her story),
+        [[e_lilith|Lilith]], and Liam and Faylen while phantom pirates possess them).
+      - "[[l_wagonshop|Lena's wagon]] now also sells a daily [[i_mystery_box|Mystery Box]] (a
+        random item, its price tells you how good it is, and it can contain treasures you missed
+        in the exploration zones), the [[i_topiegg|Topi Egg]] and items for the fox shrine."
+      - When you play as Faylen later in her story, the [[l_elethshop|Eleth General Shop]] has its
+        own stock of spellbooks for her.
+
+  - heading: "The main story: the Dark World and the seven Demon Generals"
+    text: |
+      After reaching the Void Vale, [[e_lucina|Lucina]] tells Celica about the Sovereign Soul
+      Shards, [[e_noctyra|Noctyra]] visits the guild, and [[e_xantherus|Xantherus]] explains
+      the shards at the [[l_snowcastlehall|Shattered Keep]] (your Celestian powers must be
+      awakened). Lucina then asks for Crystalized Soul Gems and teleports you deeper into the
+      Dark World. Later trips cost gems too, and she sells a [[i_warpvial|Warp Vial]] to get
+      back to her hut.
+
+      Each Demon General works the same way: win 3 battles in the new exploration zone to spot
+      the tower and a Skull Imp running off with its key, defeat the imp to get the key, open
+      the tower and beat the General to receive a Sovereign Soul Shard. The order is fixed by
+      Lucina's teleports: Wrath, then Gluttony, then Lust, then Pride, Greed and Sloth in any
+      order, and Envy last, once the other six are beaten. Collecting 3 shards triggers a second
+      masquerade, and all 7 start Avalloc's investigation, which is where the main story stops
+      in 0.77.5.
+  - table:
+      columns: [General, Area, Exploration zone, Tower]
+      rows:
+        - ["[[e_demonwrath|Wrath]]", "[[w_toxicfalls|Toxic Falls]]", "[[l_toxicbrink]]", "[[l_wrathtower]]"]
+        - ["[[e_demongluttony|Gluttony]]", "[[w_spectralsabrebastions|Spectral Sabre Bastions]]", "[[l_forsakenrift]]", "[[l_gluttonytower]]"]
+        - ["[[e_demonlust|Lust]]", "[[w_amaranthinedelta|Amaranthine Delta]]", "[[l_scarletmaw]]", "[[l_lusttower]]"]
+        - ["[[e_demonpride|Pride]]", "[[w_greenthornvortex|Greenthorn Vortex]]", "[[l_greenthornfields]]", "[[l_pridetower]]"]
+        - ["[[e_demongreed|Greed]]", "[[w_veinspireverge|Veinspire Verge]]", "[[l_goldveinwastes]]", "[[l_greedtower]]"]
+        - ["[[e_demonsloth|Sloth]]", "[[w_ceruleancrossing|Cerulean Crossing]]", "[[l_bonebattlefield]]", "[[l_slothtower]]"]
+        - ["[[e_demonenvy|Envy]]", "[[w_blackboundbasin|Blackbound Basin]]", "[[l_duskfallruins]]", "[[l_envytower]]"]
+
+  - heading: Other new exploration zones
+    list:
+      - "[[l_snowrockplateau|Snowrock Plateau]]: ice golems near the Shattered Keep, unlocked by
+        Miriam's talk about hunting ice golems. It holds one of the Solarites."
+      - "[[l_mushroomforest|Mushroom Forest]] on [[w_mushroomisle|Mushroom Isle]]: a Dark World
+        zone reached through the [[l_snowcastleportal|Shattered Keep Archway]], or through the
+        Cursed Citadel's storyline, or by Lucina's teleport."
+
+  - heading: New characters and storylines
+    list:
+      - "[[e_noctriel|Noctriel]]: a slime demoness of the Dark World who \"wears\" Celica's body.
+        Met in the [[l_amaranthinewoods|Amaranthine Woods]] after the Gluttony and Lust towers;
+        her relationship goes up to level 7. She gives you the [[i_noxtaridol|Noxtar Idol]]."
+      - "[[e_lilith|Lilith]]: a mischievous Dark World fairy you meet in the Gluttony and Lust
+        zones. She follows you back to the town, helps you find the fairy village and later joins
+        your party."
+      - "[[e_xantherus|Xantherus]] and the [[w_snowcastle|Shattered Keep]]: the leader of the
+        Wolfbourne. Noctyra takes you there after her visit to the guild, and the keep has a
+        bedroom you can use as your home."
+      - "[[e_sylvia|Sylvia]]: a banshee who loves Xantherus. Sleep in your room at the Shattered
+        Keep to meet her; she borrows Celica's body for her night visits and gives you her outfit
+        piece by piece."
+      - "[[e_genie|Genie]]: freed from the [[i_magiclamp|Magic Lamp]] found in the
+        [[l_miragetemple|Mirage Temple]] (after Violet's quest there with
+        [[e_mirania|Mirania]]). She can only grant wishes by possessing Celica, and later Celica
+        becomes a genie herself."
+      - "[[e_topi|Topi]]: a small mind creature hatched from the [[i_topiegg|Topi Egg]] sold by
+        Lena, once Elith's story is far enough. Her story leads to the
+        [[l_theater|Crimson Velvet Theater]]."
+      - "[[e_vivi|Vivi]]: her relationship continues up to level 6, including the
+        [[e_pinkpanties|pink panties]] episodes where Celica's spirit ends up somewhere unusual."
+      - "The phantom pirates of the Emerald Galleon: [[e_phantompirate|Penelope]],
+        [[e_phantomelize|Elize]], [[e_phantomclara|Clara]], [[e_phantomcindy|Cindy]],
+        [[e_phantomvalen|Valen]] and [[e_phantomtessa|Tessa]] each take over a body (Celica's,
+        Faylen's, Liam's, Drylia's...). [[e_drylia|Drylia]], the elf at the
+        [[l_beachtreehouse|Beach Treehouse]], has her own storyline with them."
+      - "[[e_velvetia|Velvetia]] and [[e_fortus|Fortus]]: the living hat and the living
+        [[l_cursedcitadel|Cursed Citadel]] in the Void Vale. Get in invisible (Lucina's
+        [[i_invisibilityvial|Invisibility Vial]]) to start it."
+      - "The Shades ([[e_shadeorchid|Orchid]], [[e_shadeamber|Amber]] and [[e_shadejade|Jade]]) at
+        the [[l_forsakenbridge|Forsaken Bridge]]: lose to one and she walks you to her chateau."
+      - "The [[e_doppelganger|Doppelganger]]: Celica's mirror double in the Demoness's chamber,
+        late in the Demoness's story."
+      - "[[e_miriam|Miriam]]: the bounty hunter now has more events and becomes a recruitable
+        ally."
+
+  - heading: New places
+    list:
+      - "[[l_snowcastlehall|Shattered Keep]] (hall, chamber, rooftop, archway and the memorial
+        stone)."
+      - "[[l_cursedcitadel|Cursed Citadel]] and [[l_lucinahut|Lucina's Hut]] in the Void Vale, and
+        the archways linking the Dark World areas."
+      - "[[l_miragetemple|Mirage Temple]] in the Sundry Desert."
+      - "[[l_theater|Crimson Velvet Theater]] in the Eastern District."
+      - "[[l_auction|Giltlock's Auction House]] in the Noble's Quarter: bid against rivals for
+        spirit talismans in the evening."
+      - "[[l_saffronveil|The Saffron Veil]] in Asayuh, run by [[e_samira|Madame Samira]]."
+      - "[[l_noctriellair|Noctriel's Lair]], the three Shade chateaus, and the
+        [[l_sereneforest|Serene Forest]] beyond the Toxic Archway."
+      - "[[l_obelisk|Obelisk of Reminiscence]] in the Dreamworld: replay past events. The
+        Harmonic Resonator next to it plays the game's music."
+
+  - heading: New systems
+    list:
+      - "**Mystic Fox Shrine** ([[l_onsenshrine]]): once Celica is a Celestian and another spirit
+        has influence over her body, Kimiko shows you the shrine at the hot springs. Register a
+        body with a [[i_spiritvesselpaper|Spirit Vessel Paper]], then give each spirit
+        [[i_spirittalisman_inc|Amplification]] or [[i_spirittalisman_dec|Sealing]] talismans to
+        raise or lower its influence, and how often it takes over."
+      - "**Body proficiency and influence**: after reading the
+        [[i_book_bodyproficiency|Body Proficiency]] book (alchemy shop), every spirit that
+        possesses a body builds influence over it, shown as bars. A spirit with enough influence
+        can keep the body for itself. The Genie and Sylvia, for example, gain influence over
+        Celica and unlock things when it is maxed."
+      - "**Bond links**: the [[i_book_bondlinks|Bond Links]] book adds a graph of how all the
+        characters feel about each other to the party screen."
+      - "**Achievements**: there are now dozens of achievements for story milestones, hidden
+        events and bosses (see [[achievement_list]])."
+      - "**Nel's suggestions**: ask Nel \"Can I offer some suggestions?\" to choose where she
+        goes and which allies she takes when she takes over (see [[easter_eggs]])."
+
+  - heading: Maximum relationship levels in 0.77.5
+    table:
+      columns: [Character, Max level]
+      rows:
+        - ["[[e_ghost|Nel]]", "12"]
+        - ["[[e_slimegirl|Violet]]", "10"]
+        - ["[[e_evie|Evie]]", "7"]
+        - ["[[e_demoness|Demoness]]", "7"]
+        - ["[[e_faylen|Faylen]]", "7"]
+        - ["[[e_noctriel|Noctriel]]", "7"]
+        - ["[[e_pirate|Capt. Ceres]]", "6"]
+        - ["[[e_icearmor|Glace]]", "6"]
+        - ["[[e_vivi|Vivi]]", "6"]
+        - ["[[e_selena|Selena]]", "5"]
+        - ["[[e_galiene|Galiene]]", "4"]
+        - ["[[e_elith|Elith]]", "4"]
+        - ["[[e_edgar|Edgar]]", "4"]
+        - ["[[e_bert|Bert]]", "3"]
+        - ["[[e_fairy|Lily]]", "2"]
+        - ["[[e_kitsune|Kimiko]]", "2"]
+        - ["[[e_topi|Topi]]", "2"]
+        - ["[[e_genie|Genie]]", "2"]
+        - ["[[e_lilith|Lilith]]", "2"]
+        - ["[[e_sylvia|Sylvia]]", "2"]

@@ -1,0 +1,48 @@
+id: e_skullimpwrath_A
+aliases: [e_skullimpgluttony_A, e_skullimplust_A, e_skullimppride_A, e_skullimpgreed_A, e_skullimpsloth_A, e_skullimpenvy_A]
+chapter: enemies
+order: 290
+group: Regular enemies
+title: Skull Imps
+images: [char:skullimpwrath, char:skullimplust, char:skullimpgreed]
+since: "0.77"
+blocks:
+  - text: |
+      There is one Skull Imp for each of the seven sins, and each one carries the key to its demon's
+      tower. Their element depends on the sin, so check the right table below.
+  - heading: Location
+    text: |
+      In each hostile Netherworld zone, after you have won a few battles there, you find the door of a
+      sin tower and see its Skull Imp run off. From then on the imp sometimes shows up when you
+      explore that zone, alone or together with the zone's usual enemy:
+  - list:
+      - "Wrath (Fire): [[l_toxicbrink|Toxic Brink]], drops the [[i_demonwrathkey]] ([[e_demonwrath|Wrath Demon]])"
+      - "Gluttony (Water): [[l_forsakenrift|Forsaken Rift]], drops the [[i_demongluttonykey]] ([[e_demongluttony|Gluttony Demon]])"
+      - "Lust (Dark): [[l_scarletmaw|Scarlet Maw]], drops the [[i_demonlustkey]] ([[e_demonlust|Lust Demon]])"
+      - "Pride (Wind): [[l_greenthornfields|Greenthorn Fields]], drops the [[i_demonpridekey]] ([[e_demonpride|Pride Demon]])"
+      - "Greed (Electric): [[l_goldveinwastes|Goldvein Wastes]], drops the [[i_demongreedkey]] ([[e_demongreed|Greed Demon]])"
+      - "Sloth (Water): [[l_bonebattlefield|Bone Battlefield]], drops the [[i_demonslothkey]] ([[e_demonsloth|Sloth Demon]])"
+      - "Envy (Dark): [[l_duskfallruins|Duskfall Ruins]], drops the [[i_demonenvykey]] ([[e_demonenvy|Envy Demon]])"
+  - heading: Wrath
+    auto: enemy
+    of: [e_skullimpwrath_A]
+  - heading: Gluttony and Sloth
+    auto: enemy
+    of: [e_skullimpgluttony_A, e_skullimpsloth_A]
+  - heading: Lust and Envy
+    auto: enemy
+    of: [e_skullimplust_A, e_skullimpenvy_A]
+  - heading: Pride
+    auto: enemy
+    of: [e_skullimppride_A]
+  - heading: Greed
+    auto: enemy
+    of: [e_skullimpgreed_A]
+  - heading: Status ailments
+    text: Nothing. The Envy imp's hits drain your Health.
+  - heading: Notes
+    text: |
+      The imps are weak, but they try to flee the battle, more and more often as their Health drops.
+      If one escapes you get nothing and have to find it again; only when you defeat it do you get the
+      tower key. Hit it with its counter element or a strong dark or Light spell so it goes down in as
+      few turns as possible. They give no other reward.

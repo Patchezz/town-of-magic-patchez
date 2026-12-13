@@ -1,0 +1,32 @@
+# Sundry Oasis (PDF p52).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_oasis
+chapter: locations
+order: 110
+title: Sundry Oasis
+image: pdf:p052_1
+blocks:
+  - heading: How to unlock
+    text: |
+      To unlock it you first have to explore the [[l_sands|Scorching Sands]] and trigger the event where
+      you meet Liam in the [[l_desertruins|Celestian ruins]]. You also need to have found the
+      [[l_eleth|elven enclave]] in the [[l_mistymarsh|Misty Marsh]] and to have seen the meeting with the
+      Order of Mages at the guild. Then going to the [[l_guild|guild]] alone between 07:00 and midnight will
+      trigger an event where Edgar sends Celica and Evie to the ruins to check on a moping Liam. A pair
+      of "sword appraisers" (one of them is Silver [[e_jack|Jack]]) run off with his sword, and you all
+      chase the thieves to this location.
+    since: "0.77"
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      [[e_alraune_A|Alraune]], level 50 in the morning up to 54 before dawn.
+
+  - heading: Events
+    since: "0.77"
+    list:
+      - There are no story events at the oasis itself in 0.77.5. It is a good place to farm
+        [[i_cactube|Cactube]], [[i_asayuhsilk|Asayuh Silk]] and [[i_elfsage|Elf Sage]].

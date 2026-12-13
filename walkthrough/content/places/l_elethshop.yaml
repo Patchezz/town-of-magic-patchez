@@ -1,0 +1,29 @@
+# Eleth General Store - text from shadow's 0.67 guide (p84), checked against 0.77.5.
+id: l_elethshop
+chapter: places
+order: 210
+title: Eleth General Store
+image: pdf:p084_1
+blocks:
+  - text: |
+      Once you finally enter the elves' home ([[l_eleth|Eleth]]) this location will be available. You can
+      buy new spells and alchemy books here. Open from 06:30 to 00:00.
+
+  - heading: Item list
+    auto: shop
+    shop: eleth_shop
+    notes:
+      i_book_advancedalchemy: "at Alchemy level 55 (raises the Alchemy cap)"
+      i_spellbook_meteor: "once Celica knows Fireball and Rocksmash"
+      i_spellbook_maelstorm: "once Celica knows Thunderbolt and Tornado"
+      i_spellbook_icerain: "once Celica knows Iceburst and Bubbleblast"
+
+  - heading: Spell books for Faylen
+    since: "0.77"
+    text: |
+      When you come here playing as [[e_faylen|Faylen]] (Celica possessing Faylen's body), after the scene
+      where Faylen visits the magic shop (her bar at 3.9), the shopkeeper sells spell books that only
+      Faylen's body can learn:
+  - since: "0.77"
+    auto: shop
+    shop: eleth_faylen_shop

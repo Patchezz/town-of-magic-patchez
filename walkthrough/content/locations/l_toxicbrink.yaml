@@ -1,0 +1,49 @@
+# Toxic Brink - new since the 0.67 guide, the first Demon General's zone in the Dark World.
+id: l_toxicbrink
+chapter: locations
+order: 200
+title: Toxic Brink
+image: map:l_toxicbrink
+since: "0.77"
+blocks:
+  - heading: How to unlock
+    steps:
+      - "You need to have done the Shattered Keep introduction, set your home at the Keep, used the
+        [[l_snowcastleportal|Shattered Keep Archway]] once (so the [[l_mushroomportal|Fungal Archway]] is on
+        the map) and become a Celestian."
+      - At least two days after the Shattered Keep introduction, go to the [[l_snowcastlehall|Shattered Keep Main Hall]].
+        [[e_xantherus|Xantherus]] talks to you about the shards in the Dark World.
+      - Go to [[l_lucinashop|Lucina's shop]] in the Dark World and choose "Ask about proof…".
+        [[e_lucina|Lucina]] asks for 50 Crystalized Soul Gems.
+      - Gather 50 [[i_soul_gem|Crystalized Soul Gems]] (the [[l_graveyard|Cryptic Chasm Cemetary]] and the
+        [[l_mushroomforest|Mushroom Forest]] are good for this), come back and ask about the proof again.
+        Lucina takes the gems and teleports you, alone, to the Toxic Brink. You get a
+        [[i_warpvial|Warp Vial]], which takes you back to Lucina's hut.
+      - Go back to Lucina's shop to talk to her about what happened. After this she offers a teleport
+        service ("Can you teleport me to another location?"); the Toxic Brink costs 5 soul gems.
+
+  - heading: Drop list
+    items:
+      - item: i_soul_gem
+        text: "the chests here only contain soul gems."
+
+  - heading: Enemies
+    text: |
+      [[e_darkcape_A|Dark Capes]]. Below level 85 they have your level; from level 85 on they are level
+      85–89. While you are looking for the Tower of Wrath key, [[e_skullimpwrath_A|Skull Imps]] also show up:
+      about one fight in four is a Skull Imp alone and one in four is a Skull Imp together with a Dark Cape.
+
+  - heading: Events
+    list:
+      - "**Tower of Wrath:** after you win 3 battles here, Celica spots a giant tower and finds its door
+        locked. A Skull Imp runs off with the key. From now on Skull Imps appear in the fights here;
+        defeat one to get the [[i_demonwrathkey|Tower of Wrath Key]]."
+      - "Use the key at the door of the Tower of Wrath and go inside: you face the Wrath Demon (level 90).
+        You get the [[i_soulshardwrath|Sovereign Soul Shard: Wrath]], your first Sovereign Soul Shard."
+      - "After defeating the Wrath Demon, go to Lucina's shop: she shows you more places where shards are
+        hidden, starting with the [[l_forsakenrift|Forsaken Rift]]."
+      - "**Toxic Archway:** once you have defeated the Wrath Demon and talked to Lucina after she sent you
+        here, keep exploring. When you have won 7 battles here, Celica finds a portal, the
+        [[l_toxicportal|Toxic Archway]]. Ring the [[i_light_bell|Bell of Dawn]] there to reach the
+        [[l_sereneportal|Archway of Serenity]] in the normal world, where the
+        [[e_hermit|Forest Hermit]] can then be met in the Serene Forest."

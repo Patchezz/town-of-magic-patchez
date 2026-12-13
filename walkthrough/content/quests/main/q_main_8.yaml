@@ -1,0 +1,83 @@
+# Main story part 8. New in 0.77. Checked against 0.77.5: renpy_events_lucina.rpy (proof, lucina_warp,
+# teleport list and costs), renpy_events_demonwrath/gluttony/lust/pride/greed/sloth/envy.rpy,
+# renpy_battle.rpy (Skull Imp keys), renpy_events_lilith.rpy, renpy_events_darkworld.rpy (archways),
+# renpy_events_trixi.rpy, renpy_events_hermit.rpy, renpy_events_emma.rpy, scheduler.rpy lines 340-460.
+id: q_main_8
+chapter: quests
+order: 9
+title: "Main story 8: The seven demon generals"
+subtitle: (the Dark World and the Sovereign Soul Shards)
+image: char:demonwrath
+since: "0.77"
+blocks:
+  - text: |
+      Xantherus has told you that the Demon King's power is tied to seven Sovereign Soul Shards,
+      each held by one of his demon generals in a tower of the Dark World. [[e_lucina|Lucina]] can
+      teleport you there, for a price in [[i_soul_gem|Crystalized Soul Gems]]. Each general guards
+      one shard: Wrath, Gluttony, Lust, Pride, Greed, Sloth and Envy.
+
+  - heading: How a demon tower works
+    steps:
+      - Explore the area Lucina sends you to. After winning 3 battles there you see a giant tower, and a
+        Skull Imp runs off with the door key.
+      - Keep exploring the area. When a Skull Imp shows up in a battle, defeat it before it escapes, and
+        you get the tower's key.
+      - Go to the tower's door (it is now on that area's map) and use the key. Inside, a prompt lets
+        you prepare first; then you fight the demon general and get its Sovereign Soul Shard.
+
+  - heading: Travelling
+    text: |
+      Each time Lucina teleports you, she gives you a [[i_warpvial|Warp Vial]] that brings you back
+      to [[l_lucinahut|Lucina's Hut]]. The first trip to a new area costs 50 Crystalized Soul Gems
+      (20 for the Mushroom Forest), later trips cost 5. Lucina tells you when an ally of yours can't
+      come along.
+
+  - heading: Steps
+    steps:
+      - text: "Go to [[l_lucinashop|Lucina's shop]] and \"Ask about proof…\". She wants 50 Crystalized
+          Soul Gems. Pay them and she sends you to the [[l_toxicbrink|Toxic Brink]] in Toxic Falls."
+      - text: Come back (Warp Vial) and go to Lucina's shop to confront her. From now on she can teleport
+          you ("Can you teleport me to another location?"); the Toxic Brink always costs 5 gems.
+      - text: "Toxic Brink: find the [[l_wrathtowerdoor|Tower of Wrath]], get the
+          [[i_demonwrathkey|Tower of Wrath Key]] from the Skull Imp and defeat the
+          [[e_demonwrath|Wrath Demon]] for the [[i_soulshardwrath|Sovereign Soul Shard of Wrath]]."
+      - text: Go back to Lucina's shop. She shows you more places to warp to, starting with the
+          [[l_forsakenrift|Forsaken Rift]] and the Mushroom Forest.
+      - text: "Forsaken Rift: after 3 wins you meet [[e_lilith|Lilith]], and right after that you find
+          the [[l_gluttonytowerdoor|Tower of Gluttony]]. Get the
+          [[i_demongluttonykey|key]] and defeat the [[e_demongluttony|Gluttony Demon]] for the
+          [[i_soulshardgluttony|Gluttony shard]]."
+      - text: "After meeting Lilith, Lucina can also send you to the [[l_scarletmaw|Scarlet Maw]]. After
+          3 wins you meet Lilith again (she is looking for a treasure); after one more win you find the
+          [[l_lusttowerdoor|Tower of Lust]]. Get the [[i_demonlustkey|key]] and defeat the
+          [[e_demonlust|Lust Demon]] for the [[i_soulshardlust|Lust shard]]."
+      - text: "Go into the [[l_lusttower|Tower of Lust]] again: Lilith finds her treasure there and asks
+          you to meet her at the [[l_abyssportal|Abyssal Archway]]. With Lilith in your party, cross
+          back to Agranor through the archway and she enters Granoria. This is **required**: only then
+          does Lucina offer the next three areas. (Lilith's story goes on from here, see
+          [[e_lilith]].)"
+      - text: "Lucina now offers the [[l_greenthornfields|Greenthorn Fields]],
+          the [[l_goldveinwastes|Goldvein Wastes]] and the [[l_bonebattlefield|Bone Battlefield]]. Do
+          them in any order, the same way: the [[e_demonpride|Pride Demon]] gives the
+          [[i_soulshardpride|Pride shard]], the [[e_demongreed|Greed Demon]] the
+          [[i_soulshardgreed|Greed shard]] and the [[e_demonsloth|Sloth Demon]] the
+          [[i_soulshardsloth|Sloth shard]]."
+      - text: "With those six shards, Lucina offers the [[l_abyssalcradle|Abyssal Cradle]]. Your first
+          trip there reveals the [[l_duskfallruins|Duskfall Ruins]] nearby. Win 3 battles there, get the
+          [[i_demonenvykey|key]] from the Skull Imp and go into the [[l_envytower|Tower of Envy]]."
+      - text: "During the fight the [[e_demonenvy|Envy Demon]] steals your body and you are left in
+          hers. Follow the events: a strange girl, [[e_trixi|Trixi]], meets you at the tower door, then
+          at the Abyssal Cradle, then at the Duskfall Ruins. In the end Lucina helps you fight the Envy
+          Demon in your own body, and you get the last shard, the [[i_soulshardenvy|Envy shard]]."
+      - text: With all seven shards, go on to [[q_main_9|part 9]]. (Part 9 starts as soon as you have
+          three shards, so you can also do it in the middle of this part.)
+
+  - heading: Optional on the way
+    list:
+      - text: "After the Wrath Demon and 7 wins at the Toxic Brink you find the
+          [[l_toxicportal|Toxic Archway]], which leads to the [[l_sereneforest|Serene Forest]] and an odd
+          [[e_hermit|Forest Hermit]]."
+      - text: After the Wrath Demon, [[e_emma|Emma]] shows up at the [[l_pawnshop|Pawn Shop]].
+      - text: "After the Gluttony and Lust Demons, and once Lilith has entered Granoria,
+          [[e_noctriel|Noctriel]] can be met in the [[l_amaranthinewoods|Amaranthine Woods]] (see her
+          page)."

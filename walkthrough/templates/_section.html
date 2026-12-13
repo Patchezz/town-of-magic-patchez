@@ -1,0 +1,7 @@
+{% import "_blocks.html" as blk %}
+{% do B.enter(s.id) %}<section class="sec {{ s.layout|default('') }}" id="{{ s.id }}"{{ blk.sa(s) }}{% set ents = B.section_entities(s) %}{% if ents %} data-ent="{{ ents }}"{% endif %}>
+  {% set pics = s.images if s.images else ([s.image] if s.image else []) %}
+  {% if pics %}<div class="pics">{% for p in pics %}{% set u = img(p) %}{% if u %}<img src="{{ u }}" alt="">{% endif %}{% endfor %}</div>{% endif %}
+  <h2 class="sectitle">{{ s.title }}{% if s.subtitle %} <span class="subtitle">{{ s.subtitle }}</span>{% endif %}{{ blk.badge(s) }}</h2>
+  {% for b in s.blocks or [] %}{{ blk.block(b, s, loop.index0) }}{% endfor %}
+</section>

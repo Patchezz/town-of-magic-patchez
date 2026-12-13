@@ -1,0 +1,38 @@
+# Snowy Haven Hot Springs - new section for 0.77.
+id: l_onsenentrance
+chapter: places
+order: 350
+title: Snowy Haven Hot Springs
+image: map:l_onsenentrance
+aliases: [l_onsenreception, l_onsendiningroom, l_onsenzenroom, l_onsenshowerroom, l_onsenbaths,
+  l_onsenbalcony, l_onsenguestroom, l_onsenguestroombed]
+blocks:
+  - text: |
+      A hot spring inn in the Snowrock Valley, run by [[e_kitsune|Kimiko]]. Open from 06:30 to 00:00.
+
+  - heading: How to unlock
+    text: |
+      In [[l_dwarfcitycenter|Dirn Kibhar]], after the Dwarf King sends you to the
+      [[l_liontemple|Lion's Temple]], bring the [[i_inferno_globe|Inferno Globe]] to the watchman at the
+      Northern Gate. Once the gate is open the Snowrock Valley opens: the hot springs, the
+      [[l_snowvillagecenter|Snowrock Village]] and the Glacial Grotto entrance. Your first visit to the hot
+      springs introduces Kimiko.
+
+  - heading: What you can do
+    list:
+      - "Talk to Kimiko at the entrance and choose **Hot springs…** to check in. The first time she gives
+        you a tour, which opens the reception, the dining room, the meditation room, the shower room, the
+        guestroom and its balcony. You can bring your party along as guests."
+      - "Inside you can **Shower** in the shower room, **Meditate** in the meditation room and **Dine** in
+        the dining room (use the action button in each room). The guestroom is where you sleep."
+      - "Ask Kimiko about the special meditation ritual to start meditating. Meditation is how Celica
+        becomes a Celestian (see [[e_kitsune]])."
+
+  - heading: Events
+    list:
+      - "After meditating more than 3 times, Celica becomes worried about the meditation (in the
+        guestroom). After more than 6 times (and with Nel's story advanced), Nel learns that Celica is a
+        Celestian."
+      - "Once Celica has some Celestian power and someone else has possessed her body, Kimiko shows you
+        the [[l_onsenshrine|Mystic Fox Shrine]] from the guestroom balcony."
+      - "Many of [[e_kitsune|Kimiko]]'s relationship scenes (washing your back, the bath) happen here."

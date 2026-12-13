@@ -1,0 +1,76 @@
+# Main story part 1. From shadow's location pages (p40-42, p65-69, p74, p81) and checked against
+# 0.77.5: renpy_events_intro/plaza/guild/eastgate/forest/morden/toymaker.rpy, bert_talk in
+# renpy_events_bert.rpy, scheduler.rpy lines 14-53.
+id: q_main_1
+chapter: quests
+order: 2
+title: "Main story 1: A new mage in Agranor"
+subtitle: (the guild, the slime boss, the toymaker and Morden)
+image: char:giantslime
+blocks:
+  - text: |
+      Celica arrives in Agranor by ship. [[e_galiene|Galiene]] takes her to the captain of the Red
+      Phoenix guild, [[e_edgar|Edgar]], who gives her the [[i_spellbook_magicarrow|Book of Magic
+      Arrow]] and a home in the western district. From here on, the guild is where the story moves
+      forward: [[e_bert|Bert]] hands out the assignments and most big scenes start at the
+      [[l_guild|Red Phoenix Guild HQ]].
+
+  - heading: Steps
+    steps:
+      - After the introduction you are at the [[l_plaza|Central Plaza]]. The guild, the
+        [[l_alchemyshop|Alchemy and Technique Shop]] and the [[l_clothingshop|Accessories and
+        Equipment shop]] are on the map. Go to the [[l_guild|guild HQ]] (southern district) for a short
+        scene where you see Morden, a member of the Order of Mages.
+      - text: Talk to [[e_bert|Bert]] and ask "What should I do?". He tells you to hunt monsters in the
+          forest beyond the main gate to the east. The [[l_eastgate|Main Eastern Gate]] and the Quests
+          menu are added.
+        since: "0.77"
+      - Go to the Main Eastern Gate. After a short event the [[l_forest|Deepwood Forest]] is unlocked.
+        Explore it and win at least one battle.
+      - Go back to Bert and ask "What should I do?" again. He tells you to visit the
+        [[l_tavern|Tavern]] in the Old Harbor District to the west. Go there once. The barkeeper will
+        help you as a guide for the events available to you at the moment.
+      - text: Once you are **level 4** and have been to the tavern, go to the guild. Bert will tell
+          [[e_evie|Evie]] to take you to the [[l_magicshop|Spells and Magic Shop]] in the eastern
+          district, where you can buy your first spell books. From now on Bert has the option "Are
+          there any new assignments?".
+        since: "0.77"
+      - text: Once you are **level 5** (the old guide said 6), explore the Deepwood Forest. You will
+          fight your first boss, a giant slime that can spawn normal ones, and Evie helps you. There is
+          a prompt before the battle, so you can go and make potions first if you want. Defeating it
+          unlocks the [[l_blossomwoods|Fullblossom Woods]], the [[l_cave|Dimore Cave]] and the lake
+          area of the map.
+        since: "0.77"
+      - text: Let a day pass. Once you have explored the Fullblossom Woods at least once, go to the
+          guild. The toymaker, [[e_toymaker|Phineas Pholly]], asks for help and the
+          [[l_toystore|Magical Toy Wonderland]] is unlocked. Visit the toy store, and he asks you for
+          [[i_fairydust|Fairy Dust]]. Explore the Fullblossom Woods; a fairy appears and runs away.
+          Chase her 3 times and you find the [[l_fairytree|Fairy Tree]], where you give the fairy
+          ([[e_fairy|Lily]]) a [[i_plumberry|Plumberry]] for the Fairy Dust. Bring it to Phineas and he
+          gives you a [[i_cavekey|Stone Emblem]]. Finishing this quest is **required** for the story
+          later (the Count's invitation in part 3, and the Stone Emblem opens Furnace Fields in part 2).
+        since: "0.77"
+      - text: "Morden: let a day pass after the slime boss, then go to the [[l_plaza|Central Plaza]]
+          during the day. This needs either 3 visits to the Accessories and Equipment shop or the guild
+          scene of part 2 (the one that opens the beach). Morden ignores you if your Allure is 0, so wear
+          something that gives Allure, like the [[i_silver_allure_pendant|Silver Allure Pendant]] that
+          [[e_selena|Selena]] gives you when you find her house key. Morden gives you the
+          [[i_stoneslab|Stone Slab]] and [[l_lab|Morden's Lab]] is unlocked."
+        since: "0.77"
+      - text: Let another day pass. When you have explored the Fullblossom Woods, visit Morden's Lab
+          and he explains the Fusemaster (item fusion). This scene is needed for part 3.
+        since: "0.77"
+      - When you have reached **level 8**, go on to [[q_main_2|part 2]].
+
+  - heading: Useful things to do at the same time
+    list:
+      - "[[e_galiene|Galiene]] gives you your first [[i_health_potion_2|Health potion II]] in the
+        Deepwood Forest once you are carrying enough coins to buy the [[i_book_alchemy|Book of
+        Alchemy Basics]], and tells you to buy it. Alchemy is needed for potions, including the Energy
+        potions that keep you awake after midnight in part 2."
+      - "[[e_selena|Selena]], the witch in the plaza, has lost her house key. Help her; later parts of
+        the story need her storyline to be past the key (see [[e_selena]])."
+      - "[[e_lucan|Lucan]] appears at the Main Eastern Gate after your first day once you can do
+        alchemy, and opens the [[l_groceryshop|grocery shop]]. Spending 200 coins there brings
+        [[e_galiene|Galiene]] to see her brother, which opens her [[l_gardencafe|Garden Cafe]]. You
+        need the cafe in part 4."

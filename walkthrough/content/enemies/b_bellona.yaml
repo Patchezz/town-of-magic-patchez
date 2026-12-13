@@ -1,0 +1,23 @@
+id: e_bellona
+chapter: enemies
+order: 540
+group: Bosses
+title: Bellona, the Queen Bee
+image: char:bellona
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_bellona]
+  - heading: When
+    text: |
+      You first face her at the [[l_waterway|Fairlily Lake]] together with [[e_miriam|Miriam]]. That
+      fight is scripted and ends after three of Bellona's turns. Later you can challenge her by
+      talking to her; she is then level 80 (or more). Your first win gives you a [[i_honeyjar]].
+  - heading: Status ailments
+    text: |
+      Like her [[e_beegirl_A|Bee-Girls]], she can poison you with her sting and leave you Bound in
+      honey.
+  - heading: Notes
+    text: |
+      Ice ([[i_spellbook_iceburst|Iceburst]]) deals ×1.5 damage. Carry an [[i_antipoison_potion_1]]
+      or use [[i_spellbook_cleanse|Cleanse]].

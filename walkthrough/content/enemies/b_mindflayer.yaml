@@ -1,0 +1,26 @@
+id: e_mindflayer
+chapter: enemies
+order: 520
+group: Bosses
+title: Mindflayer
+image: char:mindflayer
+blocks:
+  - auto: enemy
+    of: [e_mindflayer]
+  - heading: When
+    text: |
+      The first time during [[e_faylen|Faylen]]'s storyline, when the staff is revealed and the Warden
+      shows his true form. He is level 12, or your level if you are higher. Afterwards you get the
+      [[i_mindflayer_ring]].
+
+      While you wear the ring, a white Cyclopus can appear in the [[l_mistymarsh|Misty Marsh]] (see
+      [[e_cyclopus_A]]). If it takes over Celica's mind you are brought before the Mindflayer and fight
+      the white Cyclopus and the Mindflayer together, both at your level. The first time this happens
+      you get the [[i_spellbook_darknova]] afterwards.
+  - heading: Status ailments
+    text: His Darkrings cause confusion.
+  - heading: Notes
+    text: |
+      He can turn invisible, and while he is invisible he takes no damage, so use those turns to heal
+      or prepare. His Dark Lightning hits the whole party. Light spells deal ×2.5 damage,
+      the dark and base elements less than normal. An [[i_anticonfusion_potion_1]] helps.

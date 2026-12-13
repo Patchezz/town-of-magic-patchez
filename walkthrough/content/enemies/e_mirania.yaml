@@ -1,0 +1,24 @@
+id: e_mirania
+chapter: enemies
+order: 790
+group: Bosses
+title: Mirania
+image: char:mirania
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_mirania]
+  - heading: When
+    text: |
+      First at the [[l_miragetempleentrance|Mirage Temple Entrance]], and again during [[e_slimegirl|Violet]]'s story
+      with [[e_fargrim|Fargrim]] on your side. Level 90, or your level if higher; cursed items are switched off.
+      In the first fight you can surrender, and if you lose the fight ends.
+  - heading: Status ailments
+    text: |
+      Her stare can petrify you (Petrification).
+  - heading: Notes
+    text: |
+      Like the [[e_lamia_A|Lamia]] she is Fire and Earth with a hidden weakness to Ice, and she has three times
+      the Health of a normal enemy. Dark spells (×1.56), [[i_spellbook_tornado|Tornado]] and
+      [[i_spellbook_bubbleblast|Bubbleblast]] (×1.5) work best. She also has a lot of lewd attacks: she undresses
+      Celica and fondles her.

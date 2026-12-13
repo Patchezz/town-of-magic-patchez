@@ -1,0 +1,31 @@
+# Dirn Kibhar, the dwarf city - new section for 0.77.
+id: l_dwarfcitycenter
+chapter: places
+order: 305
+title: Dirn Kibhar (the dwarf city)
+image: map:l_dwarfcitycenter
+aliases: [l_dwarfthroneroom, l_dwarfbridge, l_dwarfcitysnowdoor, l_godrinworkshop]
+blocks:
+  - text: |
+      The kingdom of the dwarves, behind the [[l_dwarfcitydoor|Dirn Kibhar entrance]] at the Fairlily Lake.
+      Show the [[i_dwarfcrest|Dwarven Royal Crest]] to the guard there and the city center and the
+      [[l_mine|Dirn Kibhar Mine]] open. In the city you will also find the
+      [[l_bakery|Sweetway Bakery]] and [[l_dwarflab|Galgatin's lab]].
+
+  - heading: Places and events
+    list:
+      - "**Dirn Kibhar Center**: after you have explored the Mine once, an event here takes you to the
+        Sweetway Bakery."
+      - "**Dirn Kibhar Northern Gate**: it opens when Avalloc suggests the hot springs to you at the
+        [[l_mystictower|Mystic Tower]] (after you met the masked dwarf at the masquerade, the first
+        masquerade with Edgar, and Avalloc has learned that Celica is a Celestian). Go to the gate: you meet
+        the dwarf watchman at the frozen door, and the **Throne Room** opens."
+      - "**Dirn Kibhar Throne Room** (open 06:30 to 00:00): your first visit there, you meet the Dwarf King.
+        He suggests you go to the [[l_liontemple|Lion's Temple]], where you get the
+        [[i_inferno_globe|Inferno Globe]]. Give the globe to the watchman at the Northern Gate; talk to him
+        until the gate is thawed and opened. This leads to the Snowrock valley and the
+        [[l_onsenentrance|Snowy Haven Hot Springs]]."
+      - "**Dirn Kibhar Royal Bridge**: opens during the Mirage Marauders' dwarf crown heist (late in
+        [[e_slimegirl|Violet]]'s story with Fargrim)."
+      - "**Godrin's Workshop** (open 06:30 to 00:00): Godrin works here after he finished
+        [[l_nelhomenew|Nel's new home]]."

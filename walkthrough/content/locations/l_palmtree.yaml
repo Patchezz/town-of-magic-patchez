@@ -1,0 +1,42 @@
+# Palmtree Spot (PDF p43).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_palmtree
+chapter: locations
+order: 30
+title: Palmtree Spot
+image: pdf:p043_1
+blocks:
+  - heading: How to unlock
+    text: |
+      You get to this spot through the first events of [[e_ghost|Nel]]. Keep going with her story until
+      Nel has taken over your body for the third time and Evie finds you (everybody now thinks the
+      ghost is gone, see [[e_ghost]]).
+    since: "0.77"
+
+  - text: |
+      Then go to the [[l_guild|guild]] alone between 07:00 and midnight. Nel follows you there, and
+      [[e_galiene|Galiene]] gives you a new assignment: a new type of monster just south of the
+      Deepwood forest. Palmtree Spot is added to your map.
+
+      The first time you explore here you get a message about paralysis. The jellyfish here can
+      paralyze you, so bring [[i_antiparalysis_potion_1|Anti-Paralysis potions]]: they cure paralysis
+      and also make you immune for a while. The [[i_banastar|Banastar]] used in them drops here.
+    since: "0.77"
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      [[e_jellyfish_A|Electric Jellyfish]], level 10 in the morning up to 14 before dawn.
+
+  - heading: Events
+    list:
+      - text: "After you win **3 battles** here, exploring alone triggers a cutscene where you meet the
+          [[e_fisherman|fisherman]]. The [[l_fishermandock|Fisherman's Dock]] becomes available."
+        since: "0.77"
+      - text: "The [[i_lanternempty|Empty Lantern]] is needed for the [[i_lantern|Lantern]] that lets you
+          explore the [[l_cave|Dimore Cave]]. Once you have won **5 battles** here, the next treasure
+          chest you find is guaranteed to be the Empty Lantern."
+        since: "0.77"

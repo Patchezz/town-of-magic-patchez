@@ -1,0 +1,13 @@
+# Fusions at Morden's Lab - generated from the 0.77.5 fusion table (renpy_events_fusion.rpy).
+id: fusion_list
+chapter: items
+order: 100
+title: Fusions at Morden's Lab
+since: "0.77"
+blocks:
+  - text: |
+      Every fusion the fuse master at [[l_lab|Morden's Lab]] can do. Put the two items in the
+      fusion menu and they become the result. Equipment can only be fused once it is mastered
+      (see [[equipment]]); if one of the two items was equipped, the result is equipped
+      straight away.
+  - auto: fusions

@@ -1,0 +1,25 @@
+id: e_demonlust
+chapter: enemies
+order: 620
+group: Bosses
+title: Lust Demon
+image: char:demonlust
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_demonlust]
+  - heading: When
+    text: |
+      Defeat the Lust [[e_skullimpwrath_A|Skull Imp]] at the [[l_scarletmaw|Scarlet Maw]] to get the
+      [[i_demonlustkey]], then enter the [[l_lusttower|Tower of Lust]]. The demon is level 92.
+      Winning gives you the [[i_soulshardlust]].
+  - heading: Status ailments
+    text: |
+      Her whip hits the whole party and causes Masochism (you feel pleasure as you take damage).
+      Some of her molest attacks lower your Willpower.
+  - heading: Notes
+    text: |
+      When she is close to death she can use Demonic Lust, a blown kiss that fills Celica's lust bar
+      to the top or puts an ally in a trance. She can't use it on Celica in Celestian Form, which is
+      also immune to Masochism, so transform for the last part of the fight if you can. Light deals
+      ×2.5 damage.

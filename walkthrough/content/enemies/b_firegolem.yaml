@@ -1,0 +1,22 @@
+id: e_firegolem_A
+chapter: enemies
+order: 530
+group: Bosses
+title: Fire Golem
+image: char:firegolem
+blocks:
+  - auto: enemy
+    of: [e_firegolem_A]
+  - heading: When
+    text: |
+      The guardian of the [[l_liontemple|Lion's Temple]]. It attacks during your first visit, which
+      becomes possible after you have met the dwarf king. It is level 60, or your level if you are
+      higher. Cursed items are switched off.
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      It has about three times the Health of a normal enemy and regenerates every turn, and its Golem Beam
+      (Fire) hits the whole party. Besides being Fire, it has hidden resistances to Fire and Earth.
+      [[i_spellbook_bubbleblast|Bubbleblast]] (×1.5) is the best choice, then the dark spells (×1.25);
+      Icerain only deals ×0.75 because of its Ice half.

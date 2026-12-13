@@ -1,0 +1,21 @@
+id: e_manastalker_A
+aliases: [e_manastalker_B]
+chapter: enemies
+order: 130
+group: Regular enemies
+title: Mana Stalker
+image: pdf:p165_1
+blocks:
+  - auto: enemy
+    of: [e_manastalker_A, e_manastalker_B]
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      This particular enemy starts without MP; instead, every time it molests Celica it drains
+      Celica of her MP. With enough MP it can unleash its energy-based attacks, and those deal quite
+      the amount of damage.
+  - since: "0.77"
+    text: |
+      The small energy ball needs only 5 MP, the big one 30 MP and hits much harder, so don't let it
+      hold you for long. All spells deal their normal damage.

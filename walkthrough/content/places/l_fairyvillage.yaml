@@ -1,0 +1,26 @@
+# Glimmerleaf Glade, the fairy village - new section for 0.77.
+id: l_fairyvillage
+chapter: places
+order: 365
+title: Glimmerleaf Glade (the fairy village)
+image: map:l_fairyvillage
+since: "0.77"
+aliases: [l_fairyplaza, l_fairyhome, l_oberonhome, l_puckhome, l_sylphiehome, l_pixellahome, l_lilithhome]
+blocks:
+  - text: |
+      The village of the fairies, reached from the [[l_willowforest|Willow Forest]]. Inside there is the
+      Fairy Plaza and the homes of the fairies: Lily's, Oberon's, Puck's, Sylphie's, Pixella's and Lilith's.
+
+  - heading: How to unlock
+    text: |
+      Win 3 battles in the Willow Forest and you find the glade. In [[e_fairy|Lily]]'s story you decide to
+      help [[e_kitsune|Kimiko]] and Lily goes looking for her village (event at the
+      [[l_fairytree|Fairy Tree]]); the fairies agree to help Kimiko when you arrive.
+
+  - heading: Events
+    list:
+      - "After your first arrival, Pixella restores Kimiko (the event plays at the
+        [[l_onsenentrance|hot springs]])."
+      - "In [[e_lilith|Lilith]]'s story: Lilith arrives at the village (with Lilith in your party), shows
+        you her fairy home at the Fairy Plaza, wants to try her mallet (a day later), and later asks for
+        more items from the dark world once you have collected 7 Sovereign Soul shards."

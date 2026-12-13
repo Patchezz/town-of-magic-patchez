@@ -1,0 +1,42 @@
+# Dimore Cave (PDF p44).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_cave
+chapter: locations
+order: 40
+title: Dimore Cave
+image: pdf:p044_1
+blocks:
+  - heading: How to unlock
+    text: |
+      In this particular location you need to have the [[i_lantern|Lantern]] equipped to be able to
+      explore it; without it Celica says it's too dark. The location is available after beating the
+      slime boss in the [[l_forest|Deepwood forest]], but you first need to craft the Lantern.
+
+  - heading: Making the Lantern
+    since: "0.77"
+    text: |
+      The Lantern is a fusion at [[l_lab|Morden's Lab]]: [[i_lanternempty|Empty Lantern]] +
+      [[i_lightcrystal|Light Crystal]]. The Empty Lantern is a gold chest at
+      [[l_palmtree|Palmtree Spot]] (guaranteed once you have won 5 battles there). The Light Crystal is
+      sold at the [[l_alchemyshop|Alchemy and Technique Shop]].
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      Groups of three [[e_rockspitter_A|Rock Spitters]], level 15 in the morning up to 19 before dawn.
+
+  - heading: Events
+    list:
+      - text: "After you win **3 battles** here, exploring with the Lantern equipped you will find a stone
+          door with an empty slot where you need to put an item to enter a new area. For that you need the
+          [[i_cavekey|Stone Emblem]], which the toymaker ([[e_toymaker|Phineas Pholly]]) gives you when
+          you bring him the [[i_fairydust|Fairy dust]]. If you don't have it yet, choose \"Give up\" and
+          the door shows up again later. Using the emblem unlocks the [[l_magmamounds|Magma Mounds]]."
+        since: "0.77"
+      - text: "Once you have won 5 battles here, if you have the basic [[i_treasure_finder|Treasure
+          Finder]] equipped, the next treasure chest is guaranteed to be the [[i_silver_ore|Silver
+          Ore]]."
+        since: "0.77"

@@ -1,0 +1,46 @@
+# The seven sin demons of the Dark World, as a group. New for 0.77.5.
+id: sin_demons
+chapter: story_characters
+order: 170
+title: The seven sin demons
+image: char:skullimplust
+since: "0.77"
+blocks:
+  - heading: Who are they
+    text: |
+      Seven powerful demons, one for each sin, each in their own tower in a different region of the
+      Dark World: the [[e_demonwrath|Wrath]], [[e_demongluttony|Gluttony]], [[e_demonlust|Lust]],
+      [[e_demonpride|Pride]], [[e_demongreed|Greed]], [[e_demonsloth|Sloth]] and
+      [[e_demonenvy|Envy]] demons. Each of them holds a **Sovereign Soul Shard**, and the main story
+      is about collecting all seven: [[e_lucina|Lucina]] explains what they are, and bringing them
+      to the Demon King is meant to make him vulnerable.
+  - heading: How to reach each demon
+    text: |
+      It works the same way for all seven:
+
+      1. Win battles in the area next to the tower (3 wins, 4 for Lust). Celica spots a Skull Imp near
+         the sealed tower door.
+      2. Keep exploring there until you meet the Skull Imp in battle and beat it. It drops the
+         tower's key.
+      3. Go into the tower and defeat the demon. You get its Sovereign Soul Shard.
+  - heading: Where they are
+    table:
+      columns: [Demon, Area to win battles in, Tower, Shard]
+      rows:
+        - ["Gluttony", "[[l_forsakenrift]] (the door is found during your first meeting with [[e_lilith|Lilith]])", "[[l_gluttonytower]]", "[[i_soulshardgluttony]]"]
+        - ["Lust", "[[l_scarletmaw]] (4 wins, after Lilith's second meeting)", "[[l_lusttower]]", "[[i_soulshardlust]]"]
+        - ["Wrath", "[[l_toxicbrink]]", "[[l_wrathtower]]", "[[i_soulshardwrath]]"]
+        - ["Pride", "[[l_greenthornfields]]", "[[l_pridetower]]", "[[i_soulshardpride]]"]
+        - ["Greed", "[[l_goldveinwastes]]", "[[l_greedtower]]", "[[i_soulshardgreed]]"]
+        - ["Sloth", "[[l_bonebattlefield]]", "[[l_slothtower]]", "[[i_soulshardsloth]]"]
+        - ["Envy", "[[l_duskfallruins]]", "[[l_envytower]]", "[[i_soulshardenvy]]"]
+  - heading: Notes
+    list:
+      - The Envy demon is different. During the fight the demon swaps bodies with Celica, and the shard only
+        comes later at the [[l_duskfallruins|Duskfall Ruins]], with the help of Lucina and Trixi.
+      - Defeating the Lust demon lets Lilith take her "treasure" from the Tower of Lust (the
+        [[i_luststrapon|Lust's Strap-on]]), and the Lust demon visits Celica at night afterwards.
+      - Defeating Lust and Gluttony (plus Lilith's trip to Granoria) is needed to meet
+        [[e_noctriel|Noctriel]]. After Envy is defeated, Lilith can bring Envy's dagger to Granoria.
+      - Several stories wait for a number of shards. Three shards for Edgar's second masquerade party,
+        all seven for Lilith's item carrying and for Avalloc's search for Gaius.

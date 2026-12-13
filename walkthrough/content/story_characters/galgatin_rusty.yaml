@@ -1,0 +1,29 @@
+# Galgatin and Rusty - the dwarf inventor and his robot. New short entry for 0.77.5.
+id: e_galgatin
+aliases: [e_rusty]
+chapter: story_characters
+order: 70
+title: Galgatin & Rusty
+images: [char:galgatin, char:rusty]
+since: "0.77"
+blocks:
+  - heading: Who are they
+    text: |
+      Galgatin is a dwarf inventor in Dirn Kibhar, the dwarf city; Rusty is his little robot.
+      Galgatin's great invention is a **time machine**.
+  - heading: Where to find them
+    text: |
+      Both in [[l_dwarflab|Galgatin's Lab]] in the dwarf city. Rusty is only there until his
+      time-travel accident.
+  - heading: What they do for you
+    list:
+      - Win 3 battles in the [[l_mine|Dirn Kibhar Mine]] and you save Rusty from monsters. You meet
+        Galgatin and his lab is unlocked.
+      - On a later day (once [[e_avalloc|Avalloc]] knows about your Celestian origin) Rusty travels
+        through time by accident. As in shadow's guide, talk with Galgatin, select "Can't we use the
+        time machine to get Rusty back" and answer yes all three times he asks; then sleep and come back
+        the next day for the follow-up. After that Galgatin knows about Celica's Celestian origin.
+      - From then on the time machine shows "memories" that belong to other characters' stories, for
+        example [[e_ghost|Nel]]'s past, [[e_icearmor|Glace]]'s past, the [[e_pirate|pirates]]' past,
+        the [[e_genie|Genie]]'s origin and a scene for [[e_elith|Elith]]. Some of them need Nel to
+        possess you during the trip.

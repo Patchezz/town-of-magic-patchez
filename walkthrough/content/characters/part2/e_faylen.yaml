@@ -1,0 +1,198 @@
+# Faylen - the elf High Seer whose body Nel and Celica use for spirit training.
+# Text kept from shadow's 0.67 guide (p132-135), checked against the 0.77.5 code,
+# and continued from 2.9 up to the current cap (6.9).
+id: e_faylen
+chapter: characters
+order: 80
+title: Faylen
+image: pdf:p132_1
+blocks:
+  - heading: Meeting conditions
+    text: |
+      First of all you should have seen her visit to Agranor. That happens after you have found the
+      [[l_eleth|elves' enclave]], Liam has lost his sword and you have done the guild events with
+      Galiene and Avalloc: exploring the [[l_forest|Deepwood forest]] triggers the event to "meet"
+      Faylen, and Galiene takes her to the lighthouse, where Avalloc will meet you. After that you
+      need to have triggered her events in the elven enclave (at the [[l_elethhouse|Eleth house]]) and
+      finished the trip to the desert town of Asayuh she sends you on, up to the event at the
+      [[l_desertruins|Sundry Celestian Ruins]] where Jack reveals who he is and Liam gets his sword back.
+
+      Now you need Nel's relationship at **10 or higher** (and her story far enough that you can
+      possess the puppet), and you must be carrying the [[i_spirit_stone|Spirit Stone]]. Possess the
+      puppet ([[e_puppet|Candy]]), go to the Deepwood forest and level up until Candy is **level 5**,
+      then explore again and the event will trigger, where you will meet Faylen again.
+      Celica will give the Spirit Stone to Faylen.
+
+      Return to your body and go to the Eleth house **alone** (nobody in your party). Nel will possess
+      Faylen and you get the Spirit Stone back; this is where Faylen's relationship bar appears. Nel
+      starts accommodating Faylen's body for your use in the [[l_abandonedhouse|Abandoned House]]
+      (where you met Nel): go talk with her there. It takes a couple of days (two at least), then
+      visit the Abandoned House again and you can start her relationship. Now you can start using
+      Faylen's body.
+  - heading: Fortune teller
+    since: "0.77"
+    text: |
+      The old guide said Faylen does not appear in the fortune teller's relationship advice because
+      her story was part of Nel's. That is no longer true: up to the point where Nel has trained her
+      body, the hints still come under Nel's name, but after that Faylen has her own entry with hints
+      for every step below.
+
+  - heading: Enemy drop
+    text: You can't fight this character.
+
+  - heading: Perks
+    text: |
+      This character is used mainly for spirit training, meaning another character you can play as
+      on limited maps. She allows you to finish certain quests, like the Mindflayer quest (her
+      **Staff of Reveal** skill dispels demonic illusions), and alongside [[e_pirate|Ceres]]'
+      relationship she becomes an ally when one of Ceres' crew takes over her body. When she is
+      possessed and becomes an ally, her moveset is the same as when you control her, wind based
+      spells. When she joins your party she is raised to at least level 55.
+  - list:
+      - "At 2 you unlock [[l_elethiumtreehouse|Faylen's Home]], her house in the enclave, with
+        [[l_elethiumtreehousebedroom|her bedroom]], where you find the
+        [[i_spellbook_holyrain|Book of Holy Rain]] (see 1.9 – 2)."
+      - text: "At 4, while you are Faylen, the [[l_elethshop|Eleth General Shop]] sells you elf-only
+          spell books that only Faylen can learn: [[i_spellbook_glacialshock_faylen|Glacial Shock]],
+          [[i_spellbook_firevortex_faylen|Fire Vortex]], [[i_spellbook_meteor_faylen|Meteor Shower]],
+          [[i_spellbook_icerain_faylen|Icerain]] and [[i_spellbook_mudfist_faylen|Mudfist]]."
+        since: "0.77"
+      - text: "Faylen gets two new outfits: **Lingerie** (at 3) and **Mage** (at 6). The 5 – 6 event
+          also gives Celica the [[i_mysticbustier|Mystic Bustier]] and [[i_mystictights|Mystic Tights]]."
+        since: "0.77"
+      - text: "Her affection item, [[i_affection_faylen|Faylen's Affection]], is sold at the
+          [[l_wagonshop|Wandering Wagon of Wonders]] once Nel has finished training her body. It fills
+          her bar up to the next x.9 and costs 55 coins for every 0.1 it adds."
+        since: "0.77"
+
+  - heading: Events with other characters
+    list:
+      - "Her relationship could be considered an extension of [[e_ghost|Nel]]'s relationship: almost
+        all of her events have Nel in them, and from 4.9 on several steps need Nel's own story to have
+        moved forward."
+      - "[[e_pirate|Capt. Ceres]]: not an event, but she will become a vessel for one of Ceres'
+        crewmates, Cindy, becoming an ally. Once Ceres' story has gone far enough, Cindy waits in the
+        [[l_deserttowntreasurecave|Treasure Cave]]; go there while you are possessing Faylen and agree
+        to give her the body. Later Valen (another crewmate) and Liam's real sword event also need
+        Cindy to be in Faylen's body."
+      - "[[e_puppet|Candy]], the puppet: you meet Faylen as the puppet, and at the end of the current
+        story Faylen's own spirit ends up in the puppet for a while (see 6 – 6.9)."
+
+  - heading: Increase relationship method
+    text: |
+      Just possess her and then go explore and fight monsters: every battle you win **as Faylen**
+      raises her bond by 0.1. Battles won with Faylen in your party while Cindy is in her body count
+      too.
+  - since: "0.77"
+    list:
+      - Possess her and use the [[i_dildo|dildo]] in her home or bedroom (lewdness 30 or more, once a
+        day). This raises her bond as long as her own spirit is still in her body.
+      - While you are Faylen and Nel is in Celica's body, talk to Nel; she often kisses you, and that
+        raises Faylen's bond too.
+      - Buy [[i_affection_faylen|Faylen's Affection]] at the wagon.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.9"
+        text: Go and fight monsters in Faylen's body.
+      - range: "0.9 – 1"
+        text: |
+          Leave Faylen's body and return to your own body, now ask Nel to take over. She will go check
+          on Faylen and the event will take place.
+
+          The first time you go back to possess her after this, you will discover that she expects
+          you to also use her body for your own fun. Also at this point Nel will appear in the scene
+          in Celica's body wearing the full pajama outfit; you get the
+          [[i_pompomslippers|Pompom Slippers]] in this event.
+
+          At this point you can continue with the Mindflayer quest to get the Dark Nova spell, but
+          consider leveling Faylen to level 12 at least; still, it's better to level her to 20.
+      - range: "1 – 1.9"
+        text: Go and fight monsters in Faylen's body.
+      - range: "1.9 – 2"
+        text: |
+          For this part you need to level up Faylen first, she must be **level 10+**. She also has to
+          be herself (not possessed by anyone). Then go to the [[l_elethhouse|Eleth house]] as a
+          **spirit** and alone; a new cutscene will play, and now a new location,
+          [[l_elethiumtreehouse|Faylen's Home]], will become available.
+
+          Note: if you go back to her house, possess her and then use the [[i_dildo|dildo]] you will go
+          to her bedroom (you need a lewdness of 30 or more to be able to masturbate, and can only do
+          it once a day). In her bedroom, as Faylen, a "Check the books…" button becomes available and
+          you will get the [[i_spellbook_holyrain|Holy Rain spell book]].
+      - range: "2 – 2.9"
+        text: Go and fight monsters in Faylen's body, or go to her house, possess her and masturbate.
+      - range: "2.9 – 3"
+        since: "0.77"
+        text: |
+          Make sure Faylen is herself (not possessed). Then let Nel take control of Celica's body and
+          go to [[l_elethiumtreehouse|Faylen's Home]] (with nobody in your party). Nel puts your spirit
+          into Faylen and you both pick new clothes for her: this unlocks Faylen's **Lingerie** outfit.
+      - range: "3 – 3.9"
+        since: "0.77"
+        text: |
+          Fight monsters in Faylen's body, masturbate with her body, or kiss Nel while you are Faylen.
+
+          Optional event (raises both Faylen and Nel): at least one day after the 2.9 – 3 event,
+          possess Faylen, have Nel take over Celica's body, put Faylen in her **Lingerie** outfit and
+          visit Faylen's Home alone. You can do this one at any later level too.
+      - range: "3.9 – 4"
+        since: "0.77"
+        text: |
+          Possess Faylen and visit her home while the stores are open (07:00 – 23:50), alone. Celica
+          takes Faylen to the elves' magic shop and from now on Faylen can buy the elf-only spell books
+          there (see Perks).
+      - range: "4 – 4.9"
+        since: "0.77"
+        text: Same as before, fight as Faylen, masturbate with her body or kiss Nel.
+      - range: "4.9 – 5"
+        since: "0.77"
+        text: |
+          This step needs Nel's story to have moved forward: you must have seen Nel's second memory in
+          [[l_dwarflabtank|Galgatin's Time-Machine]] (Leraie visits her again) and then talked to Nel
+          at home so that she tells you about her past and starts choosing Celica's clothes (see
+          [[e_ghost|Nel]]). Until then the fortune teller has no hint for Faylen.
+
+          Then make sure Faylen is herself, let Nel take control of Celica's body and go to Faylen's
+          Home with nobody in your party. Nel teaches Celica how to **expel a spirit** from the body
+          she possesses.
+      - range: "5 – 5.9"
+        since: "0.77"
+        text: Fight as Faylen, kiss Nel as Faylen, or buy her affection item.
+      - range: "5.9 – 6"
+        since: "0.77"
+        text: |
+          You also need Nel's "anchor" spirit-training event, which happens at your home when Nel has
+          taken over Celica's body (it becomes possible a day after you unlocked Faylen's Home; the
+          fortune teller says "improve your bond with Nel" until it is done).
+
+          Then, with Faylen being herself, visit [[l_elethiumtreehouse|Faylen's Home]]. Nel and
+          Celica dress up together: Faylen gets her **Mage** outfit and Celica gets the
+          [[i_mysticbustier|Mystic Bustier]] and [[i_mystictights|Mystic Tights]].
+      - range: "6 – 6.9"
+        since: "0.77"
+        text: |
+          Fight as Faylen and kiss Nel as before. There are three more story events at this level:
+
+          1. Celica must have her **Celestian form** already. Possess Faylen while Nel is in Celica's
+             body, and push Faylen's own spirit out of her body: once your influence over her body is
+             strong enough, her spirit is expelled when you go to sleep in her body (sleeping in her
+             body and masturbating with it raise that influence). Then sleep in
+             [[l_elethiumtreehousebed|Faylen's bed]] (in her bedroom) with nobody in your party. When
+             you wake up, Nel and Celica take Faylen's body to the hot springs.
+          2. At least one day later, make sure nobody is possessing Faylen, let Nel take control of
+             Celica's body while the stores are open and go home. Nel teaches Celica how to expel a
+             spirit into another body, Faylen ends up in the puppet, and you meet Elaran.
+          3. One more day later, do the same again (Faylen free, Nel in control, store hours, at home)
+             and Faylen meets the court nobles.
+
+  - heading: Hidden events
+    since: "0.77"
+    list:
+      - Once Celica has her Celestian form, while you are Faylen and Nel is in Celica's body, go to the hot springs'
+        [[l_onsenzenroom|Meditation Room]] with just the two of you and meditate during the day
+        (08:00 – 19:55). Nel may interrupt the meditation to tease Faylen (it doesn't happen every
+        time), which raises Faylen's bond several times.
+
+  - text: |
+      As of version 0.77.5 this is as far as her relationship goes (6.9).

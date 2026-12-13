@@ -1,0 +1,34 @@
+id: e_demongreed
+chapter: enemies
+order: 640
+group: Bosses
+title: Greed Demon
+image: char:demongreed
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_demongreed]
+  - heading: When
+    text: |
+      Defeat the Greed [[e_skullimpwrath_A|Skull Imp]] at the [[l_goldveinwastes|Goldvein Wastes]] to
+      get the [[i_demongreedkey]], then enter the [[l_greedtower|Tower of Greed]]. The demon is
+      level 93. Winning gives you the [[i_soulshardgreed]].
+  - heading: Status ailments
+    text: Through his gems (see below) he can lower your Speed, Arcane and Cooldown, seal your items and put a death countdown on you.
+  - heading: Notes
+    text: |
+      He summons magic gems that fight next to him, each with its own element:
+  - list:
+      - "Health Gem and Magic Gem (no element): drain your Health or MP."
+      - "Soul Gem (Dark): steals your [[i_soul_gem|Crystalized Soul Gems]]."
+      - "Item Gem (Electric): seals your items."
+      - "Arcane Gem (Water): lowers your Arcane."
+      - "Cooldown Gem (Ice): lowers your Cooldown."
+      - "Speed Gem (Fire): lowers your Speed."
+      - "Light Gem (Light): casts Light Drain."
+      - "Doom Gem (Earth, resists Light): summoned when he is close to death. It casts Death, a
+        countdown that kills when it fills up, so destroy it first."
+  - text: |
+      Break the gems quickly with their counter element (dark spells work on most of them, but not on
+      the Light Gem), then go back to the demon.
+      Light deals ×2.5 damage to him, Earth ([[i_spellbook_rocksmash|Rocksmash]]) ×1.2.

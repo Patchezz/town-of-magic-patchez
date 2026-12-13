@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block bodyclass %}home{% endblock %}
+{% block body %}
+<div class="cover" id="top">
+  {% if book.cover_image %}<img src="{{ img(book.cover_image) }}" alt="" loading="eager" fetchpriority="high">{% endif %}
+  <h1>{{ book.title }}</h1>
+  <p class="byline">{{ md(book.byline)|striptags }}</p>
+  <p class="ver">Updated for game version {{ book.game_version }}</p>
+</div>
+{{ md(book.intro) }}
+{% if pdf_name %}<p><a href="@ROOT@{{ pdf_name }}">Download this guide as a PDF</a> (A4, clickable links and bookmarks).</p>{% endif %}
+<h2 id="contents">Contents</h2>
+<ol class="contents">
+{% for c in chapters %}
+  <li><a href="#{{ c.id }}">{{ c.title }}</a>{% if c.blurb %} <span class="muted">· {{ c.blurb }}</span>{% endif %}
+  {% if c.sections %}<div class="seclist">{% for s in c.sections %}<a href="#{{ s.id }}">{{ s.title }}</a>{% if s.since %}<i class="newdot" data-since="{{ s.since }}">●</i>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}
+  </li>
+{% endfor %}
+{% if downloads is defined %}<li><a href="#downloads">Downloads</a> <span class="muted">· the guide as a PDF, the mods, credits</span></li>{% endif %}
+</ol>
+<p class="muted legend"><i class="newdot on">●</i> marks sections that are not in the old guide. Choose a version in the top bar (<b>Highlight changes since</b>) to see what is new or changed after it. The whole guide is this one page, so Ctrl+F finds anything.</p>
+{% for ch in chapters %}
+<div class="chap" id="{{ ch.id }}">
+{% include "_chapter.html" %}
+</div>
+{% endfor %}
+{% if downloads is defined %}
+<div class="chap" id="downloads">
+{% include "_downloads.html" %}
+</div>
+{% endif %}
+{% endblock %}

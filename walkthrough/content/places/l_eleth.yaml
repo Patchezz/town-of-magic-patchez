@@ -1,0 +1,31 @@
+# Eleth Elven Enclave - text from shadow's 0.67 guide (p83), checked against 0.77.5.
+id: l_eleth
+chapter: places
+order: 200
+title: Eleth elven enclave
+image: pdf:p083_1
+aliases: [l_elethhouse, l_elethcentralsquare]
+blocks:
+  - heading: Unlock conditions
+    text: |
+      You need to explore the [[l_mistymarsh|Misty Marsh]]. After you have won 5 battles there, Celica
+      finds the hidden path the next time you explore it.
+    since: "0.77"
+
+  - heading: Events
+    list:
+      - "First you need to have unlocked the ancient celestian ruins, have triggered the event where you
+        'meet' [[e_faylen|Faylen]], and finally have Edgar join the discussion in the lighthouse. You will
+        be delegated as the person (the ambassador) to talk with the elves, but you need to make the guard
+        let you pass… just keep selecting talk with him; his dialogue will change each time until Faylen
+        comes for you. She will use her staff on you and discover that you are a Celestian… after that
+        she takes you to the Eleth House and gives you the [[i_celestianruinkey|Celestian Key]]. The
+        [[l_elethshop|Eleth General Store]] opens too."
+      - text: "Right after that first visit, going to the Eleth House again triggers the next story event,
+          where Faylen tells you to visit Asayuh (the desert town)."
+        since: "0.77"
+      - text: "Later in Faylen's story, after the puppet has met Faylen during Nel's ghost training, Nel
+          possesses Faylen for the first time in the Eleth House. When Faylen's bar is at 1.9 (her body
+          level 10 or more), a scene here unlocks [[l_elethiumtreehouse|Faylen's Home]]. See
+          [[e_faylen]]."
+        since: "0.77"

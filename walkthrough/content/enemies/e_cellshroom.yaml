@@ -1,0 +1,23 @@
+id: e_cellshroom_A
+chapter: enemies
+order: 210
+group: Regular enemies
+title: Cellshroom
+image: char:cellshroom
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_cellshroom_A]
+  - heading: Location
+    text: |
+      [[l_mushroomforest|Mushroom Forest]] in the Netherworld. It matches your level until you are
+      above level 85, then it is level 85 to 89.
+  - heading: Status ailments
+    text: Its root attack lowers your Speed (Speed Minus).
+  - heading: Notes
+    text: |
+      It is a strong grabber and can cage Celica inside itself. When it is badly hurt it may flee
+      the battle, so finish it quickly; you only get its reward (10
+      [[i_soul_gem|Crystalized Soul Gems]]) if you beat it. During [[e_velvetia|Velvetia]]'s story a
+      Cellshroom sometimes holds something glowing inside; defeat it before it escapes to free what
+      it holds.

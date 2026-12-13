@@ -1,0 +1,28 @@
+id: e_alraune_A
+aliases: [e_alraunebiter_low, e_alraunebiter_high]
+chapter: enemies
+order: 110
+group: Regular enemies
+title: Alraune
+image: pdf:p163_1
+blocks:
+  - auto: enemy
+    of: [e_alraune_A]
+  - heading: Status ailments
+    since: "0.77"
+    text: She can bind you with vines (Bound status), which is how she starts all her attacks.
+  - heading: Notes
+    text: |
+      This enemy does not inflict damage on its own, it depends on her summons (the Biters); the
+      only thing she can do herself is bind the target. Once she runs out of MP she can only bind
+      your party.
+  - since: "0.77"
+    text: |
+      She regains a little MP every turn, so she will summon again if the fight drags on. While she
+      holds Celica she also heals herself and her Biters.
+
+      The Alraune has no element, but she and her Biters have hidden weaknesses to Fire and Dark
+      (×1.5) and hidden resistances to Water (strong, ×0.44) and Earth (×0.67). Use
+      [[i_spellbook_fireball|Fireball]], [[i_spellbook_darkbomb|Darkbomb]] or
+      [[i_spellbook_darknova|Darknova]], and avoid [[i_spellbook_rocksmash|Rocksmash]],
+      [[i_spellbook_bubbleblast|Bubbleblast]] and [[i_spellbook_icerain|Icerain]].

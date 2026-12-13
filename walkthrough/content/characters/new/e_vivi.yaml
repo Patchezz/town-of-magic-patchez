@@ -1,0 +1,113 @@
+# Vivi - the Count's maid, a demon living with Glace in the puppet shack.
+# The 0.67 guide only had a short note about her (p150). Rewritten from the 0.77.5 code.
+id: e_vivi
+aliases: [e_maid]
+chapter: characters
+order: 130
+title: Vivi
+subtitle: (the Count's maid)
+image: chibi:vivi
+blocks:
+  - heading: Meeting conditions
+    text: |
+      Vivi is the maid you see at the [[l_mansion|Count's mansion]], but she is really a demon,
+      and her whole storyline runs alongside [[e_icearmor|Glace]]'s. You meet her properly during
+      Glace's story: once Glace has agreed to find a new body for Celica, possess the
+      [[e_puppet|puppet]] and go back home. A cutscene plays where Glace moves out to live with
+      Vivi in the [[l_puppetshack|puppet shack]] (same map spot as the mystic tower), and Vivi casts a
+      spell on Celica and Glace. This unlocks the puppet shack and starts Vivi's relationship.
+
+      Her bar shows up the first time her bond goes up (see 0 – 0.9 below).
+
+      Where to find her: on weekdays during the day she works as a maid at the Count's mansion;
+      in the evening, at night and on weekends she is at the puppet shack (before you meet Eeris
+      she is always at the mansion).
+
+  - heading: Enemy drop
+    text: |
+      She doesn't drop anything. You can only fight her in two situations: as Celica, when she and
+      Glace are the only ones at the place (you then end up fighting Glace), and, later in her story,
+      with any body you control. **Beating her lowers her bond by 0.5**, so don't win against her if
+      you are trying to raise it. Losing to her later in her story means she wears you as her
+      panties (see Hidden events).
+
+  - heading: Perks
+    text: |
+      She can't join your party. Through her you get to work at the mansion as a maid, which pays
+      **500 coins** on the first and the third of those days, and she is the way into the
+      pink panties events. Her affection item, [[i_affection_vivi|Vivi's Affection]], is sold in
+      [[l_wagonshop|Lena's wagon]] once you have worked at the mansion with her: it fills her bar
+      up to the next x.9 and costs 55 coins for every 0.1 it adds.
+
+  - heading: Events with other characters
+    list:
+      - "[[e_icearmor|Glace]]: everything Vivi does happens together with Glace, so you will move both
+        storylines forward at the same time. Several of Vivi's steps need a certain bond with Glace."
+      - "[[e_edgar|Edgar]]: you need to have been to the first masquerade party at the mansion with
+        Edgar before Vivi takes you to work there."
+      - Eeris, Vera and Luna, the other maids of the mansion, appear in her events. Eeris is the maid
+        who has gone missing; you find her during your second day of work there.
+
+  - heading: Increase relationship method
+    text: |
+      Let Glace take over Celica's body. After a takeover Glace often goes to the puppet shack to kiss
+      Vivi or spend the night with her, and each kiss raises Vivi's bond by 0.1. You can also
+      control the puppet or Celica's spirit and **talk** to Vivi while Glace (in Celica's body) is
+      with her: she kisses Glace and her bond goes up by 0.1. Or buy her affection item from Lena's
+      wagon.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.9"
+        text: Let Glace take your body. Now and then she will kiss Vivi at the puppet shack, raising her
+          bond by 0.1 per kiss until it reaches 0.9.
+      - range: "0.9 – 1"
+        text: Let Glace take your body once more. With Vivi's bond at 0.9 Glace always takes Vivi to bed
+          at the puppet shack, and her bond becomes 1.
+      - range: "1 – 1.9"
+        text: Keep letting Glace take over (kisses and nights with Vivi), or talk to Vivi while Glace has
+          your body.
+      - range: "1.9 – 2"
+        text: |
+          You need: Glace's puppet-strings event done (her own 1.9 – 2 step), Glace's bond at 2.9, and
+          the first masquerade party with [[e_edgar|Edgar]] seen. Then, as the puppet, walk around
+          town between **7:00 and 17:00**. Vivi and Glace take the puppet to the Count's mansion to work
+          as a maid for the day. You get 500 coins and Vivi's bond becomes 2.
+      - range: "2 – 2.9"
+        text: |
+          Raise her bond to at least 2.1 (the fortune teller also tells you to raise Glace to 3.9).
+          While Glace has your body, walk around town as the puppet during the day (7:00 – 17:00)
+          again: you go back to work at the mansion and meet Eeris. Then keep raising Vivi to 2.9.
+      - range: "2.9 – 3"
+        text: |
+          With Vivi at 2.9 and Glace at 3.9, wait at least two days after meeting Eeris. Then, while
+          Glace has your body, walk around town as the puppet between 7:00 and 17:00. You end up at the
+          mansion with Eeris and Vivi, Vivi's bond becomes 3 and you get another 500 coins.
+      - range: "3 – 3.9"
+        text: |
+          Same methods as before. To move on you also need Glace's story to have reached the point
+          where Celica's spirit becomes Glace's new panties: as Celica's spirit, find Glace (in your
+          body) alone with Vivi and choose "Glace, I want to understand your perspective…" (see
+          [[e_icearmor]]). That scene also gives Vivi 0.1.
+      - range: "3.9 – 4"
+        text: As a spirit, visit the puppet shack while Glace has your body. Vivi tries on her pink
+          panties and her bond becomes 4.
+      - range: "4 – 4.9"
+        text: Same methods as before.
+      - range: "4.9 – 5"
+        text: As a spirit, visit the puppet shack while Glace has your body again. Celica wakes up as
+          Vivi's panties and Vivi's bond becomes 5.
+      - range: "5 – 5.9"
+        text: Same methods as before. This is the end of her bar.
+
+  - heading: Hidden events
+    list:
+      - If you talk to Vivi as Celica while wearing Glace's armor and nobody else is with you, she
+        "lends a hand" and pushes Glace's takeover along; if Glace is already close to taking over,
+        she takes your body right there. If you aren't wearing the armor she just tells you she
+        wants to see you in it.
+      - After Vivi has tried on her pink panties, any body you control can fight her. If you lose,
+        Celica's spirit ends up as her panties.
+      - When Glace takes your body, Glace may also go to Evie instead of Vivi (see [[e_icearmor]]).
+
+  - text: As of version 0.77.5 this is as far as her relationship goes (bond 5.9).

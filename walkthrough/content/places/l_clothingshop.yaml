@@ -1,0 +1,32 @@
+# Accessories and Equipment shop - text from shadow's 0.67 guide (p70-72), checked against 0.77.5.
+id: l_clothingshop
+chapter: places
+order: 60
+title: Accessories and equipment shop
+image: pdf:p070_1
+blocks:
+  - text: |
+      Here you will be buying almost all of your equipment. The first batch of equipment is available from
+      the beginning (the shop opens on the first visit to the [[l_plaza|central plaza]]); after Nel's story
+      reaches the guild event that opens the [[l_palmtree|Palmtree Spot]], more items are added to it.
+      Open from 06:30 to 00:00. Each item is sold once; after you buy it (or an upgraded version of it from
+      [[l_lab|Morden's Lab]]) it is gone from the shelves.
+
+  - heading: Item list
+    auto: shop
+    shop: clothing_shop
+    notes:
+      i_freedom_brooch: "after the guild event that opens the Palmtree Spot (Nel's story)"
+      i_lucky_freedom: "after the guild event that opens the Palmtree Spot (Nel's story)"
+      i_traveler_talisman: "after the guild event that opens the Palmtree Spot (Nel's story)"
+
+  - note: Only the first five items (arcane ring, will bracelet, watch, potion timer and treasure finder)
+      are always on the shelves. The rest share the remaining space, so if an item is missing, buy
+      something and let a day pass.
+    since: "0.77"
+
+  - heading: Events
+    list:
+      - text: "Visiting this shop 3 times is one of the ways to make Morden appear in the
+          [[l_plaza|central plaza]] (after the Slime boss)."
+        since: "0.77"

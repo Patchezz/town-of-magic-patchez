@@ -1,0 +1,20 @@
+id: e_graham
+chapter: enemies
+order: 780
+group: Bosses
+title: Graham
+image: char:graham
+blocks:
+  - auto: enemy
+    of: [e_graham]
+  - heading: When
+    text: |
+      On the way to Dirn Kibhar: after Liam has "joined" your party at the [[l_waterfall|Emerline Falls]], you
+      meet Graham at the [[l_waterway|Fairlily Lake]] (see [[q_main_5]]). Liam fights him alone and you only watch.
+      The battle ends after five turns, or when Liam falls, and Graham is at least level 75.
+  - heading: Status ailments
+    text: |
+      Nothing.
+  - heading: Notes
+    text: |
+      A Dark swordsman with one plain attack. Light spells would deal ×2.5 damage to him, but Celica takes no part in the fight.

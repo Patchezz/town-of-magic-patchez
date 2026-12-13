@@ -1,0 +1,26 @@
+# Blacksand Cave / Treasure Cave - text from shadow's 0.67 guide (p86), checked against 0.77.5.
+id: l_deserttowncave
+chapter: places
+order: 250
+title: Blacksand cave / treasure cave
+image: pdf:p086_1
+aliases: [l_deserttowntreasurecave]
+blocks:
+  - text: |
+      You will discover this location when starting [[e_pirate|Captain Ceres]]' relationship: after the
+      thieves' leader has revealed his identity and Joanna has told you about the phantom pirate, go to the
+      [[l_deserttownport|Asayuh Port]] between midnight and 03:30 to meet a pirate ghost. Talk to the
+      ghost and you will be taken here.
+    since: "0.77"
+
+  - heading: Events
+    list:
+      - "Having [[e_galiene|Galiene]] in your party, visiting here will trigger an event where the cave
+        will be opened and you will continue with Captain Ceres' relationship. (If you are stuck, Faylen
+        can give you a hint when you talk to her.) From then on the location is the Treasure Cave."
+      - "Visiting the Treasure Cave again after the previous event will allow you to get the
+        [[i_magicmirror|Magic Mirror]]."
+      - text: "Later in Liam's story (after Joanna reveals the real sword, and while the ghost of Valen is
+          in the Treasure Cave), coming here triggers the event where Valen becomes a hero and Liam loses
+          his body. This also opens the ship's [[l_shipwarehouse|Cargo Hold]]."
+        since: "0.77"

@@ -1,0 +1,25 @@
+# Spells and Magic Shop - text from shadow's 0.67 guide (p69), checked against 0.77.5.
+id: l_magicshop
+chapter: places
+order: 90
+title: Spells and Magic Shop
+image: pdf:p069_1
+blocks:
+  - text: |
+      This location is unlocked when you reach **level 4** (and have visited the [[l_tavern|Tavern]]): go to
+      the [[l_guild|guild HQ]] for the event to trigger where Evie will take you to this shop. It is in the
+      Eastern District, which opens with it. Open from 06:30 to 00:00. A book disappears from the shop once
+      you have learned its spell.
+
+  - heading: Item list
+    auto: shop
+    shop: magic_shop
+    notes:
+      i_spellbook_bubbleblast: "after beating the slime boss"
+      i_spellbook_fireball: "after beating the slime boss"
+      i_spellbook_rocksmash: "after beating the slime boss"
+
+  - text: |
+      The stronger combined spells (Meteor Shower, Maelstorm and Icerain) are sold later in the
+      [[l_elethshop|Eleth General Store]].
+    since: "0.77"

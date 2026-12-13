@@ -1,0 +1,23 @@
+id: e_giantslime
+chapter: enemies
+order: 510
+group: Bosses
+title: Giant Slime
+image: char:giantslime
+blocks:
+  - auto: enemy
+    of: [e_giantslime]
+  - heading: When
+    text: |
+      Your first boss, in the [[l_forest|Deepwood forest]] once you are level 5 and
+      [[e_evie|Evie]] has shown you the [[l_magicshop|Spells and Magic Shop]]. Before the battle
+      the game asks if you want to start it, so you can make potions first. Evie fights with you.
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      It is level 6 and splits off small level 2 [[e_slime_A|Slimes]] (up to five of each kind), so
+      the longer the battle lasts, the more slimes you have to deal with. Focus on the big one with
+      Electric ([[i_spellbook_thunderbolt|Thunderbolt]]). Cursed items are switched off for this
+      fight. Defeating it unlocks the [[l_blossomwoods|Fullblossom woods]], the [[l_cave|Dimore Cave]]
+      and the lake area of the map.

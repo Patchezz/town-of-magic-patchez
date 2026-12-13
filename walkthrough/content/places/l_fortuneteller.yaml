@@ -1,0 +1,34 @@
+# Fortuneteller's House - new section for 0.77 (the old guide only mentioned the fortune teller in passing).
+id: l_fortuneteller
+chapter: places
+order: 140
+title: Fortuneteller's House
+image: map:l_fortuneteller
+since: "0.77"
+blocks:
+  - text: |
+      The fortune teller gives you hints about treasures and relationships. Her hints are the developer's
+      own walkthrough, so ask her whenever you are stuck with a character. Open from 06:30 to 02:00, in the
+      Western District.
+
+  - heading: How to unlock
+    text: |
+      The day after the guild event that opens the [[l_palmtree|Palmtree Spot]] (Nel's story), visit the
+      Palmtree Spot and then go to the [[l_plaza|central plaza]]: you meet the fortune teller and her house
+      opens. Your first visit to the house shows you around.
+
+  - heading: What you can do
+    list:
+      - "**Treasures**: for 5 coins she tells you about a treasure you can still find (which location
+        still hides something)."
+      - "**Relationships**: hints on what to do next with each character you are building a relationship
+        with. She can only do this once she has a crystal ball (see below)."
+      - "Bring her the [[i_crystalball|Crystal Ball]] from the toymaker (see
+        [[l_toystore|Magic Toy Wonderland]]): from then on she gives relationship hints, her advice on
+        treasures is free, and she gives you the [[i_magicbeans|Magic Beans]]."
+
+  - heading: Events
+    list:
+      - "When Nel has stolen Celica's body for the first time, the fortune teller talks to you about a
+        spirit medium; this leads you to the medium at the [[l_beachtreehouse|Beach Treehouse]] (see
+        [[e_ghost]])."

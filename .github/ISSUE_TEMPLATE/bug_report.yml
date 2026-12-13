@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in the guide or the mod is wrong or broken
+labels: [bug]
+body:
+  - type: input
+    id: game_version
+    attributes:
+      label: Game version
+      description: For example 0.77.5
+    validations:
+      required: true
+  - type: input
+    id: component_version
+    attributes:
+      label: Mod / walkthrough version
+      description: For example mclg 0.77.5-r1 or walkthrough 0.77.5-r1
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows, Linux, macOS, Android, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, what happened instead, and how can it be reproduced?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: log.txt / traceback.txt (optional)
+      description: Lines starting with "MCLG:" in log.txt are useful. Remove personal paths first.

@@ -1,0 +1,36 @@
+# Important points - PDF page 2, adapted for the web edition.
+id: important_points
+chapter: introduction
+order: 10
+title: Important points
+image: chibi:celica
+blocks:
+  - text: |
+      This is a guide in progress. It started as shadow's PDF guide, which was updated with
+      every release up to version 0.67.009. This web edition keeps that guide's chapters and
+      text, checks them against version **0.77.5**, and adds the content
+      that came after (see [[whats_new]] for an overview).
+
+      The guide was made to get as much of all the details needed for an event to trigger as
+      possible. However, it is advised to improve the relationships as soon as possible: many
+      events of one character wait for a certain level with another character (Nel above all),
+      or for a point in the main story.
+
+  - heading: How to read this guide
+    since: "0.77"
+    list:
+      - The **Highlight changes since** switch in the top bar marks what is new or changed after a
+        version you choose, with a <span class="since on">not in the 0.67 guide</span> badge. Everything
+        else is shadow's text, checked against version 0.77.5.
+      - Underlined names are links. Click an item, place, character or enemy to jump to it. Every
+        item has an entry that lists all of its sources (the last section of the Items chapter holds
+        the ones no other section describes). To find anything by name use the search box in the
+        top bar (press / to jump to it); the PDF has an A-Z index of names at the end.
+      - Drop lists, shop prices, alchemy recipes, fusions and enemy elements match version 0.77.5.
+      - Relationship levels are written like the game's heart bar, for example "2.9 – 3". The bar
+        stops at x.9 until a story event pushes it to the next whole number. When you are stuck,
+        the [[l_fortuneteller|Fortune Teller]] will tell you what that character needs next.
+
+  - note: |
+      Spoilers ahead. The guide explains how to trigger events, it doesn't retell the scenes, but
+      the names of characters, places and items will spoil some of the story.

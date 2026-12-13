@@ -1,0 +1,26 @@
+# Godrin - the dwarf from the toy store who rebuilds Nel's home. New short entry for 0.77.5.
+id: e_godrin
+chapter: story_characters
+order: 80
+title: Godrin
+image: map:l_godrinworkshop
+since: "0.77"
+blocks:
+  - heading: Who is he
+    text: |
+      A grumpy dwarf craftsman who works for [[e_toymaker|Phineas]] at the
+      [[l_toystore|Magical Toy Wonderland]] to pay off a debt.
+  - heading: Where to find him
+    text: |
+      At the toy store (5:00 – 0:00) once Phineas is gone, then at the
+      [[l_abandonedhouse|Abandoned House]] while he works on Nel's home, and finally in
+      [[l_godrinworkshop|Godrin's Workshop]] in the dwarf city.
+  - heading: What he does for you
+    list:
+      - At the toy store he lets you see the talking mannequin, [[e_puppet|the puppet]].
+      - He rebuilds the Abandoned House into [[l_nelhomenew|Nel's Home]]. This is part of
+        [[e_ghost|Nel]]'s late story. Nel wants a dream home, so you ask Godrin for help ("Ask about
+        getting Nel's home repaired."). He first needs **5000 coins** to pay off his debt to the
+        toymaker. Pay it ("About repaying your debt…"), wait two days, and follow the events at the
+        Abandoned House until Nel's Home is finished.
+      - When he quits, a new worker takes his place at the toy store.

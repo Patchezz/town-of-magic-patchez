@@ -1,0 +1,41 @@
+# Duskfall Ruins - new since the 0.67 guide, Dark World zone of the Envy Demon (the last Sovereign Soul Shard).
+id: l_duskfallruins
+chapter: locations
+order: 260
+title: Duskfall Ruins
+image: map:l_duskfallruins
+since: "0.77"
+blocks:
+  - heading: How to unlock
+    text: |
+      Defeat the six other Demon Generals first: Wrath ([[l_toxicbrink|Toxic Brink]]), Gluttony
+      ([[l_forsakenrift|Forsaken Rift]]), Lust ([[l_scarletmaw|Scarlet Maw]]), Pride
+      ([[l_greenthornfields|Greenthorn Fields]]), Greed ([[l_goldveinwastes|Goldvein Wastes]]) and Sloth
+      ([[l_bonebattlefield|Bone Battlefield]]). [[e_lucina|Lucina]] then offers to teleport you to the
+      [[l_abyssalcradle|Abyssal Cradle]] (50 [[i_soul_gem|Crystalized Soul Gems]] the first time, 5 after
+      that). When you arrive there for the first time, a shadowy figure runs away, Celica feels something is
+      wrong, and the Duskfall Ruins are added to the map next to the Cradle.
+
+  - heading: Drop list
+    items:
+      - item: i_soul_gem
+        text: "the chests here only contain soul gems."
+
+  - heading: Enemies
+    text: |
+      [[e_umbralgroper_A|Umbralgropers]]. Below level 90 they have your level; from level 90 on they are
+      level 90–94. While you are looking for the Tower of Envy key, [[e_skullimpenvy_A|Skull Imps]] also
+      show up (about one fight in four alone, one in four together with an Umbralgroper).
+
+  - heading: Events
+    list:
+      - "**Tower of Envy:** after you win 3 battles here, Celica finds the door of the Tower of Envy and a
+        Skull Imp runs off with the key. Defeat one of the Skull Imps that now appear to get the
+        [[i_demonenvykey|Tower of Envy Key]], use it at the door and face the Envy Demon (level 95) inside.
+        This fight doesn't end like the others: the Envy Demon takes Celica's body and you are left in a
+        shadow body."
+      - "**[[e_trixi|Trixi]]:** go back to the door of the Tower of Envy to meet Trixi, then go to the
+        Abyssal Cradle to meet her a second time."
+      - "After the second meeting, come back to the Duskfall Ruins. Trixi meets you here a third time, and
+        with Lucina's help you fight the Envy Demon. You get the
+        [[i_soulshardenvy|Sovereign Soul Shard: Envy]], the last of the seven shards."

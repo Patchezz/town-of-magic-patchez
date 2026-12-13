@@ -1,0 +1,43 @@
+# Silgri and the Book of Illusions (which turns out to be the Book of Fusions).
+# Written for 0.77.5 from renpy_events_silgri.rpy, renpy_events_godrin.rpy (godrin_talk),
+# book.rpy (rebuild_fusionbook) and scheduler.rpy.
+id: q_silgri_books
+chapter: quests
+order: 67
+title: The borrowed book
+subtitle: (Silgri)
+since: "0.77"
+blocks:
+  - text: |
+      [[e_silgri|Silgri Greyhart]], a dwarf adventurer, explorer and scholar, is looking for the *Book of
+      Illusions*. Phineas Pholly, the toymaker, borrowed it from the library and never returned it. Help
+      her and the library gets the **Book of Fusions**, a book that keeps track of every fusion you have
+      discovered at [[l_lab|Morden's Lab]].
+
+  - heading: Prerequisites
+    list:
+      - Fusions are unlocked (Morden has shown you how to fuse items, see [[q_fetch_quest]]).
+      - "You have given [[e_selena|Selena]] her house key (see [[e_selena]])."
+      - "You have asked [[e_godrin|Godrin]] at the [[l_toystore|Magical Toy Wonderland]] *What happened to
+        that talking mannequin?*."
+
+  - heading: Steps
+    steps:
+      - "Go to the [[l_library|library]]. Silgri introduces herself and asks you to get the Book of
+        Illusions back from Phineas Pholly. She waits for you at the library."
+      - "The toymaker himself is never around, so talk to Godrin at the toy store and pick *Do you know
+        where the toymaker is…?*. Godrin searches the warehouse and finds the only book with a library
+        stamp: the [[i_fusionbook|Book of Fusions]], not the Book of Illusions."
+      - "Go back to Silgri at the library and pick *I found the borrowed book, kind of…*. She is
+        disappointed but puts it back on the library's bookshelf, and then leaves for her next
+        expedition."
+      - "Later, once [[e_jack|Jack]] has revealed his identity at the [[l_desertruins|desert ruins]],
+        you meet Silgri again there. She tells you about the ruins near the entrance of Dirn Kibhar, and
+        the [[l_waterfall|waterfall]] is added to the map."
+
+  - heading: Rewards
+    list:
+      - "The **Book of Fusions** can now be read at the library. It lists every fusion whose result you
+        have owned. Ingredients you have never owned show as ???."
+      - The [[l_waterfall|waterfall]] location (after the desert ruins meeting).
+      - Finding the book is also one of the conditions for [[q_nel_home]].

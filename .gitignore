@@ -1,0 +1,9 @@
+public/
+dist/
+__pycache__/
+.venv/
+mods/mclg/tests/local.toml
+work/
+pytest-tmp/
+CLAUDE.local.md
+.claude/

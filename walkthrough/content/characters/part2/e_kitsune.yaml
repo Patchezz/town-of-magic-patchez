@@ -1,0 +1,78 @@
+# Kimiko - the kitsune who runs the Snowy Haven hot springs.
+# Text kept from shadow's 0.67 guide (p148-149), checked against the 0.77.5 code,
+# and continued up to the current end of her bar (1.9).
+id: e_kitsune
+chapter: characters
+order: 120
+title: Kimiko
+image: pdf:p148_1
+blocks:
+  - heading: Meeting conditions
+    text: |
+      You "meet" this character at the [[l_onsenentrance|Snowy Haven Hot Springs]] (they appear on
+      the map after your first visit to the [[l_liontemple|Lion's Temple]]), but her relationship bar
+      will not be displayed until you finish the "Unlocking the Celestian form" quest (see
+      [[q_celestian_form]]). That is to say: remove the fairies' curse from her face so you can use the
+      hot springs (with [[e_fairy|Lily]]'s help), and have Nel's relationship far enough along so you
+      can unlock the Celestian form.
+  - since: "0.77"
+    text: |
+      Talking to her only starts her request for help once the [[l_fairytree|Fairy Tree]] is a resting
+      spot, you have seen Edgar's plan for the Demon King at the guild, and Nel's story has reached the
+      point where Celica admits Nel is better with her body. Until then she says the water flow has a
+      problem and turns you away. Once Kimiko's face is restored, ask her about the hot springs for the
+      tour and about the Special Meditation Ritual for your first meditation lesson.
+
+      When you have unlocked the Celestian form, wait until the next day, then go take a shower in the
+      hot springs' [[l_onsenshowerroom|Shower Room]] (open 07:00 – 17:00) as Celica, with nobody in your
+      party. Kimiko will interrupt you, asking if you need help in the shower: just keep letting
+      her assist you until she asks you if she can kiss you. Say yes, and now her relationship bar is
+      unlocked. This can happen once per day.
+
+  - heading: Enemy drop
+    text: You can't fight this character.
+
+  - heading: Perks
+    since: "0.77"
+    text: |
+      Once Celica has her Celestian form and another spirit has had influence over her body (Nel,
+      for example), go to the hot springs' [[l_onsenbalcony|Guestroom Balcony]] (the fortune teller
+      says "the balcony view is peaceful"). Kimiko notices that Celica's body has been touched by
+      foreign spirits and shows you the [[l_onsenshrine|Mystic Fox Shrine]]. You get a
+      [[i_spiritvesselpaper|Spirit Vessel Paper]] and
+      [[i_spirittalisman_dec_bundle|Spirit Sealing Talismans]]: offering the paper with a name at the
+      shrine and placing talismans on it changes how much a spirit can influence that body. Ask
+      Kimiko "About the Spirit Talisman…" for more. More papers and
+      [[i_spirittalisman_inc_bundle|Spirit Amplification Talismans]] show up at the
+      [[l_wagonshop|Wandering Wagon of Wonders]].
+
+      Her affection item, [[i_affection_kitsune|Kimiko's Affection]], shows up at the wagon after your
+      first night in her bedroom. It fills her bar up to the next x.9 and costs 55 coins for every 0.1
+      it adds.
+
+  - heading: Events with other characters
+    text: |
+      Besides needing Nel's story to have moved forward to unlock her, the fairies are the ones who
+      lift the curse on her face (see [[e_fairy|Lily]]), and [[e_lilith|Lilith]]'s trip to the fairy
+      village is how Celica gets the [[i_mysticmallet|Mystic Morphing Mallet]].
+    since: "0.77"
+
+  - heading: Increase relationship method
+    text: |
+      Every time you take a shower let her have her way with you. Once you have been to her bedroom
+      you can also talk to her and choose "About us…": sometimes (about 1 time in 5, when you are
+      alone) she invites you to her bedroom again.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.5"
+        text: Doing the steps to unlock her relationship will have her relationship bar at 0.5.
+      - range: "0.5 – 1"
+        text: |
+          Let her have her way with you in the shower. Her bar will reach 0.9 and a new option will
+          appear to take things to the bedroom; just accept and now her relationship will be at 1.
+      - range: "1 – 1.9"
+        text: Let her have her way with you when you take a shower (or ask her "About us…").
+
+  - text: |
+      As of version 0.77.5 this is as far as her relationship goes (1.9).

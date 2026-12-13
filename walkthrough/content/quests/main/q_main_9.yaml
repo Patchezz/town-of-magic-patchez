@@ -1,0 +1,51 @@
+# Main story part 9, the current end of the main story. New in 0.77. Checked against 0.77.5:
+# renpy_events_edgar.rpy (events_second_masquerade_party_with_edgar, edgar_talk),
+# renpy_events_avalloc.rpy (events_avalloc_demonking_investigation), renpy_events_morden.rpy,
+# npc_locations_locations.rpy, screens_quests.rpy (journal), scheduler.rpy lines 422-447.
+id: q_main_9
+chapter: quests
+order: 10
+title: "Main story 9: The second masquerade and Gaius"
+subtitle: (the current end of the main story)
+image: chibi:edgar
+since: "0.77"
+blocks:
+  - text: |
+      Count Cornelius sends the guild another masquerade invitation, this time asking for Celica by
+      name, and Captain Edgar decides to go with you. Once you hold all seven Sovereign Soul Shards,
+      Avalloc's investigation leads to the home of a man called Gaius.
+
+  - heading: Steps
+    steps:
+      - text: "Once you have met Xantherus (part 7) and have at least **three** Sovereign Soul Shards,
+          go to the guild **alone** during the day. Bert says the captain is looking for you, and
+          [[e_edgar|Edgar]] tells you about the Count's new invitation. You will attend the party
+          together."
+      - text: "When you are ready, go to the guild alone, ask [[e_bert|Bert]] to see the captain (\"I
+          want to talk to our captain.\", then \"I have information regarding the Demon King…\") and
+          choose \"Attending the masquerade party…\". The party takes place that evening (if it is
+          earlier, the clock moves on to 20:00)."
+      - text: "At the party there are two choices about Edgar. Saying \"That's not true.\" shows interest
+          in him and raises his relationship; what you told Marlene at the masquerade in part 7 also
+          counts. Later he asks you to dance: \"Yes…\" raises his relationship (and from then on Bert
+          lets you into the captain's office directly), while \"No…\" **removes Edgar's bond level** (a
+          message tells you so). The story goes on either way, and you learn about the Demon King's secret plan."
+      - text: "After the second masquerade, once you have all **seven** shards (part 8) and have done
+          the second time-machine trip at Galgatin's lab (part 5), go to the guild alone during the day. Avalloc asks about the
+          shards, and his investigation takes you to the [[l_gaiushome|Gaius Mansion]] in the
+          NorthEastern District, to the Mystic Tower and to its planetarium. The Order of Mages has
+          seized Gaius' property, and [[e_morden|Morden]] now guards it."
+      - text: "This is the current end of the main story in 0.77.5. If you visit the Gaius Mansion and
+          ask Morden \"Can I enter Gaius's study?\", he refuses. The journal now says to make sure that
+          bringing the Sovereign Soul Shards to the Demon King will make him vulnerable, and to find a
+          way to bring the shards out of the Dark World."
+
+  - heading: What else you can do
+    list:
+      - text: "The way to carry things out of the Dark World is part of [[e_lilith|Lilith]]'s
+          relationship: she wants to try bringing more Dark World items through the archway once you
+          have the seven shards (see her page)."
+      - text: "In Edgar's office you can ask him about the Demon King's identity and his immortality,
+          and after the second masquerade about his secret plan, to hear a summary of what the guild
+          knows."
+      - text: As of version 0.77.5 this is as far as the main story goes.

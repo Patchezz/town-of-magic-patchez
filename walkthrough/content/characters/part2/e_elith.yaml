@@ -1,0 +1,144 @@
+# Elith - the tentacle demon girl in the Water Tunnel, with her pet Cephrina.
+# Text kept from shadow's 0.67 guide (p142-145), checked against the 0.77.5 code,
+# and continued up to the current end of her bar (3.9).
+id: e_elith
+chapter: characters
+order: 100
+title: Elith
+image: pdf:p142_1
+aliases: [e_elithhuman]
+blocks:
+  - heading: Meeting conditions
+    since: "0.77"
+    text: |
+      Elith was introduced in version 0.65.011. In 0.77.5 the conditions to meet her changed. You
+      need all of the following:
+
+      - Have rescued [[e_selena|Selena]] (Selena relationship level 3, which means having done most
+        of the Mindflayer quest, see [[q_dark_nova]]) **and** talked to her at her home afterwards, when
+        she gives you the ring back. At least one day must have passed since then.
+      - Have used [[l_dwarflab|Galgatin's]] time machine yourself twice (see below), with at least one
+        day passed since the second time.
+      - [[e_evie|Evie]] must have found the Ancient Ruins with you (an early Evie event) and she must
+        be herself, not possessed by anyone.
+
+      For the time machine: unlock the [[l_dwarfcitydoor|Dirn Kibhar]] map (the town of the dwarves)
+      and win 3 battles in the [[l_mine|Dirn Kibhar Mine]] until you trigger the cutscene where you
+      save a robot (Rusty). After that you will have unlocked [[l_dwarflab|Galgatin's Lab]].
+
+      Once Avalloc has learned about Celica's Celestian origins (part of the story after Faylen's trip
+      to Asayuh), go back to your house, sleep, and visit Galgatin's lab again: a new cutscene will
+      play where Rusty has time traveled. Talk with Galgatin and select "Can't we use the time machine
+      to get Rusty back", Galgatin will ask you if you are willing to do so 3 times, you should respond
+      yes the 3 times.
+
+      After the cutscene go back to your house, sleep, and visit the lab again for a new cutscene (your
+      second trip).
+  - image: pdf:p143_1
+    text: |
+      Now, if the requirements have been fulfilled, go to the [[l_guild|guild]] and ask
+      [[e_bert|Bert]] "Are there any new assignments?". He tells you about strange sounds in the
+      [[l_watertunnel|Water Tunnel]] and that he sent Evie there; the Water Tunnel will be unlocked.
+      It is in the NorthEastern District, beside the Count's Mansion.
+
+      Go there for a new cutscene to play: you find Evie and Selena there, and Cephrina (a monster
+      that looks like the ones in the misty marsh, but pink with more eyes, and the design of cat
+      ears) takes over their minds and presents Celica to Elith.
+
+      And that's about it, you have met Elith. And you are about to fight her. You will pretty much
+      lose this fight, because when she grabs you she will inflict a status that basically drops
+      your willpower to 0. After that a day will pass and her relationship bar should have been
+      unlocked.
+
+      Note: at this point you have pretty much met [[e_cephrina|Cephrina]], but now we are going to
+      cover how to visit her again. Go back to the Water Tunnel to see Cephrina again and a cutscene
+      will play; Celica now has the **Tampered Psyche** status. Talk with her, you can select Talk,
+      Take me to Elith or Fight her: select "Take me to Elith", and then select "Let her prepare your
+      mind". And that's how you visit Elith. (If you beat Cephrina in a fight she is gone for the rest
+      of the day.)
+
+  - heading: Enemy drop
+    text: |
+      The first time you defeat Elith you will get [[i_cephrinaeye|Cephrina's Eye]].
+
+      Note: this is quite a hard boss, if not downright impossible if you are not prepared. Unlike
+      with the Mindflayer, your potion effects are not removed, so use an
+      [[i_antisleep_potion_1|anti-sleep potion]] before the fight, have a strong willpower and the
+      **Free Soul** skill. The outfit can be whatever you like. This is noted down here because Elith
+      will start the fight with a sleep spell on Celica, after that she will strip her and then
+      inflict the status that lowers her willpower to 0. You can surrender this fight.
+
+  - heading: Perks
+    text: |
+      After defeating her you obtain Cephrina's Eye, which allows you to summon
+      [[e_cephrina|Cephrina]]. You can fight her, ask her to take you to Elith, or talk.
+
+      You can also ask Cephrina to become a teammate from relationship level 1.2 (after the event with
+      Selena).
+  - since: "0.77"
+    list:
+      - "From 2, Elith takes a human form and lives in [[l_elithbedroom|Elith's Residence]] in the
+        north district of the town."
+      - "Her affection item, [[i_affection_elith|Elith's Affection]], can show up at the
+        [[l_wagonshop|Wandering Wagon of Wonders]] from 1.2 on. It fills her bar up to the next x.9
+        and costs 55 coins for every 0.1 it adds."
+
+  - heading: Events with other characters
+    list:
+      - "[[e_selena|Selena]]: at 0.9 – 1.2 (below) Elith becomes Celica's protector and Selena
+        becomes Celica's lover. Selena also has to be herself for Elith's 1.9 – 2 event."
+      - text: "[[e_evie|Evie]] and Selena are both caught by Cephrina in the first meeting."
+        since: "0.77"
+      - text: "[[e_topi|Topi]]: if you carry a [[i_topiegg|Topi Egg]], talk to Elith and
+          ask her about it. Giving it to her starts Topi's story (see [[e_topi]])."
+        since: "0.77"
+
+  - heading: Increase relationship method
+    text: |
+      Fight her and let her win. Every time you lose to Elith her bar goes up by up to 0.6, and losing
+      to Cephrina gives 0.3; letting Cephrina "prepare your mind" and take you to Elith also raises it.
+    since: "0.77"
+  - since: "0.77"
+    list:
+      - From 1.2 on, talk to her and she will kiss you, raising her relationship by 0.1 with every
+        kiss. From 3 on choose "Talk", then "About you…".
+      - Buy her affection item at the wagon.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.9"
+        text: Fight against her and let her win.
+      - range: "0.9 – 1.2"
+        text: |
+          For this you need to have [[e_selena|Selena]] at relationship level 3.9 and have defeated
+          Elith, gaining [[i_cephrinaeye|Cephrina's Eye]]. Now talk to Elith ("Talk") and a new
+          cutscene will play: Elith becomes Celica's protector, Selena goes to 4.3 and Elith to 1.2.
+      - range: "1.2 – 1.9"
+        text: You can talk to her and they will kiss, raising her relationship by 0.1 with every kiss. Losing fights to her works too.
+      - range: "1.9 – 2"
+        since: "0.77"
+        text: |
+          Wait at least two days after the 0.9 – 1.2 event. Make sure Selena is fine and herself (she
+          must not be missing or possessed; being held by Cephrina is fine). Then visit
+          [[l_witchhome|Selena's home]] alone. Elith learns to take a human form, her bar goes to 2 and
+          [[l_elithbedroom|Elith's Residence]] (north district) is unlocked; from now on you find her
+          there.
+      - range: "2 – 2.9"
+        since: "0.77"
+        text: Talk to her and kiss, or fight her and let her win.
+      - range: "2.9 – 3"
+        since: "0.77"
+        text: |
+          Visit Galgatin Brasshand at [[l_dwarflab|his lab]] in Dirn Kibhar and ask "Can we use time
+          machine…?". If he says he needs to make adjustments, come back the next day. The time machine
+          shows you a memory about Elith's father Gaius and an egg, and her bar goes to 3. Note that the
+          machine plays the pending memories one at a time, so other characters' memories (Nel's, for
+          example) may come first; keep using it, one trip per day.
+      - range: "3 – 3.9"
+        since: "0.77"
+        text: |
+          Talk to her ("Talk", then "About you…") and kiss, fight her and let her win, or buy her
+          affection item. After the time machine event you can also ask her "About your father…".
+
+  - text: |
+      As of version 0.77.5 this is as far as her relationship goes (3.9).

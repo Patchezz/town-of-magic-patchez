@@ -1,0 +1,23 @@
+id: e_tentaknight_A
+chapter: enemies
+order: 270
+group: Regular enemies
+title: Tentaknight
+image: char:tentaknight
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_tentaknight_A]
+  - heading: Location
+    text: |
+      [[l_bonebattlefield|Bone Battlefield]] in the Netherworld, sometimes together with the Sloth
+      [[e_skullimpwrath_A|Skull Imp]]. It matches your level until you are above level 90, then it is
+      level 90 to 94.
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      It has a big hidden weakness to Electric: [[i_spellbook_thunderbolt|Thunderbolt]] deals ×1.8
+      and [[i_spellbook_maelstorm|Maelstorm]] or Glacial Shock ×1.44, the best after Light (×2.5). It
+      also has hidden resistances to Fire and Earth, so Fireball, Rocksmash and Meteor Shower are
+      the worst choices.

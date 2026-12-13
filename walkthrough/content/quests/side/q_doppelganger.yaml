@@ -1,0 +1,45 @@
+# The Doppelganger in the Demoness's mirror (keep chamber).
+# Written for 0.77.5 from renpy_events_doppelganger.rpy (events_demoness_mirror_doppelganger,
+# doppelmirror_check, events_doppelganger_returns, doppelganger_mirror_play) and procedures.rpy.
+id: q_doppelganger
+chapter: quests
+order: 60
+title: The Doppelganger
+subtitle: (the magic mirror)
+since: "0.77"
+blocks:
+  - text: |
+      The [[e_demoness|Demoness]] keeps a magic mirror in her chamber at the keep. Celica first sees it
+      during the Demoness's storyline, where her reflection, the [[e_doppelganger|Doppelganger]], starts
+      acting on its own. After the Demoness has moved away, the mirror stays behind, and the Doppelganger
+      wants to swap places with Celica. This is not a quest with an item reward: it unlocks a
+      **repeatable mirror encounter** where the Doppelganger can slowly gain influence over Celica's body.
+
+  - heading: Prerequisites
+    list:
+      - "The Demoness's storyline has reached the point where she moves to Agranor (see [[e_demoness]]).
+        The mirror scene with the Doppelganger is part of her story before that."
+      - The [[l_keep_chamber|keep chamber]] must be empty (nobody else there).
+
+  - heading: Steps
+    steps:
+      - "Go to the [[l_keep_chamber|keep chamber]] and press **Check the mirror…**. You can *Strike a pose*,
+        *Talk* or *Leave the mirror alone*."
+      - "The more you play with the mirror, the more the reflection stops copying you. When it gets
+        annoyed, talking to it starts the real encounter: the Doppelganger pulls Celica **inside the
+        mirror** and you have to fight her."
+      - "**If you win**, you are back outside and she leaves you alone for now. **If you lose**, she
+        keeps you inside the mirror and moves your body for you, gaining Body Influence over Celica every
+        time."
+      - "From then on, talking to her through the mirror can lead to more fights and to her
+        \"mirror play\", where she takes control of the reflection and Celica's body. You can struggle to
+        stop it."
+
+  - heading: Tips
+    list:
+      - "The Doppelganger's influence works like any other spirit's. At the [[l_onsenshrine|Mystic Fox
+        Shrine]] (see [[q_kitsune_shrine]]) you can seal it with Spirit Sealing Talismans. Sealing
+        talismans also make it easier to struggle free during her mirror play. With 5 Amplification
+        talismans on her you can't struggle at all."
+      - If her share of Celica's Body Proficiency gets bigger than Celica's own, the scenes change.
+      - If you don't want any of this, just never check the mirror.

@@ -1,0 +1,30 @@
+# Ghost ship (Capt. Ceres' ship) - new section for 0.77.
+id: l_ghostship
+chapter: places
+order: 260
+title: The ghost ship
+image: map:l_ghostship
+aliases: [l_quarterdeck, l_quarterdeck_restored, l_messhall, l_captaincabin, l_captaincabinbed,
+  l_sleepquarters, l_galley, l_locker, l_gundeck, l_penelopebedroom, l_shipwarehouse, l_cursedshore]
+blocks:
+  - text: |
+      [[e_pirate|Captain Ceres]]' ghost ship, with its main deck, quarterdeck, captain's cabin, mess hall,
+      gun deck, cabins and cargo hold. Most of what happens here belongs to Ceres', Galiene's and the
+      phantom pirates' stories; see [[e_pirate]] for the order.
+
+  - heading: How to get there
+    list:
+      - "Early in Ceres' story the ship lies at the [[l_deserttownport|Asayuh Port]] at night (00:00 to
+        04:00). Later it moves to the [[l_deserttowncave|Treasure Cave]], and later still it sails between
+        the sea and the Treasure Cave."
+      - "With the [[i_magicmirror|Magic Mirror]] from the Treasure Cave you can travel to it."
+      - "Your first visit after finding the Magic Mirror plays an event, different depending on whether
+        Galiene is herself or possessed by Ceres."
+
+  - heading: Events
+    list:
+      - "The captain's cabin opens when you talk to the phantom pirate at the right point of the story;
+        the quarterdeck opens when Ceres (in Galiene's body) sunbathes, with her bar at 4.9."
+      - "The mess hall opens late in the phantom pirates' story, when Elize steals a body while you play
+        as Celica's spirit; the gun deck opens when the medium Drylia visits the ship."
+      - "The cargo hold opens when Valen becomes a hero in the Treasure Cave (Liam's story)."

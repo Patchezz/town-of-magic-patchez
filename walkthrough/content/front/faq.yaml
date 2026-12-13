@@ -1,0 +1,163 @@
+# Frequently asked questions - PDF pages 4-6, answers checked against the 0.77.5 code.
+id: faq
+chapter: introduction
+order: 30
+title: Frequently asked questions
+image: chibi:ghost
+blocks:
+  - heading: Levels and party
+    qa:
+      - q: What are the current cap levels?
+        since: "0.77"
+        a: |
+          * For the MC (Celica) and her other forms (Celestian, spirit, fairy), the cap is **95**.
+            The same cap of 95 applies to [[e_galiene|Galiene]], [[e_evie|Evie]], [[e_selena|Selena]],
+            [[e_bert|Bert]], [[e_fairy|Lily]] and the other allies.
+          * For [[e_faylen|Faylen]] the cap is now **45**, no matter who is controlling her body
+            (Celica, Nel or one of the pirates). When she first joins your party she is raised
+            to level 55, but the next experience she earns sets her back to 45.
+          * [[e_drylia|Drylia]]'s cap is 20.
+          * The puppet ([[e_puppet|Candy]]) has a level cap of 5 at first. After she meets
+            Faylen in the forest, her cap becomes **60**.
+      - q: My teammate joined at a much higher level than before. Is this a bug?
+        since: "0.77"
+        a: |
+          No. When an ally joins your party they are brought up to a minimum level: Evie 30,
+          Galiene 50, Faylen 55, Selena 60, Lily 77 and Bert 80. Also, every time you recruit a
+          teammate again on a later day while playing as Celica, a teammate below Celica's level
+          catches up halfway to it. So you don't need to grind every ally separately.
+      - q: Is there a way to heal my teammates besides depending on Evie or Lily?
+        since: "0.77"
+        a: |
+          As a matter of fact, you can heal them with potions. When it's your turn, select the
+          teammate (click their portrait or HP bar) and then select a healing potion, that will
+          heal them. Magic potions work the same way, and a [[i_revival_potion_1|Revival Potion]]
+          brings back a teammate who was knocked out.
+
+  - heading: Relationships
+    qa:
+      - q: I can't raise my affection with a character and the fortune teller won't tell me what I
+          need to do, is this a bug?
+        a: |
+          No, that's not a bug. More often than not you need to advance in the story or increase
+          your relationship with [[e_ghost|Nel]]. Various characters are dependent on these two
+          factors, or even the story itself is dependent on the point that Nel can possess you
+          whenever she wants.
+
+          In general, try to advance with the relationships as early as possible. As of right
+          now, your decisions won't affect the end of the game.
+      - q: My relationship bar is stuck at x.9. What now?
+        since: "0.77"
+        a: |
+          The heart bar never passes a whole number by itself: normal actions (talking, gifts,
+          exploring together) fill it up to x.9 and then stop. To reach the next level a story
+          event has to play, and that event usually has its own requirements (a time of day, a
+          place, a level with another character). Ask the [[l_fortuneteller|Fortune Teller]] about
+          "Relationships" to learn what is missing. The bar never drops below the whole number you
+          already reached.
+      - q: I can't fight the Demoness/Mistress after signing the contract and I have to let her
+          wear Violet, is this a bug?
+        since: "0.77"
+        a: |
+          No. Once the contract is in use, the first time you select talk to her on a new day (or
+          fight her while you have more than half of your HP), no matter what you chose she will
+          force you to pleasure her. If you want to fight her you need to select fight again
+          afterwards, on the same day, so you must select fight her **two** times. She won't fight
+          you while you have half of your HP or less.
+      - q: I can't enter the Elves region, even after being made the representative, the guard will
+          not let me in.
+        since: "0.77"
+        a: |
+          For this one, if you are already the representative (all the corresponding cutscenes
+          have been played, including Avalloc's and Edgar's meeting at the lighthouse), you will
+          notice that every time you speak with the elf guard at the [[l_eleth|Eleth Elven
+          Enclave]] his dialogue will change. You just need to keep talking with him (it takes
+          quite a few tries) until [[e_faylen|Faylen]] comes over to fetch you.
+
+  - heading: Items
+    qa:
+      - q: Where can I use the magic beans?
+        since: "0.77"
+        a: |
+          At [[l_waterway|Fairlily Lake]] there is a second encounter with [[e_bellona|Bellona]]
+          (the bee monster). Follow her and you get to a new location, [[l_willowsend|Willow's
+          End]], where the check button will be available. Select the
+          [[i_magicbeans|Magic Beans]] there to plant them. From the next day on there is a huge
+          beanstalk you can climb to reach the [[l_honeycliffhive|Honeycliff Hive]].
+      - q: How can I upgrade my wallet?
+        since: "0.77"
+        a: |
+          The first two times you will need to buy a new one at the [[l_pawnshop|Pawn Shop]] (the
+          [[i_normal_wallet|Wallet]] shows up once you carry more than 100 coins and Morden has
+          shown you how fusing works). After that you will have to use the fuse button in
+          [[l_lab|Morden's Lab]] with a different stone each time:
+
+          * [[i_normal_wallet|Wallet]] (500) + [[i_turquoisestone|Turquoise Stone]] =
+            [[i_big_wallet|Big Wallet]] (1000)
+          * Big Wallet + [[i_rubystone|Ruby Stone]] = [[i_huge_wallet|Huge Wallet]] (3000)
+          * Huge Wallet + [[i_topazstone|Topaz Stone]] = [[i_enormous_wallet|Enormous Wallet]] (5000)
+
+          The stones are rare treasures. Whichever stone you find, it is always the one you need
+          next. Lena's [[l_wagonshop|Wandering Wagon of Wonders]] also sells one stone, once.
+      - q: Can I upgrade all my equipment to last level?
+        since: "0.77"
+        a: |
+          As of version 0.77.5, you can't. There are only **5** [[i_solarite|Solarites]] and 6
+          pieces of equipment that can reach the Solarite level (Will Bracelet, Hourglass, Arcane
+          Ring, Watch, Allure Pendant and Die). Each Solarite is a one-time legendary treasure, at
+          [[l_waterfall|Emerline Falls]], [[l_waterway|Fairlily Lake]], [[l_mine|Dirn Kibhar Mine]],
+          [[l_willowforest|Willow Forest]] and [[l_snowrockplateau|Snowrock Plateau]]. A better
+          treasure finder and more Luck make legendary finds more likely.
+
+          I do recommend to upgrade the [[i_solarite_arcane_ring|arcane ring]],
+          [[i_solarite_watch|watch]] and [[i_solarite_hourglass|hourglass]] to their last level:
+          they increase your attack, turn speed and reduce the cooldown of the spells. Use the
+          other two however you want.
+      - q: Who can help me decipher the stone tablet that Morden gave me?
+        since: "0.77"
+        a: |
+          No one, the [[i_stoneslab|Stone Slab]] is not meant to be translated. Instead you give it
+          to the fisherman at the [[l_fishermandock|Fisherman's Dock]] to use as his chair, and he
+          will give you a [[i_bluefish|fish]]. Going to the [[l_plaza|plaza]] in the city, you give
+          the fish to the cat, and with that you get a [[i_funnyshoe|shoe]]. Giving it to the toy
+          maker (after his fairy quest, once he asks you to find his shoe) will give you a
+          [[i_crystalball|Crystal Ball]]. Giving this crystal ball to the fortune teller (ask her
+          about relationships at least once first) will enable free advice for treasures and
+          relationships, and you will also gain the [[i_magicbeans|Magic Beans]].
+
+          Later in the story the fisherman's chair matters again: you will have to buy the slab
+          back from him.
+      - q: How many cursed items are in the game and where to find them?
+        since: "0.77"
+        a: |
+          As of version 0.77.5 there are **7** cursed items:
+          [[i_cursed_talisman]], [[i_lust_ring]], [[i_cursed_watch]], [[i_cursed_skullring]],
+          [[i_cursed_magic_regenring]], [[i_cursed_health_regenring]] and
+          [[i_cursed_exhibitionism_seal]]. These are dropped by the [[e_mimicchest|mimic chests]].
+          After you get all the cursed items, the mimics will drop [[i_lustian|Lustians]].
+
+          The mimics appear at random in place of a normal battle in any exploration zone, once
+          you have discovered the [[l_keep|Forsaken Keep]] and are level 10 or higher. The chance
+          grows with your Luck stat, with the days passed since your last encounter and with the
+          battles you won since then. You can meet at most one per day, and you can't encounter
+          them while Nel is in control (nor in the Dark World).
+
+  - heading: Other questions
+    since: "0.77"
+    qa:
+      - q: How do I use the dildo? Nothing happens when I select it.
+        a: |
+          Nel gives you the [[i_dildo|Dildo]] at the end of her first visit to your home. To use
+          it, Celica needs a Lewdness of at least 30, she must be in her own bed or bedroom, not
+          too tired, and she can use it once per day. Lewdness goes up by one every time Celica
+          climaxes (and with a few events), and goes down if you meditate at the hot springs.
+          If Nel is with you when you use it, see [[easter_eggs]].
+      - q: What does the Talisman of XP do?
+        a: |
+          While exploring, every battle you win in a row adds one point to the "Xp x" meter shown
+          under the scene, and each point gives +10% experience. The meter resets when you travel
+          or escape a battle, and normally stops at 5. The [[i_xp_talisman|Talisman of XP]] (always
+          on sale at the [[l_pawnshop|Pawn Shop]]) has the skill "XP Meter Plus", which raises the
+          maximum to 10, so up to +100% experience. Wear the talisman until that skill is mastered,
+          then enable it (it costs 2 skill points). Like every mastered skill, it keeps working
+          after you take the talisman off.

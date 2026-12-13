@@ -1,0 +1,10 @@
+<h1 class="chapter">{{ ch.title }}</h1>
+{% if ch.intro %}<div class="chintro">{{ md(ch.intro) }}</div>{% endif %}
+{% for kind in B.chapter_kinds(ch) %}<div class="chgremoved" data-kind="{{ kind }}"></div>
+{% endfor %}
+<div class="chgunlisted" data-ch="{{ ch.id }}"></div>
+{% set ns = namespace(group=None) %}
+{% for s in ch.sections %}
+{% if s.group and s.group != ns.group %}<h1 class="group" id="group-{{ s.group|lower|replace(' ','-') }}">{{ s.group }}</h1>{% set ns.group = s.group %}{% endif %}
+{% include "_section.html" %}
+{% endfor %}

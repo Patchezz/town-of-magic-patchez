@@ -1,0 +1,43 @@
+# Grocery shop - text from shadow's 0.67 guide (p73), checked against 0.77.5.
+id: l_groceryshop
+chapter: places
+order: 50
+title: Lucan's Grocery shop
+image: pdf:p073_1
+blocks:
+  - text: |
+      In this place you can purchase the basic items to make potions. The items become available once you
+      have obtained them at least once (from a chest or a battle). Open from 06:30 to 00:00.
+
+  - heading: How to unlock
+    text: |
+      From the second day on, once you have read the [[i_book_alchemy|alchemy book]] and found your first
+      ingredient, go to the [[l_eastgate|Main Eastern Gate]]: you meet Lucan and the shop opens.
+    since: "0.77"
+
+  - heading: Item list
+    since: "0.77"
+    text: Prices here are five times the item's normal value.
+  - since: "0.77"
+    items:
+      - {item: i_plumberry, text: "10 coins"}
+      - {item: i_blissherb, text: "10 coins"}
+      - {item: i_energy_mushroom, text: "10 coins"}
+      - {item: i_lightbloom, text: "10 coins"}
+      - {item: i_banastar, text: "10 coins"}
+      - {item: i_sleeplessrose, text: "10 coins"}
+      - {item: i_spirellflower, text: "10 coins"}
+      - {item: i_cactube, text: "10 coins"}
+      - {item: i_alchemite_1, text: "20 coins"}
+
+  - heading: Events
+    list:
+      - text: "Once you have spent 200 coins or more here, visiting the shop again will trigger an event
+          where [[e_galiene|Galiene]] comes to see her brother. She takes you to the
+          [[l_gardencafe|Garden Cafe]] (the Northern District opens) and gives you an equipment item, the
+          [[i_battle_menu_lens|Battle Lens]]."
+        since: "0.77"
+      - text: "While [[e_pirate|Capt. Ceres]] keeps Galiene's body for 3 days or more, Lucan becomes worried
+          about his missing sister (event at the guild). Later in Ceres' story, Galiene returns to the shop
+          (see [[e_pirate]])."
+        since: "0.77"

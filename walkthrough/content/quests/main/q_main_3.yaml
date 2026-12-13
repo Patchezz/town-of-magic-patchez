@@ -1,0 +1,83 @@
+# Main story part 3. From shadow's pages p41, p46-48, p66 and checked against 0.77.5:
+# renpy_events_eastgate.rpy, renpy_events_morden.rpy, renpy_events_forest.rpy, renpy_events_guild.rpy
+# (events_guild_count_invite), renpy_events_evie.rpy, renpy_events_traveler.rpy, renpy_events_ruins.rpy,
+# renpy_events_liam.rpy, renpy_events_maid.rpy, renpy_events_keep.rpy, renpy_events_demoness.rpy,
+# scheduler.rpy lines 60-117, pass_time_lists.rpy (scenes that need Evie in the party).
+id: q_main_3
+chapter: quests
+order: 4
+title: "Main story 3: Thieves, the Count and the demon of Dred Valley"
+subtitle: (Count Cornelius, the Demoness, Liam and the Forsaken Keep)
+image: pdf:p112_1
+blocks:
+  - text: |
+      A gang of thieves starts causing trouble in Agranor, and the Count of Dred Valley,
+      [[e_cornel|Cornelius Gergant]], asks the guild for help against a demon. You go to Dred Valley
+      with [[e_evie|Evie]], meet the [[e_demoness|Demoness]], and find a swordsman with amnesia,
+      [[e_liam|Liam]].
+
+  - heading: Steps
+    steps:
+      - text: "After Evie promised to train you (part 2) and once you have found the
+          [[l_fishermandock|Fisherman's Dock]], go to the [[l_eastgate|Main Eastern Gate]]. You catch a
+          pair of thieves with Evie. Choosing \"This book looks suspicious…\" recovers Evie's spellbook
+          (the [[i_spellbook_cleanse_dummy|Book of Cleanse]]); \"Let them go…\" lets the thieves get away
+          with it, and you will have to find it later (it ends up at the [[l_pawnshop|Pawn Shop]]). Either
+          way the story goes on."
+        since: "0.77"
+      - text: Once Morden has shown you the Fusemaster (part 1), visit [[l_lab|Morden's Lab]] during the
+          day. The thieves strike again and steal a magic box.
+        since: "0.77"
+      - When the bandits have stolen the magic box, where [[e_slimegirl|Violet]] is sealed, you need to
+        go to the [[l_forest|Deepwood Forest]]. The box is opened and the [[l_oldwell|Old Well]] is
+        unlocked. This is where Violet's relationship starts; the main story doesn't need more of it.
+      - text: "Once the thieves have struck at Morden's Lab and you have finished the toymaker's Fairy
+          Dust quest (part 1), go to the guild. Count Cornelius invites the guild to his mansion and
+          tells you about a demon in Dred Valley. The NorthEastern District and
+          [[l_mansion|Gergant's Mansion]] are unlocked."
+        since: "0.77"
+      - text: Go to [[l_eviehome|Evie's home]]. She decides to hunt the demon. Talk to her and choose
+          "Let's go look for Dred Valley…", and she joins your party. **Keep Evie in your party** for
+          the next four steps; if she leaves, talk to her at her home again.
+        since: "0.77"
+      - text: With Evie, go to the [[l_tavern|Tavern]]. The barkeeper tells you Dred Valley is east of
+          the Deepwood Forest, and the [[l_travelercamp|Traveler's Camp]] is unlocked.
+        since: "0.77"
+      - With Evie, go to the Traveler's Camp. Talking with the traveler unlocks the
+        [[l_darkwoods|Dark Woods]].
+      - "With Evie, explore the Dark Woods (enemies level 25–29). The first time a monster molests you
+        there, she comments about it. After you have won 3 battles there you find the
+        [[l_ruins|Ancient Ruins]] and meet the Demoness. After this event Evie leaves your party and her
+        relationship level goes to 1.0."
+      - Let a day pass, then go to the guild to advance the story. [[e_liam|Liam]] is introduced (you
+        find him in the Ancient Ruins) and he is sent to rest at the [[l_inn|tavern's inn]].
+      - text: Now ask Bert "Are there any new assignments?" and the [[l_spidercave|Spider Cave]] (north
+          part of Dred Valley, enemies level 30–34) becomes available. You need it unlocked for part 4.
+        since: "0.77"
+      - Let another day pass and go to the Tavern for a cutscene with Liam and the Count. Liam's sword
+        turns out to be the legendary Celestian sword, Ascalon. From now on the tavern has the option to
+        go upstairs to the inn.
+      - text: Go to Gergant's Mansion and talk to the [[e_maid|maid]]. Choose "…" and she gives you a
+          gift from the Count, a [[i_keepkey|Stone Emblem]] that is the key to the Forsaken Keep.
+        since: "0.77"
+      - text: Explore the Dark Woods **alone**. You find the [[l_keepdoor|Forsaken Keep Entrance]]. Use
+          the key there (the Stone Emblem from the maid) to open the [[l_keep|Forsaken Keep]].
+        since: "0.77"
+      - "The first time you enter the Keep you fight the Demoness straight away (there is a prompt, so
+        you can prepare first). She is at least level 40. Unless you have learned light magic, upgraded
+        your equipment and are high enough level, you will not be able to beat her. Either result moves
+        the story: if you win you get the [[i_spellbook_darkbomb|Book of Darkbomb]]; if you lose she
+        makes you serve her, which starts her relationship (see [[e_demoness]])."
+      - text: When the Spider Cave, the Forsaken Keep and the [[l_magmamounds|Magma Mounds]] are all
+          unlocked, go on to [[q_main_4|part 4]].
+        since: "0.77"
+
+  - heading: Optional on the way
+    list:
+      - text: A couple of days after Liam's first scene, a travelling shop, the
+          [[l_wagonshop|Wandering Wagon of Wonders]], can be found at the Ancient Ruins.
+        since: "0.77"
+      - text: After winning 3 battles in the Forsaken Keep (and once you have lost to the Demoness at
+          least once) you find her in the [[l_keep_chamber|Keep's Chamber]]. This and everything
+          after it is part of the [[e_demoness|Demoness]]'s relationship, not the main story.
+        since: "0.77"

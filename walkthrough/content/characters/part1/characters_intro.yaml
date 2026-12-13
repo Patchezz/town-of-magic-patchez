@@ -1,0 +1,66 @@
+# Chapter intro for the relationship characters.
+# Text from shadow's 0.67 guide (p100), checked against the 0.77.5 code.
+id: characters_intro
+chapter: characters
+order: 1
+title: Characters Relationships
+blocks:
+  - text: |
+      Throughout the game you will find different characters that you can build a relationship
+      with. Some of them are strictly story related and you won't be able to improve them except
+      through the main story; with the others you can improve the relationship through various
+      actions, and sometimes it depends on another character.
+
+      Some of these characters offer a feature to the game (an ally that fights with you, a new
+      body or armor for Celica, a new home…).
+
+      Some events will be marked as **Hidden**. This is because you don't need to trigger them to
+      advance with the relationship; those events become available once you have reached a certain
+      relationship level with another character. On the other hand, if you need to advance with
+      another relationship to advance with a character, it will say so.
+
+  - heading: How the relationship bar works
+    since: "0.77"
+    text: |
+      The relationship (bond, ♡) bar fills by doing the character's normal activity (fighting
+      together, letting them possess you, and so on), but it always **stops at x.9** (1.9, 2.9…).
+      To reach the next whole level you have to trigger that level's story event, which is what the
+      walkthroughs below explain row by row. A row like "2.9 – 3" is such an event; a row like
+      "3 – 3.9" just means filling the bar again.
+
+  - heading: Affection items
+    text: |
+      Since version 0.65.011 you can buy affection items from the
+      [[l_wagonshop|Wandering Wagon of Wonders]]. These items instantly fill the bar up to your
+      current threshold with the character (for example, Nel's relationship goes from 4.0 to 4.9,
+      which is her limit until you trigger the corresponding event to go from 4.9 to 5.0).
+  - since: "0.77"
+    list:
+      - "The wagon is first found at the [[l_ruins|Ancient Ruins]]. Later it travels and
+        can also be at the [[l_waterwayruins]], depending on the day."
+      - "A character's affection item is only offered once their story has gone far enough (each
+        character's section says when), and only while their bar is not already full."
+      - "The price depends on how much it fills: **55 coins for every 0.1** missing (from 4.0 to 4.9
+        costs 495 coins). The wagon has a limited number of slots and its stock changes every day,
+        so the item you want may not be there every time."
+      - "Items for several characters exist: [[i_affection_ghost]], [[i_affection_slimegirl]],
+        [[i_affection_demoness]], [[i_affection_evie]], [[i_affection_galiene]],
+        [[i_affection_pirate]], [[i_affection_faylen]], [[i_affection_icearmor]] and more for the
+        newer characters."
+
+  - heading: Relationship hints
+    since: "0.77"
+    text: |
+      The fortune teller at the [[l_fortuneteller]] can tell you how to advance a relationship
+      (the "Relationships" option), but only after you bring her a [[i_crystalball|Crystal Ball]].
+      You get it from the toy maker at the [[l_toystore]] for finding his [[i_funnyshoe]]. After
+      that her hints are free. If she says she sees nothing, there is nothing you can do right now:
+      continue the story or fill some bars first.
+
+  - heading: Important note
+    note: |
+      This section was made with the minimum requirements to trigger the events (focusing only on
+      that particular character). That being said, some events that take place in a certain
+      location, for example the guild, can be stockpiled with other events, so you might need to
+      visit the location multiple times to empty the stockpiled events for the character's event to
+      trigger.

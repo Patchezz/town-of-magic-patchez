@@ -1,0 +1,26 @@
+# Main Eastern Gate - text from shadow's 0.67 guide (p66), checked against 0.77.5.
+id: l_eastgate
+chapter: places
+order: 40
+title: Main Eastern Gate
+image: pdf:p066_1
+blocks:
+  - heading: Events
+    list:
+      - "At the start of the game you have to come here to be able to go monster hunting. Bert unlocks it
+        when you ask him what to do."
+      - text: "Coming here from the second day on, once you have read the
+          [[i_book_alchemy|alchemy book]] and found your first ingredient, will trigger an event where you
+          meet Lucan. This enables a new location, the [[l_groceryshop|Grocery shop]], to buy ingredients
+          to make potions."
+        since: "0.77"
+      - text: "Later in Evie's story (after she promised to train you, and once the
+          [[l_fishermandock|Fisherman's Dock]] is open) you meet two thieves here who stole Evie's
+          spellbook. If you choose **This book looks suspicious…** you recover Evie's magic book on the
+          spot and her relationship goes up. If you **let them go**, the book they hand over is a fake and
+          Evie's [[i_spellbook_cleanse_dummy|Book of Cleanse]] ends up in the [[l_pawnshop|pawn shop]],
+          where you can buy it back."
+        since: "0.77"
+      - text: "Late in [[e_slimegirl|Violet]]'s relationship (bar full at 6.9, after the thieves' leader
+          has revealed his identity) she tells you here that she wants to join the thieves."
+        since: "0.77"

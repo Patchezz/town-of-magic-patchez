@@ -1,0 +1,22 @@
+id: e_demonpride
+chapter: enemies
+order: 630
+group: Bosses
+title: Pride Demon
+image: char:demonpride
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_demonpride]
+  - heading: When
+    text: |
+      Defeat the Pride [[e_skullimpwrath_A|Skull Imp]] at the [[l_greenthornfields|Greenthorn Fields]]
+      to get the [[i_demonpridekey]], then enter the [[l_pridetower|Tower of Pride]]. The demon is
+      level 93. Winning gives you the [[i_soulshardpride]].
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      He casts Darkbomb and Darknova and spends a lot of turns posing, which gives you free turns.
+      He is a strong grabber. Light (×2.5) and Ice ([[i_spellbook_iceburst|Iceburst]], ×1.2) are the
+      best elements.

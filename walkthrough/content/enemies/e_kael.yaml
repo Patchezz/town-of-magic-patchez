@@ -1,0 +1,23 @@
+id: e_kael
+chapter: enemies
+order: 770
+group: Bosses
+title: Kael
+image: char:kael
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_kael]
+  - heading: When
+    text: |
+      In the [[l_mushroomforest|Mushroom Forest]], after the Velvetia scene and once you own at least three
+      Sovereign Soul Shards: wear [[e_velvetia|Velvetia]] and transform into your Celestian form in a battle there
+      (see [[q_velvetia]]). The fight is scripted: you cannot run away, cursed items are off, and it is game over
+      if the Celestian is defeated. He is at least level 70 (your level if that is higher).
+  - heading: Status ailments
+    text: |
+      Nothing.
+  - heading: Notes
+    text: |
+      He fights with Dark magic: Darknova and Superdarknova. His speed goes up by 10 for every earlier battle
+      against the Celestian. Light spells deal ×2.5 damage to him.

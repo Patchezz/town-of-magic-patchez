@@ -1,0 +1,142 @@
+# Dropped items locations - shadow's PDF pages 16-19. The lists are generated from the
+# 0.77.5 treasure tables; the notes were checked against procedures.rpy (guaranteed finds),
+# renpy_events_lena.rpy (wagon / mystery box) and item.rpy (wallet stones).
+id: dropped_items
+chapter: items
+order: 20
+title: Dropped items locations
+blocks:
+  - text: |
+      Where every material can be found. "Common", "Silver" and "Gold" chests are the three
+      kinds of treasure you find while exploring (see each location's drop list). Items marked
+      "×1 only" can be found only that many times in that place. The rest keep dropping.
+  - note: |
+      For the stones needed to upgrade the wallet you will always obtain them in the next
+      order: Turquoise, Ruby and Topaz. Whatever stone a chest or shop "has", you receive the
+      next one you don't have yet.
+  - heading: Guaranteed finds
+    since: "0.77"
+    list:
+      - Some items are forced to show up once you have won enough battles in a place, so you
+        don't have to rely on luck.
+      - "[[l_palmtree|Palmtree Spot]]: a [[i_banastar]] is among your first finds; the
+        [[i_lanternempty|Empty Lantern]] comes once you have won 5 battles there."
+      - "[[l_cave|Dimore Cave]]: the [[i_silver_ore|Silver Ore]] comes once you have won 5 battles
+        there **with the basic [[i_treasure_finder|Treasure Finder]] equipped**."
+      - "[[l_magmamounds|Magma Mounds]] and [[l_darkwoods|Dark Woods]]: the
+        [[i_enchantedthread|Enchanted Thread]] comes after 7 won battles with any Treasure Finder
+        equipped. [[l_spidercave|Spider Cave]] has two: after 7 and after 14 won battles."
+      - "[[l_darkwoods|Dark Woods]]: your first find is always a [[i_sleeplessrose]]."
+      - "[[l_sands|Scorching Sands]]: the wallet stone comes after 3 won battles.
+        [[l_waterfall|Emerline Falls]]: the wallet stone comes after 5 won battles."
+
+  - heading: Alchemy ingredients
+    auto: drop_index
+    items: [i_plumberry, i_alchemite_1, i_blissherb, i_energy_mushroom, i_alchemite_2, i_alchemite_3,
+            i_lightbloom, i_sleeplessrose, i_bumpricot, i_cactube, i_spirellflower, i_empty_potion_bottle,
+            i_banastar]
+    notes:
+      i_alchemite_2: >-
+        You can also make it from 2 [[i_alchemite_1|Alchemite]] once you have learned its formula
+        from the [[i_book_f_alchemite_2|Alchemy Formula Book]]
+      i_bumpricot: >-
+        The [[l_wagonshop|Wandering Wagon of Wonders]] puts one on sale every day it has room
+        for it
+      i_banastar: One of your first finds in Palmtree Spot is always a Banastar
+      i_sleeplessrose: Your first find in Dark Woods is always one
+
+  - heading: Lustian
+    items:
+      - item: i_lustian
+        text: >-
+          Only from [[mimic_chests|Mimic chests]]. Once the Mimics have given you all their cursed
+          items, they drop Lustians instead. With this item you can create lust potions, which
+          increase the lust levels of Celica.
+        since: "0.77"
+
+  - heading: Metals and fusion items
+    auto: drop_index
+    items: [i_silver_ore, i_gold_nugget, i_mithril, i_solarite, i_lightcrystal, i_lanternempty,
+            i_turquoisestone]
+    notes:
+      i_silver_ore: >-
+        It only appears after 5 won battles in Dimore Cave with the basic Treasure Finder
+        equipped (not an upgraded one)
+      i_lightcrystal: >-
+        On sale after you defeat the giant slime in the forest, as long as you don't already have
+        a crystal or the Lantern
+      i_lanternempty: Guaranteed once you have won 5 battles in Palmtree Spot
+      i_turquoisestone: >-
+        These two chests are the only wallet stones you can find. The first one you open gives the
+        Turquoise Stone and the second one the [[i_rubystone|Ruby Stone]]
+
+  - heading: Wallet stones
+    since: "0.77"
+    items:
+      - item: i_rubystone
+        text: >-
+          The second wallet stone you find, in whichever of the two chests above
+          ([[l_sands|Scorching Sands]] or [[l_waterfall|Emerline Falls]]) you open second. Fuse it
+          with the Big Wallet at [[l_lab|Morden's Lab]] to get the [[i_huge_wallet|Huge Wallet]].
+      - item: i_topazstone
+        text: >-
+          No chest holds a third stone. The [[l_wagonshop|Wandering Wagon of Wonders]] (the
+          relationship shop) sells the next wallet stone you still need, but only one stone in
+          total: Turquoise for 330, Ruby for 660 or Topaz for 2000 coins. If you buy one of the
+          earlier stones there, the chests give you the following ones and you end up with the
+          Topaz anyway. Fuse it with the Huge Wallet for the [[i_enormous_wallet|Enormous Wallet]].
+      - text: >-
+          The wagon's [[i_mystery_box|Mystery Box]] can also hold a wallet stone for 77 coins, but
+          only when both chests are already opened, you don't have a Turquoise Stone in your bag
+          and you still use the normal Wallet (for example if you sold the Turquoise Stone).
+
+  - heading: Crafting materials
+    auto: drop_index
+    items: [i_enchantedthread, i_asayuhsilk, i_elfsage, i_dwarvencogwheel, i_winterfluff,
+            i_electricshard, i_firestone, i_windcone, i_earthpine, i_waterjewel, i_soul_gem]
+    notes:
+      i_enchantedthread: >-
+        Guaranteed in Magma Mounds and Dark Woods after 7 won battles, and in Spider Cave after 7
+        and 14, with any Treasure Finder equipped. One more can come from the wagon's
+        [[i_mystery_box|Mystery Box]]
+      i_dwarvencogwheel: One more can come from the wagon's [[i_mystery_box|Mystery Box]]
+      i_soul_gem: >-
+        Every monster of the Void Vale drops them: Undead in the
+        [[l_graveyard|Cryptic Chasm Cemetary]] (5), Cellshroom in the [[l_mushroomforest]] (10),
+        Dark Cape in [[l_toxicbrink]], Noxtar in [[l_forsakenrift]], Voidgazer in
+        [[l_scarletmaw]], Grimmerock in [[l_greenthornfields]], Blightbloom in
+        [[l_goldveinwastes]], Tentaknight in [[l_bonebattlefield]] and Umbralgroper in
+        [[l_duskfallruins]] (5 each). You spend them in [[l_lucinashop|Lucina's shop]]
+
+  - heading: Materials from events
+    items:
+      - item: i_iceflake
+        text: >-
+          Defeating [[e_pirate|Captain Ceres]] for the first time. Needed (with the
+          [[i_waterjewel|Water Jewel]]) for the [[i_spellbook_icerain|Icerain book]].
+      - item: i_darkorb
+        text: >-
+          Letting [[e_slimegirl|Violet]] have her way with you the first 2 times. Later
+          [[e_selena|Selena]] can bring up to 3 more when she visits you in your dreams. Used for
+          the demonic and succubus clothes at the [[l_tailorshop|Tailor Shop]].
+        since: "0.77"
+
+  - heading: Rare books
+    auto: drop_index
+    items: [i_book_skillpoint, i_book_abilitypoint]
+
+  - heading: The Mystery Box
+    since: "0.77"
+    text: |
+      The [[l_wagonshop|Wandering Wagon of Wonders]] sells one [[i_mystery_box|Mystery Box]] a
+      day. What is inside is decided when it goes on sale, and the price tells you roughly what
+      kind of item it is (higher Luck makes it cheaper):
+
+      * 50–100 coins: a common ingredient (Plumberry, Banastar, Blissful Herb, Restless Mushroom
+        or Alchemite).
+      * 500–1000 coins: an [[i_enchantedthread|Enchanted Thread]] or a
+        [[i_dwarvencogwheel|Dwarven Cogwheel]] (one of each in total).
+      * 2000–5000 coins: a silver or gold chest treasure you haven't found yet, from a place where
+        you have already fought.
+      * 77 coins: a "lucky" box (a replacement wallet stone, or an empty beer cup if you owe the
+        tavern one).

@@ -1,0 +1,21 @@
+id: e_saya
+chapter: enemies
+order: 830
+group: Bosses
+title: Saya
+image: char:saya
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_saya]
+  - heading: When
+    text: |
+      A masked ninja in the Mirage Marauders' crown heist, in [[e_slimegirl|Violet]]'s story. Two scripted fights: first
+      the Marauders ([[e_fargrim|Fargrim]], [[e_jack|Jack]] and [[e_joanna|Joanna]], all level 90) against her, which ends
+      after four of her turns, then Celica alone against her.
+  - heading: Status ailments
+    text: |
+      Nothing.
+  - heading: Notes
+    text: |
+      She has only a plain attack, and her level is 90. Nothing she does is lewd.

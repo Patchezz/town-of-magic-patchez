@@ -1,0 +1,187 @@
+# The Demoness (Domenea / Mistress) - the demon in the Forsaken Keep.
+# Text kept from shadow's 0.67 guide (p112-116), checked against the 0.77.5 code and
+# continued from 5.9 up to the current cap (6.9, the bar has 7 hearts).
+id: e_demoness
+aliases: [e_domenea]
+chapter: characters
+order: 30
+title: Demoness/Domenea/Mistress
+image: pdf:p112_1
+blocks:
+  - heading: Meeting conditions
+    text: |
+      You have to advance the story until the point where you go exploring with
+      [[e_evie|Evie]] for demons in the [[l_darkwoods|dark woods]]. While exploring you will
+      unlock the [[l_ruins|ruins]], where you will 'meet' her.
+
+      The next day you should go to the [[l_guild|HQ]] for an event to trigger, where you will go
+      to the ruins and meet Liam; after that, talking with Bert will unlock the spider cave.
+
+      The next day you must go to the Count's mansion ([[l_mansion]]) and talk with the maid, she
+      will give you the keep key. Now go to the [[l_tavern|tavern]] to trigger an event with Liam and
+      the Count, and now you can trigger the event to unlock the [[l_keep|Forsaken Keep]] while
+      exploring the dark woods.
+
+      Just entering will have an event fight with the Demoness.
+
+  - heading: Enemy drop
+    text: |
+      Defeating her (the first time only) will give you the
+      [[i_spellbook_darkbomb|Book of Darkbomb]], the dark magic spell book. She is at least level
+      40. To be able to win you should be level 50 or higher, have the light spell, upgrade your
+      equipment to make good damage, don't have any allure at all, and if possible have
+      [[e_slimegirl|Violet]] equipped for the chance of a double attack and more health.
+  - since: "0.77"
+    note: |
+      Winning against her later lowers her bond by 0.1. If you want her relationship, lose.
+      Also, if you lose while wearing Violet, she may keep Violet (see Hidden events).
+
+  - heading: Perks
+    text: This character doesn't give any perks to Celica, as of right now. From level 2 she
+      calls Celica with the [[i_talk_stone|Talk Stone]] whenever she wants.
+
+  - heading: Events with other characters
+    text: |
+      She has an event with [[e_slimegirl|Violet]]: if you let her wear Violet for some days, the
+      next time you visit she will use Violet to fuck Celica.
+  - since: "0.77"
+    list:
+      - "Her story needs [[e_ghost|Nel]]'s beer prank on [[e_bert|Bert]] (2 – 3)."
+      - "[[e_selena|Selena]] can tell you her true name in the dreamworld (see Hidden events)."
+      - "[[e_edgar|Edgar]], the Count's masquerade and the Demon King are tied to her later levels."
+
+  - heading: Increase relationship method
+    list:
+      - When you have signed the contract, talking with her will have a mini event where she uses
+        Celica to please her (once per day). Also, if you fight with her and lose, that will also
+        increase her relationship. Be warned that the last method will use the remainder of the day.
+      - text: "Her later story events (the masquerade, the balcony at her residence) also give
+          several points each."
+        since: "0.77"
+      - "Buy her relationship item, [[i_affection_demoness|Demoness's Affection]], from the
+        [[l_wagonshop|Wandering Wagon of Wonders]]. It is offered once you have lost to her the
+        first time, and costs 55 coins for every 0.1 it fills (up to x.9)."
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.4"
+        text: The first time you visit the Forsaken Keep she will throw you at her. Losing the fight
+          by pleasure will increase her relationship.
+      - range: "0.4 – 0.9"
+        since: "0.77"
+        text: |
+          Now explore the Forsaken Keep. After you have **won 3 battles** there, you trigger an event
+          where you enter her room, the [[l_keep_chamber|Keep's Chamber]] (new location). Losing
+          against her will increase her relationship.
+      - range: "0.9 – 1"
+        text: Come here, talk with her and lose again. This will trigger an event where she spanks you,
+          then the event where Celica pleasures her, and another day will pass.
+      - range: "1 – 1.9"
+        text: Continue to lose against her, for Celica to pleasure her.
+      - range: "1.9 – 2"
+        text: |
+          Now this part can happen in 2 ways. If she doesn't have Violet, she will offer you a
+          'rare stone' (the "…" option) in exchange for signing the contract. On the other hand, if
+          she stole Violet from you, she will force you to sign the contract in exchange for Violet
+          ("May I please have Violet back?"). Either way, to continue with her relationship (and get
+          Violet back in the latter case) you need to sign the contract. You will get the
+          [[i_talk_stone|Talk Stone]].
+      - range: "2"
+        text: Going back the next day and talking with her will have you doing whatever she says.
+          From this point you can ask the fortune teller for relationship advice.
+      - range: "2 – 2.9"
+        text: Talk with her and have Celica please her.
+      - range: "2.9 – 3"
+        since: "0.77"
+        text: |
+          For this event you need to continue the story to the point where the Order of Mages
+          visits the guild (after you explore the Misty Marsh and are high enough level), and you
+          must have advanced your relationship with Nel to the point where you can give Bert beer
+          (Nel level 4.2, and have visited the guild for Nel to take over and give beer). Also, she
+          must have used the contract on you at least once on an earlier day. Now, while exploring
+          the town alone, there is a chance for the event to trigger where the Talk Stone will make
+          Celica visit the Demoness. She will tell you to go get her a demonic egg that is kept in
+          the guild captain's office, and she will give you a [[i_sleepvial|Sleep Vial]]. (Her bar
+          doesn't need to be full for this.)
+
+          Buy a [[i_cupbeer|Beer Cup]] from the barkeeper at the tavern, fuse it with the Sleep Vial
+          at [[l_lab|Morden's Lab]] and give the drugged beer to Bert ("I want to give you
+          something…"). Now you have the [[i_demonegg_alpha|Demon Egg Alpha]]. Return to the
+          Demoness, talk to her and select the option "…". An event will take place (during this
+          event her relationship level will improve drastically, to 3 and more).
+      - range: "3 – 3.9"
+        text: Talk with her and have Celica please her.
+      - range: "3.9 – 4"
+        text: Going to sleep will trigger an event where the Talk Stone will wake up Celica,
+          summoning her to the Demoness' bed chambers.
+      - range: "4 – 4.9"
+        text: Talk with her and have Celica please her.
+      - range: "4.9 – 5"
+        since: "0.77"
+        text: |
+          To get to level 5 you first need to continue the story until the Count's masquerade is
+          held (you are invited at the guild; then talk to the maid at the [[l_mansion]] about the
+          masquerade party and say "I'm ready!"). The first time you will see a cutscene with
+          [[e_edgar|Edgar]]. After that, attend the masquerade again (one party per day; another
+          masquerade event may come first) until the event where you meet her there. This
+          masquerade only appears after her 3.9 – 4 event.
+
+          Then, with her bar full at 4.9, visit her in the [[l_keep_chamber|Keep's Chamber]]: the
+          Demon King threatens her, and you get level 5.
+      - range: "5 – 5.9"
+        text: Talk with her and have Celica please her.
+      - range: "5.9 (a)"
+        since: "0.77"
+        text: |
+          After you met her at the masquerade, roam the town alone **at night (20:00 – 23:50)**: the
+          Talk Stone calls you, and she takes Celica back to the masquerade because she is frustrated.
+          This raises her bond several times, and can happen before or after level 5.
+      - range: "5.9 (b)"
+        since: "0.77"
+        text: |
+          With her bar full at 5.9 and the night masquerade done, visit the
+          [[l_keep_chamber|Keep's Chamber]]. An event with her mirror plays and you learn her real
+          name, Domenea. She now wants you to find information about the Celestian.
+      - range: "5.9 (c)"
+        since: "0.77"
+        text: |
+          You need to have become the Celestian yourself (Celica's own story). Talk to her: she asks
+          about the Celestian. Choose **"Make up a lie…"** and then **"Yes"**. The contract forces
+          Celica to tell the truth, and the Demoness learns who you are.
+      - range: "5.9 – 6"
+        since: "0.77"
+        text: |
+          Wait at least 2 days. You also need the Northern District of the town on your map and at
+          least one Sovereign Soul Shard. Then visit the [[l_keep_chamber|Keep's Chamber]] again:
+          the Demon King's shadow appears and the Demoness has to make a choice.
+      - range: "Warning"
+        since: "0.77"
+        text: |
+          The choices in this event matter. Answering "Just let her go. I don't care what happens to
+          her." or "There's nothing between us." **destroys her relationship**. To keep it, follow
+          her ("Yes", or "Maybe I should follow her after all."), and pick the kind answers ("I never
+          wanted to hurt you…", "I can feel there is something between us." and "Then do it.").
+          Kind answers give extra points; at the end her bar is set to 6.
+      - range: "6 – 6.9"
+        since: "0.77"
+        text: |
+          At least 2 days later, roam the town alone: the Talk Stone calls you and she moves to
+          Agranor. Her new home, [[l_domeneabedroom|Domenea's Residence]], opens in the noble
+          district. From now on talk to her there ("Talk") for the balcony event, which raises her
+          bond (once per day), or fight her and lose.
+  - text: |
+      As of version 0.77.5 those are all the events for the Demoness, with her cap being 6.9 (the
+      bar has 7 hearts).
+
+  - heading: Hidden events
+    list:
+      - "If your relationship with Violet is at the point where you can wear her: from level 2 on,
+        regardless of whether you signed the contract to get Violet back or got the rare stone, let
+        the Demoness wear Violet for some days (she defeats you by making Celica cum while you still
+        wear Violet). After 3 days, going back to her will trigger the event where she uses Violet
+        to fuck Celica."
+      - text: "If you already met [[e_selena|Selena]] in the dreamworld and got the Demoness' true
+          name (or saw the mirror event at 5.9), a new option appears where you call her by her true
+          name (\"Your name is Domenea, isn't it…?\"), and then she will force Celica to call her
+          Mistress from now on."
+        since: "0.77"

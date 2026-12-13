@@ -1,0 +1,81 @@
+# The magic lamp: what to do with the Genie after finding the lamp.
+# Written for 0.77.5 from renpy_events_genie.rpy, renpy_events_ghost.rpy (Nel's talk menu),
+# timer.rpy (struggling free), pass_time.rpy (time machine scene) and achievement.rpy.
+id: q_genie
+chapter: quests
+order: 53
+title: The magic lamp
+subtitle: (Genie)
+image: icon:i_magiclamp
+since: "0.77"
+blocks:
+  - text: |
+      At the end of the [[q_fetch_quest|fetch quest]] you find a [[i_magiclamp|Magic Lamp]] behind the
+      inscribed wall of the [[l_miragetemple_inscribedwall|Mirage Temple]]. Inside lives the
+      [[e_genie|Genie]]. Her wish magic has been sealed by a curse, and breaking it gives you the
+      Genie outfit, a new form for Celica and, later, wishes for coins and a permanent genie hairstyle.
+      This section covers the quest and the rewards. Her relationship and scenes are in [[e_genie]].
+
+  - heading: Prerequisites
+    list:
+      - You have the [[i_magiclamp|Magic Lamp]] (see [[q_fetch_quest]]).
+      - "[[e_ghost|Nel]] has taught you how to possess others (her ghost training, see [[e_ghost]])."
+      - For the later steps, [[e_galgatin|Galgatin]]'s time machine must be working (see [[q_timemachine]]).
+
+  - heading: Using the lamp
+    text: |
+      The lamp is a key item you **use from the inventory** (outside battle). Using it calls the Genie
+      out, using it again sends her back. She will only come out when:
+
+      * you are not in battle, you have some energy left and you are not in fairy form,
+      * you are not in the Dark World or in the dream world,
+      * there are at most two other people at the place, and none of them are strangers to her.
+        Only Celica (in any of her forms) and, once they have met, Nel are fine. Monsters don't count.
+
+      If she refuses ("Nope! Busy!"), go somewhere quieter and try again. While she is out you can talk
+      to her like any other character.
+
+  - heading: Steps
+    steps:
+      - When you find the lamp the Genie introduces herself and vanishes back into it. Celica keeps the
+        lamp.
+      - "Go to [[e_ghost|Nel]] when she is alone (no one else in your party or at the place) and pick
+        **Talk to her → Talk to her about the Genie**. Nel meets the Genie and works out that a curse
+        is sealing her wish magic, and that letting her possess you is the way to break it."
+      - "Use the lamp somewhere away from home where you are alone (if there are too many people
+        around or the place is too cramped she asks you to go somewhere else). Talk to her, pick
+        **I want to make a wish** and let her into your body. She possesses Celica, makes her first
+        wishes and gives you the Genie outfit: [[i_miragetop|Genie Top]], [[i_miragebottom|Genie Leggings]]
+        and [[i_mirageshoes|Genie Shoes]]. Her own second wish sets her free."
+      - "From now on **I want to make a wish** always ends with her possessing you. She admires
+        your body, changes you into the Genie outfit if you have all three pieces, and plays with it.
+        Every time she brings Celica to climax her Bond Level goes up by 0.1. You can take your body
+        back with the struggle button. Repeat this until her bar stops at 0.9."
+      - "Use [[e_galgatin|Galgatin]]'s time machine in the [[l_dwarflab]]. Once the Genie is
+        free and Nel can possess you, one of the trips into the past is the Genie's origin story
+        (see [[q_timemachine]]). It tells Celica and Nel who the Genie really is."
+      - "Once her bar is at 0.9 after the origin story: call her, make a wish and let her possess you
+        while Celica is **naked**. Instead of the usual routine, Celica becomes a genie herself and the
+        Genie's Bond Level goes up to 1."
+
+  - heading: Wishes after the quest
+    text: |
+      After Celica has become a genie, struggling free from the Genie works differently: Celica comes
+      out as a little genie spirit instead of getting her body back right away. You are then asked
+      whether to intervene. Pick **Yes** and the Genie (in your body) asks for one small wish before
+      she gives the body back:
+
+      * Normally she wishes for **500 coins** for you. You can do this every time she possesses you.
+      * When she has had your body so often that her influence over it is at its maximum, and she
+        has just given Celica her blonde genie hair, she wishes for that hairstyle to stay. You get the
+        [[i_blondegenie|Blonde Genie]] hairstyle to keep (achievement *Genie's Magic Makeover*).
+
+      Pick **No** to let her keep going for a while.
+
+  - heading: Rewards
+    items:
+      - {item: i_miragetop, text: "Part of the Genie outfit, from her first wishes"}
+      - {item: i_miragebottom, text: "Part of the Genie outfit"}
+      - {item: i_mirageshoes, text: "Part of the Genie outfit"}
+      - {item: i_blondegenie, text: "Hairstyle, from a wish once her influence is at its maximum"}
+  - text: Plus **500 coins** from each later wish.

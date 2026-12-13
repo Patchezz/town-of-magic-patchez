@@ -1,0 +1,25 @@
+id: e_firewyvern_A
+chapter: enemies
+order: 550
+group: Bosses
+title: Fire Wyvern
+image: char:firewyvern
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_firewyvern_A]
+  - heading: When
+    text: |
+      During [[e_bert|Bert]]'s storyline, at the [[l_magmamounds|Magma Mounds]] once Edgar has
+      learned who the demon king is. First you and Bert fight two level 80 [[e_fireray_A|Fire Rays]],
+      then the wyvern, which is at least level 85. Bert fights with you. The event unlocks the
+      [[l_fireportal|Inferno Archway]].
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      It has five times the Health of a normal enemy. Its Fire Breath hits the whole party and its
+      Roar restores some of its Health and MP, so keep up the pressure. Water
+      ([[i_spellbook_bubbleblast|Bubbleblast]], Mudfist) is the best choice; Icerain is not, because
+      its Ice half is weak against Fire. The reward is
+      10,000 XP and 300 SP.

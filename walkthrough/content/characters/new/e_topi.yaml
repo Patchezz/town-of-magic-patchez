@@ -1,0 +1,70 @@
+# Topi - Celica's Psylith familiar (new character, not in the 0.67 guide).
+id: e_topi
+chapter: characters
+order: 140
+title: Topi
+subtitle: (Psylith)
+image: chibi:topi
+since: "0.77"
+blocks:
+  - heading: Meeting conditions
+    text: |
+      Topi is a Psylith, a small squid-like mind-reading creature like [[e_cephrina|Cephrina]].
+      To get her:
+
+      - Advance [[e_elith|Elith]]'s relationship until the [[i_topiegg|Topi Egg]] starts showing up
+        in [[l_wagonshop|Lena's wagon]] (the fortune teller hints "in a wagon… an unusual item… for
+        sale…"). It costs 2000 coins and, like everything in the wagon, isn't always on sale.
+      - Talk to Elith while carrying the egg and pick "Ask her about the Topi Egg…". She explains
+        that Mindreaver demons keep a Psylith as a familiar and takes the egg to hatch it.
+      - Wait at least three days, then visit Elith's bedroom. The egg has hatched but the Psylith ran
+        away. Elith gives you the [[i_topieye|eye]] she made from the eggshell, which can summon it.
+      - Use the eye from your items when you are alone (outside of battle, not in the dark world and
+        not where summons are blocked). The Psylith appears, takes over Celica's body to "try it
+        out", and Cephrina shows up.
+      - Summon her again and let her keep control of your body. Once her hold on your body is
+        stronger than Celica's, the next scene starts Celica's training with her, you learn her name,
+        Topi, and her relationship bar appears.
+
+  - heading: Enemy drop
+    text: |
+      She doesn't drop anything. You can fight her from the talk menu, but **winning lowers her
+      bond by 0.1**. If you lose, her bond goes up by 0.1 and she takes over Celica's body.
+
+  - heading: Perks
+    text: |
+      She is a summon: use [[i_topieye|Topi's Eye]] to call her (not in the dark world, not during
+      Twilight, not in the past with the time machine, not while you are a fairy or in the hot springs,
+      and only if nobody she doesn't know is watching). When she controls Celica's body she plays with
+      it, and her level rises to follow Celica's.
+
+      The theater event gives you [[i_topigloves|Topi gloves]] and [[i_topiboots|Topi Boots]]
+      (each willpower -10). Her affection item, [[i_affection_topi|Topi's Affection]], is sold in
+      Lena's wagon once you know her name.
+
+  - heading: Events with other characters
+    list:
+      - "[[e_elith|Elith]] hatches the egg and gives you the eye."
+      - "[[e_cephrina|Cephrina]] shows up in her first scenes, and in the theater event she takes over
+        [[e_evie|Evie]]'s body to teach Topi how to act. That event also raises Evie's bond."
+
+  - heading: Increase relationship method
+    text: |
+      Let Topi take over Celica's body. Each time she makes Celica climax her bond goes up by 0.1.
+      Losing a fight against her also gives 0.1. Talking to her may end with her taking your body.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.9"
+        text: Summon Topi and let her control your body (or lose to her) until her bond is 0.9.
+      - range: "0.9 – 1"
+        text: |
+          Make sure [[e_evie|Evie]] is fine: she must not be possessed by anyone (Cephrina is the only
+          exception). Then let Topi take over your body again. Cephrina joins in, takes Evie's body
+          and the two of them take Celica to the [[l_theater|Crimson Velvet Theater]] in Agranor
+          for an acting lesson. The theater is unlocked, you get the Topi gloves and boots, and Topi's
+          bond becomes 1.
+      - range: "1 – 1.9"
+        text: Keep letting Topi play with your body.
+
+  - text: As of version 0.77.5 this is as far as her relationship goes (bond 1.9).

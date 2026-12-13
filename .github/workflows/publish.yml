@@ -1,0 +1,122 @@
+name: publish
+# One run per release commit on main (tom-release writes one commit per release and tags
+# it; push main and the tags together with `git push --atomic`). Order:
+#   tests -> package EVERY component tagged on the commit -> only if all succeeded,
+#   create all their GitHub releases -> deploy Pages (skipped while the repo is private).
+# After making the repo public, enable Pages (source: GitHub Actions) and run this
+# workflow by hand (`gh workflow run publish`): existing releases are skipped.
+# A component never gets released on its own if another one of the same commit failed.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  package:
+    needs: tests
+    runs-on: ubuntu-latest
+    outputs:
+      tags: ${{ steps.tags.outputs.tags }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Release tags on this commit
+        id: tags
+        run: |
+          tags="$(git tag --points-at HEAD --list '*/v*' | tr '\n' ' ' | sed 's/ *$//')"
+          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+          echo "release tags: ${tags:-none (site only)}"
+      - name: Install Chromium (site PDF)
+        run: uv run playwright install --with-deps chromium
+      - name: Build the site and the PDF into public/
+        run: uv run tom-build
+      - name: Package every tagged component (all must succeed)
+        env:
+          TAGS: ${{ steps.tags.outputs.tags }}
+        run: |
+          set -euo pipefail
+          mkdir -p notes
+          for tag in $TAGS; do
+            component="${tag%%/v*}"
+            uv run tom-package "$component" --expect-tag "$tag"
+            uv run tom-package "$component" | tee /dev/stderr \
+              | grep '^dist/' > "notes/${component}.files"   # the files it produced
+            uv run tom-package "$component" --notes > "notes/${component}.md"
+          done
+      - uses: actions/upload-artifact@v7
+        if: steps.tags.outputs.tags != ''
+        with:
+          name: release-files
+          path: |
+            dist/
+            notes/
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  release:
+    needs: package
+    if: needs.package.outputs.tags != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-files
+      - name: Create all releases of this commit (undo them all if one fails)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAGS: ${{ needs.package.outputs.tags }}
+        run: |
+          set -uo pipefail
+          made=()
+          undo() {
+            for t in "${made[@]}"; do gh release delete "$t" --yes; done
+            echo "release of $1 failed; removed: ${made[*]:-nothing}"
+            exit 1
+          }
+          for tag in $TAGS; do
+            if gh release view "$tag" > /dev/null 2>&1; then
+              echo "$tag is already released (re-run, e.g. to deploy Pages): skipped"
+              continue
+            fi
+            component="${tag%%/v*}"
+            mapfile -t files < "notes/${component}.files"
+            [ "${#files[@]}" -gt 0 ] || undo "$tag"
+            gh release create "$tag" "${files[@]}" --verify-tag --title "$tag" \
+              --notes-file "notes/${component}.md" || undo "$tag"
+            made+=("$tag")
+          done
+          echo "released: ${made[*]}"
+
+  pages:
+    needs: package
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - id: deployment
+        uses: actions/deploy-pages@v5

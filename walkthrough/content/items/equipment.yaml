@@ -1,0 +1,204 @@
+# Equipment items - shadow's PDF pages 34-36, checked against the 0.77.5 code
+# (initialize_variables_items.rpy / _pins.rpy for effects and masteries, renpy_reset_day.rpy for
+# shop stock, renpy_events_fusion.rpy for upgrades).
+id: equipment
+chapter: items
+order: 70
+title: Equipment items
+image: icon:i_silver_watch
+blocks:
+  - text: |
+      Here will be listed all the equipment items (accessories) in the game. While an item is
+      equipped it gains SP in battle; once the bar is full the item is 'mastered' and you can
+      use its effect as a skill (paying skill points) without having to equip the item. Also,
+      if you want to upgrade an item you first have to master it: [[l_lab|Morden's Lab]] won't
+      offer unmastered items for fusion.
+
+      Most stat items have four tiers: silver (bought), then gold, mithril and solarite, made by
+      fusing the mastered item with a [[i_gold_nugget|Gold Nugget]], [[i_mithril]] or
+      [[i_solarite]] at Morden's Lab. Silver gives +5, gold +10, mithril +15 and solarite +20.
+
+  - heading: Stat items
+    items:
+      - item: i_silver_allure_pendant
+        text: >-
+          Increases Celica's allure by 5 points. You get this item after giving
+          [[e_selena|Selena]] her home's key. You can upgrade it at the fuse master into the
+          [[i_gold_allure_pendant|Gold Allure Pendant]] (+10), then Mithril (+15) and Solarite (+20).
+      - item: i_silver_will_bracelet
+        text: >-
+          Increases Celica's willpower by 5. Bought in the
+          [[l_clothingshop|Accessories and Equipment Shop]] for 50 coins. Can be upgraded to the
+          [[i_gold_will_bracelet|Gold Will Bracelet]] (+10), then Mithril (+15) and Solarite (+20).
+      - item: i_silver_watch
+        text: >-
+          Increases Celica's speed by 5. The more speed, the higher the chances of starting first in
+          the fight. Bought in the equipment shop for 60 coins. Can be upgraded into the
+          [[i_gold_watch|Gold Watch]] (+10), then Mithril (+15) and Solarite (+20).
+      - item: i_silver_dice
+        text: >-
+          Increases your luck by 5. Bought in the [[l_pawnshop|Pawn Shop]] for 116 coins. Can be
+          upgraded into the [[i_gold_dice|Gold Die]] (+10), then Mithril (+15) and Solarite (+20).
+      - item: i_silver_arcane_ring
+        text: >-
+          Gives a stat modifier to arcane (attack power) of 5. Bought in the equipment and
+          accessories shop for 90 coins. Can be upgraded into the
+          [[i_gold_arcane_ring|Gold Arcane Ring]] (+10), then Mithril (+15) and Solarite (+20).
+      - item: i_silver_hourglass
+        text: >-
+          Increases Cooldown by 5, so your spells are ready again sooner. Bought in the equipment
+          shop for 80 coins. Can be upgraded in Morden's Lab into the
+          [[i_gold_hourglass|Gold Hourglass]] (+10), then Mithril (+15) and Solarite (+20).
+      - item: i_silver_health_necklace
+        text: >-
+          Increases maximum health by 5%. Bought in the equipment shop for 72 coins. Can be
+          upgraded in Morden's Lab into the [[i_gold_health_necklace|Gold Health Necklace]] (+15%).
+      - item: i_silver_magic_necklace
+        text: >-
+          Increases maximum magic by 5%. Bought in the equipment shop for 72 coins. Can be upgraded
+          in Morden's Lab into the [[i_gold_magic_necklace|Gold Magic Necklace]] (+15%).
+      - item: i_silver_health_bangle
+        text: >-
+          Restores 5% health after each battle. Bought in the equipment shop for 128 coins. Can be
+          upgraded in Morden's Lab into the [[i_gold_health_bangle|Gold Health Bangle]] (10%).
+      - item: i_silver_magic_bangle
+        text: >-
+          Restores 5% magic after each battle. Bought in the equipment shop for 128 coins. Can be
+          upgraded in Morden's Lab into the [[i_gold_magic_bangle|Gold Magic Bangle]] (10%).
+
+  - heading: Money, XP and treasure
+    items:
+      - item: i_lucky_cat
+        text: >-
+          Increases coins gained per battle by 20%. Bought in the [[l_pawnshop|Pawn Shop]] for 240
+          coins. Unlike other items you can't master the skill of this one, so it only works while
+          equipped. Can be upgraded with a Gold Nugget into the
+          [[i_fortunate_cat|Fortunate Cat]] (+50% coins).
+      - item: i_xp_talisman
+        text: >-
+          Doubles the size of the XP bar (its bonus can climb to x10 instead of x5), letting you gain
+          more XP the more you battle in a zone. Bought in the Pawn Shop for 300 coins. This item can't be
+          upgraded.
+      - item: i_sp_talisman
+        text: >-
+          Doubles the size of the SP bar (x10 instead of x5), letting you gain more SP the more the
+          enemies arouse you during a battle. Bought in the equipment shop for 50 coins.
+      - item: i_treasure_finder
+        text: >-
+          Bought in the equipment and accessories shop for 100 coins. With the treasure finder
+          equipped a new bar appears while exploring; when it's charged your chances of finding
+          silver and gold chests go up a lot. Owning it also shows which common chest items each
+          area has. Upgrade it with a [[i_silver_ore|Silver Ore]] into the
+          [[i_silver_treasure_finder|Silver Treasure Finder]] (also shows the silver chest items),
+          then with a Gold Nugget into the Gold one (shows the gold chest items too) and with
+          Mithril into the [[i_mithril_treasure_finder|Mithril Treasure Finder]] (best odds). You
+          should upgrade it as fast as possible. Note that the Silver Ore itself only appears in
+          Dimore Cave while the basic Treasure Finder is equipped. Treasure finders can't be
+          mastered.
+        since: "0.77"
+
+  - heading: Battle helpers
+    items:
+      - item: i_battle_menu_lens
+        text: >-
+          Enables the battle menu so you can see the enemy health bar in a numeric way.
+          [[e_galiene|Galiene]] will give you this item once you have spent 200 coins at her
+          brother's store (the [[l_groceryshop|Grocery Shop]]), alongside making her place
+          available.
+      - item: i_magic_lens
+        text: >-
+          Reveals information on enemies, displaying their element so you can select the most
+          appropriate spell. Bought in the equipment shop for 40 coins.
+      - item: i_battle_zoom_lens
+        text: >-
+          Zooms in on Celica when she is being assaulted by the enemies. Bought in the equipment
+          and accessories shop for 30 coins.
+      - item: i_potion_timer
+        text: >-
+          A silver clock that makes protective potions (the resist potions) last longer. Bought in
+          the equipment shop for 45 coins. Can be upgraded with a Gold Nugget into the
+          [[i_potion_timer_plus|Potion Timer Plus]], which makes them last much longer.
+      - item: i_flee_feather
+        text: >-
+          Makes escaping from battle easier (at least a 50% chance from the first try). Bought in the equipment shop
+          for 30 coins.
+      - item: i_freedom_brooch
+        text: >-
+          Helps you break free from enemy holds (at least a 50% chance instead of 10%). Bought in
+          the equipment shop for 240 coins, once the guild has sent you to the
+          [[l_palmtree|Palmtree Spot]].
+        since: "0.77"
+      - item: i_lucky_freedom
+        text: >-
+          Depending on your Luck, you may act again right after breaking free from a grab. Bought
+          in the equipment shop for 777 coins, from the same point as the Freedom Brooch.
+        since: "0.77"
+      - item: i_focus_wristband
+        text: Reduces climax time. Bought in the equipment shop for 110 coins.
+        since: "0.77"
+      - item: i_traveler_talisman
+        text: >-
+          Traveling takes half the time. Bought in the equipment shop for 320 coins, from the same
+          point as the Freedom Brooch.
+        since: "0.77"
+
+  - heading: Special equipment
+    items:
+      - item: i_lantern
+        text: >-
+          Lights up dark places. [[l_cave|Dimore Cave]] is too dark to explore without it, and with
+          it equipped you find the stone gate there that leads on to the
+          [[l_magmamounds|Magma Mounds]]. Fuse the [[i_lanternempty|Empty Lantern]] and a
+          [[i_lightcrystal|Light Crystal]] at Morden's Lab to make it.
+        since: "0.77"
+      - item: i_spirit_stone
+        text: >-
+          With this stone you can see ghosts ([[e_ghost|Nel]] and the pirate girl). Bought in the
+          Pawn Shop for 30 coins (see [[quest_items]]).
+        since: "0.77"
+      - item: i_succubus_ring
+        text: >-
+          Its skill "Charm Plus" empowers the [[i_spellbook_charm|Charm spell]]: it hits all the
+          enemies and its charm is stronger. The same effect is active while
+          [[e_selena|Selena]] is in your party. You find it at [[l_witchhome|Selena's home]]
+          (see [[quest_items]]).
+        since: "0.77"
+      - item: i_mindflayer_ring
+        text: >-
+          By equipping this ring and exploring the [[l_mistymarsh|Misty Marsh]] there is a chance
+          that one of the enemies turns into its white variant (part of the
+          Dark Nova quest). You get it as Faylen in the Darkgate prison. It can't be mastered.
+      - text: >-
+          The cursed rings, watch, talisman and seal that [[mimic_chests|Mimic chests]] drop are
+          also equipment. They only make battles harder; see that section.
+
+  - heading: Mastery costs
+    since: "0.77"
+    text: |
+      SP needed to master each item, and the skill points the mastered skill costs to keep
+      active. The cursed items master after only 50 SP and cost nothing (and do nothing good).
+    table:
+      columns: [Item, Skill, SP to master, Skill points]
+      rows:
+        - ["[[i_silver_allure_pendant|Silver]] / Gold / Mithril / Solarite (each stat)", "Stat +5 / +10 / +15 / +20", "500 / 1000 / 1500 / 2000", "1 / 2 / 4 / 10"]
+        - ["[[i_battle_menu_lens]]", "Battle Menu", "500", "3"]
+        - ["[[i_magic_lens]]", "Battle Details", "300", "1"]
+        - ["[[i_battle_zoom_lens]]", "Battle Zoom", "200", "1"]
+        - ["[[i_flee_feather]]", "Skillful Retreat", "300", "2"]
+        - ["[[i_freedom_brooch]]", "Free Soul", "1000", "5"]
+        - ["[[i_lucky_freedom]]", "Lucky Freedom", "500", "3"]
+        - ["[[i_potion_timer]]", "Potion Time", "300", "1"]
+        - ["[[i_potion_timer_plus]]", "Potion Time Plus", "1500", "3"]
+        - ["[[i_focus_wristband]]", "Climax Cut", "500", "3"]
+        - ["[[i_traveler_talisman]]", "Swift Travel", "500", "3"]
+        - ["[[i_sp_talisman]]", "SP Meter Plus", "500", "1"]
+        - ["[[i_xp_talisman]]", "XP Meter Plus", "500", "2"]
+        - ["[[i_silver_health_necklace]] / [[i_silver_magic_necklace|magic]]", "Max HP / MP +5%", "300", "1"]
+        - ["[[i_gold_health_necklace]] / [[i_gold_magic_necklace|magic]]", "Max HP / MP +15%", "500", "3"]
+        - ["[[i_silver_health_bangle]] / [[i_silver_magic_bangle|magic]]", "5% HP / MP after battle", "1000", "3"]
+        - ["[[i_gold_health_bangle]] / [[i_gold_magic_bangle|magic]]", "10% HP / MP after battle", "2000", "6"]
+        - ["[[i_succubus_ring]]", "Charm Plus", "500", "1"]
+  - note: >-
+      The game file gives the Mithril Arcane Ring only 150 SP to master (the other mithril items
+      need 1500). That may be a typo in the game, but it means this one masters very fast.
+    since: "0.77"

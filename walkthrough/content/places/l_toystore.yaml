@@ -1,0 +1,38 @@
+# Magical Toy Wonderland - text from shadow's 0.67 guide (p81), checked against 0.77.5.
+id: l_toystore
+chapter: places
+order: 120
+title: Magic Toy Wonderland
+image: pdf:p081_1
+aliases: [l_toystore_warehouse]
+blocks:
+  - text: |
+      This place is unlocked when you have explored the [[l_blossomwoods|Fullblossom woods]] and visited
+      the [[l_guild|guild HQ]] (any day after beating the slime boss) for the event to trigger, where the
+      toymaker Phineas comes looking for help. It is in the Eastern District, open from 06:30 to 00:00.
+
+  - heading: Events
+    list:
+      - "The first quest you get from Phineas (on your first visit, where you also meet his dwarf assistant
+        Godrin) is to collect fairy dust. In the Fullblossom woods a fairy will appear and you have to chase
+        it; repeat this 3 times and you will unlock the [[l_fairytree|Fairy tree]]. There you have to give
+        the fairy a [[i_plumberry|Plumberry]] and she will give you the [[i_fairydust|Fairy dust]]."
+      - "Once you give him the Fairy dust, Phineas gives you the [[i_cavekey|Stone Emblem]], the key item
+        that opens the stone door in the [[l_cave|Dimore Cave]] leading to the
+        [[l_magmamounds|Magma Mounds]]."
+      - "Once the beach is unlocked (the guild event that opens the Palmtree Spot), you get the quest of
+        retrieving a missing shoe. Give the [[i_stoneslab|Stone Slab]] to the grumpy old fisherman at the
+        [[l_fishermandock|Fisherman's Dock]] to get a [[i_bluefish|fish]], give the fish to the black cat
+        in the [[l_plaza|central plaza]] to get the [[i_funnyshoe|shoe]], and give the shoe to the toy
+        maker. He rewards you with the [[i_crystalball|Crystal Ball]] (give it to the fortune teller)."
+      - text: "After the previous event, ask Phineas if there is anything else he wants you to do; he tells
+          you his new wife will be ready by evening. Coming here in the evening (18:00 to 23:50) triggers
+          the event where you meet the puppet ([[e_puppet|Candy]])."
+        since: "0.77"
+      - text: "Later the puppet can be found in the toy store's warehouse. When you play as Celica's spirit
+          (after Nel has taught you to possess), you can get into the store even when it is closed."
+        since: "0.77"
+      - text: "Godrin's own story (building [[l_nelhomenew|Nel's new home]]) starts when Nel wants a home of
+          her own; after Celica repays his debt Godrin quits the toy store and works from his own
+          [[l_godrinworkshop|workshop]] in Dirn Kibhar."
+        since: "0.77"

@@ -1,0 +1,23 @@
+id: e_cozzy
+chapter: enemies
+order: 740
+group: Bosses
+title: Cozzy
+image: char:cozzy
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_cozzy]
+  - heading: When
+    text: |
+      In the [[l_cursedcitadel|Cursed Citadel]] in the Dark World, together with the other residents (see [[q_velvetia]] for the whole story). A fight there has up to four residents at once, each at level 90 or your level if that is higher. You cannot run away and cursed items are switched off, but you can surrender.
+      Cozzy is the only resident you meet the first time you enter the citadel (invisible, with an Allure Vial:
+      Celica sits down on him). Later he only joins a fight when none of Velvetia, Busty and Booty is there and you
+      are not wearing one of them.
+  - heading: Status ailments
+    text: |
+      Nothing.
+  - heading: Notes
+    text: |
+      A living chair. His one normal attack is a weak kick; the rest is lewd (he sits Celica down, holds her
+      and undresses her). He is weak to Fire ([[i_spellbook_fireball|Fireball]]), so end the fight quickly.

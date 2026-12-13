@@ -1,0 +1,23 @@
+# Missable and exclusive content. Facts from achievement.rpy (an earned achievement never goes back),
+# renpy_events_eastgate.rpy / renpy_events_evie.rpy (the one real branch found) and events.yaml (stage
+# gated triggers). Per-entry statuses live in config/availability.yaml; see docs/RESEARCH.md.
+id: missable_exclusive
+chapter: introduction
+order: 60
+title: Missable & exclusive content
+since: "0.77"
+blocks:
+  - text: |
+      Every achievement and scene is checked here against the game code. An entry is **Always
+      obtainable** when the code cannot close it, **Missable** when you can lose it for good,
+      **Exclusive** when it sits on a branch that another choice closes, and **Unverified** when the
+      code does not settle it. We do not guess: unverified means unverified.
+  - heading: One save or several?
+    text: |
+      The code has no switch that closes an achievement for good: an earned achievement is never taken
+      back, and the others are checked every time the game updates, so they come as soon as their
+      condition is true. We found **no missable and no exclusive achievement**. The one real fork we
+      found in a scene is Evie's stolen spellbook (both ways end with the book). So one save looks
+      enough, but we cannot promise it: the unverified entries below need their scenes traced before
+      anyone can say so. If you want to be safe, keep a save before each of those scenes.
+  - auto: availability

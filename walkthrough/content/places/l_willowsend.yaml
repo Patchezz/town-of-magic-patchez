@@ -1,0 +1,24 @@
+# Willow's End and Honeycliff Hive - new section for 0.77.
+id: l_willowsend
+chapter: places
+order: 360
+title: Willow's End and Honeycliff Hive
+image: map:l_willowsend
+since: "0.77"
+aliases: [l_honeycliffhive]
+blocks:
+  - text: |
+      This is where the [[i_magicbeans|Magic Beans]] are used.
+
+  - heading: How to unlock
+    text: |
+      After you have met Miriam at the [[l_waterway|Fairlily Lake]], let at least a day pass and explore
+      the lake again: you meet Bellona (the bee monster) a second time and follow her to Willow's End.
+
+  - heading: Events
+    list:
+      - "At Willow's End use the **Check** button: there is some soft dirt. Plant the
+        [[i_magicbeans|Magic Beans]] here (you get them from the fortune teller when you give her the
+        crystal ball, see [[l_fortuneteller]]). A beanstalk grows; check again to climb it."
+      - "Climbing the beanstalk takes you to Bellona's home, the **Honeycliff Hive**, which is then
+        unlocked."

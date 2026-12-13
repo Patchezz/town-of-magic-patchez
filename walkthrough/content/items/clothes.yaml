@@ -1,0 +1,158 @@
+# Clothes - shadow's PDF pages 20-24, checked against the 0.77.5 code
+# (initialize_variables_clothes.rpy, renpy_reset_day.rpy tailor stock, character event files).
+id: clothes
+chapter: items
+order: 30
+title: Clothes
+image: icon:i_witchhat
+blocks:
+  - text: |
+      Throughout the game you will be able to get different sets of clothes that will give you
+      numerous benefits. Most of them are 'crafted' at the [[l_tailorshop|Tailor Shop]], while
+      others are event rewards.
+
+      When you equip pieces from a set you get each piece's bonus, so a full set stacks the
+      bonus (for example 4 witch pieces give Arcane +40 and Max HP -40%).
+  - note: |
+      The Tailor Shop only shows a few items at a time. When you buy one, the next piece in line
+      is put on the shelf at the start of the next day, in this order: demonic, witch, elven, belly
+      dance, steampunk, the second witch set, frost-guard and finally the succubus set. Every
+      tailor item costs coins **plus** materials (listed below).
+    since: "0.77"
+
+  - heading: Starting clothes
+    items:
+      - {item: i_ankleboots, text: "Starting equipment of Celica, it does not give any benefits."}
+      - {item: i_miniskirt, text: "Starting equipment of Celica, it does not give any benefits."}
+      - {item: i_tanktop, text: "Starting equipment of Celica, it does not give any benefits."}
+      - {item: i_panties, text: "Starting equipment of Celica, it does not give any benefits."}
+      - {item: i_bra, text: "Starting equipment of Celica, it does not give any benefits."}
+
+  - heading: Tailor Shop sets
+    items:
+      - {item: i_demonicbra, text: "Allure +10, Willpower -15. Bought in the tailor shop: 250 coins, 1 [[i_darkorb]] and 5 [[i_alchemite_2]]."}
+      - {item: i_demonicpanties, text: "Allure +10, Willpower -15. Bought in the tailor shop: 250 coins, 1 [[i_darkorb]] and 5 [[i_alchemite_2]]."}
+      - {item: i_witchboots, text: "Arcane +10, Max HP -10%. Bought in the tailor shop: 250 coins, 1 [[i_enchantedthread]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_witchbottom, text: "Arcane +10, Max HP -10%. Bought in the tailor shop: 250 coins, 1 [[i_enchantedthread]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_witchhat, text: "Arcane +10, Max HP -10%. Bought in the tailor shop: 250 coins, 1 [[i_enchantedthread]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_witchtop, text: "Arcane +10, Max HP -10%. Bought in the tailor shop: 250 coins, 1 [[i_enchantedthread]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_elfboots, text: "Willpower +10 (the old Allure -5 is gone). Bought in the tailor shop: 200 coins, 1 [[i_elfsage]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_elfbottom, text: "Willpower +10. Bought in the tailor shop: 200 coins, 1 [[i_elfsage]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_elftop, text: "Willpower +10. Bought in the tailor shop: 200 coins, 1 [[i_elfsage]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_bellydancebottom, text: "Cooldown +10, Max MP -5%. Bought in the tailor shop: 300 coins, 1 [[i_asayuhsilk]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_bellydanceshoes, text: "Cooldown +10, Max MP -5%. Bought in the tailor shop: 300 coins, 1 [[i_asayuhsilk]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_bellydancetop, text: "Cooldown +10, Max MP -5%. Bought in the tailor shop: 300 coins, 1 [[i_asayuhsilk]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_bellydanceveil, text: "Cooldown +10, Max MP -5%. Bought in the tailor shop: 300 coins, 1 [[i_asayuhsilk]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_steampunkboots, text: "Max MP -10%, HP regen. Bought in the tailor shop: 350 coins, 1 [[i_dwarvencogwheel]] and 5 [[i_alchemite_2]]."}
+      - {item: i_steampunkbottom, text: "Max MP -10%, HP regen. Bought in the tailor shop: 350 coins, 1 [[i_dwarvencogwheel]] and 5 [[i_alchemite_2]]."}
+      - {item: i_steampunktop, text: "Max MP -10%, HP regen. Bought in the tailor shop: 350 coins, 1 [[i_dwarvencogwheel]] and 5 [[i_alchemite_2]]."}
+      - {item: i_steampunkgoggles, text: "Max MP -10%, HP regen. Bought in the tailor shop: 350 coins, 1 [[i_dwarvencogwheel]] and 5 [[i_alchemite_2]]."}
+      - {item: i_witchbustier, text: "Arcane +10, Cooldown +10, Max HP -10%. Bought in the tailor shop: 350 coins, 2 [[i_enchantedthread]] and 2 [[i_alchemite_3]].", since: "0.77"}
+      - {item: i_witchpantyhose, text: "Arcane +10, Cooldown +10, Max HP -10%. Bought in the tailor shop: 350 coins, 2 [[i_enchantedthread]] and 2 [[i_alchemite_3]].", since: "0.77"}
+      - {item: i_witchthighhighboots, text: "Arcane +10, Cooldown +10, Max HP -15%. Bought in the tailor shop: 350 coins, 2 [[i_enchantedthread]] and 2 [[i_alchemite_3]].", since: "0.77"}
+      - {item: i_frostguardtop, text: "Max HP +5%, Max MP +5%. A warm Wolfbourne set. Bought in the tailor shop: 400 coins, 1 [[i_winterfluff]] and 5 [[i_alchemite_2]]. Winterfluff is found in silver chests in the [[l_snowrockplateau|Snowrock Plateau]].", since: "0.77"}
+      - {item: i_frostguardbottom, text: "Max HP +5%, Max MP +5%. Bought in the tailor shop: 400 coins, 1 [[i_winterfluff]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_frostguardboots, text: "Max HP +5%, Max MP +5%. Bought in the tailor shop: 400 coins, 1 [[i_winterfluff]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_succubusbustier, text: "Allure +20, Willpower -15. The last set the tailor puts on sale: 1000 coins, 1 [[i_darkorb]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_succubusleggings, text: "Allure +20, Willpower -15. Bought in the tailor shop: 1000 coins, 1 [[i_darkorb]] and 5 [[i_alchemite_2]].", since: "0.77"}
+      - {item: i_succubusshoes, text: "Allure +20, Willpower -15. Bought in the tailor shop: 1000 coins, 1 [[i_darkorb]] and 5 [[i_alchemite_2]].", since: "0.77"}
+
+  - heading: Void Valley clothes
+    items:
+      - {item: i_etherealbra, text: "You buy this item from [[l_lucinashop|Lucina's shop]] for 30 [[i_soul_gem|Crystalized soul gems]]. It does not give any status bonus, it just lets Celica wear something in the Void Valley."}
+      - {item: i_etherealpanties, text: "You buy this item from [[l_lucinashop|Lucina's shop]] for 30 [[i_soul_gem|Crystalized soul gems]]. It does not give any status bonus, it just lets Celica wear something in the Void Valley."}
+
+  - heading: Event and relationship outfits
+    items:
+      - {item: i_jammietop, text: "Speed +10, Luck +10. You get this top at Nel level 7: once [[e_ghost|Nel]]'s bar is full at 6.9 and you carry at least 350 coins, she goes shopping with your body while you sleep. Choose to go back to sleep and let her do what she wants.", since: "0.77"}
+      - {item: i_pinkbriefs, text: "Speed +10, Luck +10. You get this at Nel level 8: once her bar is full at 7.9 and you carry at least 400 coins, she steals your body at night for the first time.", since: "0.77"}
+      - {item: i_nightcap, text: "Speed +10, Luck +10. You get this at Nel level 10, in the night event where Nel teaches Celica her first possession.", since: "0.77"}
+      - {item: i_pompomslippers, text: "Speed +10, Luck +10. Once you reach [[e_faylen|Faylen]] level 1 relationship, possess her and then return to Celica's body; an event takes place and Nel appears wearing this item.", since: "0.77"}
+      - {item: i_mysticbustier, text: "Arcane +20, Speed +20. Nel's own clothes. In the event at [[l_elethiumtreehouse|Faylen's home]] where Nel and Celica change clothes together (late in Nel's story, with Faylen's bar full at 5.9; see [[e_ghost]]).", since: "0.77"}
+      - {item: i_mystictights, text: "Arcane +20, Speed +20. Given together with the Mystic Bustier.", since: "0.77"}
+      - {item: i_miragetop, text: "Allure +10, Max HP -5%, MP regen. When the [[e_genie|Genie]] asks to enter your body and you let her, she makes her first wishes and dresses Celica in this genie outfit.", since: "0.77"}
+      - {item: i_miragebottom, text: "Allure +10, Max HP -5%, MP regen. Same event as the Genie Top.", since: "0.77"}
+      - {item: i_mirageshoes, text: "Allure +10, Max HP -5%, MP regen. Same event as the Genie Top.", since: "0.77"}
+      - {item: i_corsairhat, text: "Luck +20. When the ghost [[e_phantompirate|Penelope]] (from Capt. Ceres's ghost ship) takes over Celica's body and walks off with it, she dresses her in her own clothes: the first time the hat and boots, the next time the shorts and vest.", since: "0.77"}
+      - {item: i_corsairboots, text: "Luck +20. See Corsair Hat.", since: "0.77"}
+      - {item: i_corsairbottom, text: "Luck +20. See Corsair Hat.", since: "0.77"}
+      - {item: i_corsairtop, text: "Luck +20. See Corsair Hat.", since: "0.77"}
+      - {item: i_corsairpanties, text: "Luck +20. Given in the event on the ship's [[l_galley|Galley]] where [[e_phantomelize|Elize]] confesses her feelings.", since: "0.77"}
+      - {item: i_bansheeblindfold, text: "Willpower +5, Max HP -5%, Max MP -5%. When [[e_sylvia|Sylvia]] possesses Celica and visits Xantherus at night, she leaves a gift each visit: first the blindfold and shoes, then the bra and panties, and last the dress.", since: "0.77"}
+      - {item: i_bansheeshoes, text: "Willpower +5. See Elegant Blindfold.", since: "0.77"}
+      - {item: i_bansheebra, text: "Willpower +5. See Elegant Blindfold.", since: "0.77"}
+      - {item: i_bansheepanties, text: "Willpower +5. See Elegant Blindfold.", since: "0.77"}
+      - {item: i_bansheedress, text: "Willpower +5. The last of Sylvia's gifts.", since: "0.77"}
+      - {item: i_demonlustbra, text: "Allure +25, Max HP -10%, Max MP -10%, HP regen and MP regen. While you carry [[i_luststrapon|Lust's Strap-on]], the [[e_demonlust|Lust demon]] can pull Celica into her dreamworld at night. Lose the dream battle and you wake up with the bra; lose a second time for the panties.", since: "0.77"}
+      - {item: i_demonlustpanties, text: "Allure +25, Max HP -10%, Max MP -10%, HP regen and MP regen. See Lust's Bra.", since: "0.77"}
+      - {item: i_topigloves, text: "Willpower -10. [[e_topi|Topi]]'s gift when she takes Celica to the [[l_theater|Crimson Velvet Theater]] (her bar full at 0.9 after Celica's training with her).", since: "0.77"}
+      - {item: i_topiboots, text: "Willpower -10. Same event as the Topi gloves.", since: "0.77"}
+
+  - heading: Temporary outfits
+    since: "0.77"
+    text: |
+      These are put on Celica for a scene and taken away again afterwards, so you can't keep them
+      in your wardrobe. They give no bonuses.
+    items:
+      - {item: i_masquerade, text: "Worn during the Count's masquerade parties at [[l_mansion|the mansion]].", since: "0.77"}
+      - {item: i_masquerademask, text: "Worn with the masquerade dress.", since: "0.77"}
+      - {item: i_masqueglace, text: "The version Celica wears to the masquerade while [[e_icearmor|Glace]] is possessing her.", since: "0.77"}
+      - {item: i_masqueglacemask, text: "Worn with the Glace masquerade dress.", since: "0.77"}
+      - {item: i_sunfairy, text: "Worn while Celica has been turned into a fairy (with the [[i_mysticmallet]]) and is at full fairy size inside [[l_fairyvillage|Glimmerleaf Glade]] or at the [[l_fairytree|Fairy Tree]] porch.", since: "0.77"}
+      - {item: i_onsenyukata, text: "Worn in the guest rooms of the [[l_onsenentrance|Snowy Haven Hot Springs]].", since: "0.77"}
+      - {item: i_bathtowel, text: "Worn in the [[l_onsenbaths|hot spring baths]].", since: "0.77"}
+
+  - heading: Violet's slime forms
+    text: |
+      These forms are [[e_slimegirl|Violet]] herself. Once she agrees to live on you, you can ask
+      her to change form by talking to her.
+    items:
+      - {item: i_slimesuit, text: "This grants you Violet's HP as armor and her MP as an extension of your MP. Gained when reaching Violet level 3 affection (the event at the [[l_oldwell|Old well]] when her bar is full at 2.9). You can only equip headgear and footwear."}
+      - {item: i_slimesuitfull, text: "Grants you the same benefits as the slime suit, but Violet also has a chance of doing an extra attack on the enemy (she casts one of Celica's spells), or of playing with Celica instead. Gained when reaching Violet level 5 affection (Old well, bar full at 4.9). You can only equip headgear."}
+      - {item: i_slimepanties, text: "Same as the slime suit, but lets you equip everything except the bottom. Gained when reaching Violet level 6 affection: talk to her when her bar is full at 5.9 while wearing the mini skirt. At this point you can unequip the slime suit instead of removing her."}
+      - text: |
+          Same benefits as the slime suit, but in this form Violet takes control during the fight.
+          At first you will be the one fighting, then Violet will bind Celica and grow her own arms;
+          you can free yourself at this point. When Violet pops her head from the suit you can no
+          longer free yourself from the bound state, and at the last stage she takes 2 turns, one to
+          attack and another to molest Celica. Molesting Celica restores a bit of HP and MP and also
+          fills the SP bar, so this form is useful if you want to level items faster while exploring
+          (solarite items take much more SP to level). In this form Violet can also possess Celica
+          during the fight.
+        item: i_slimesuitlatex
+      - item: i_slimesuitlatex
+        name: How to get the latex suit
+        text: "New in this version's story: once Violet is far enough in her story, talk to Rajoan (wearing Violet) about joining the Mirage Marauders to meet Fargrim, then visit the [[l_tailorshop|Tailor Shop]]; Violet disguises Celica in latex and the latex form unlocks."
+        since: "0.77"
+      - item: i_slimesuitlatex
+        name: Note
+        text: "When Violet pops her head and you are no longer fighting, you cannot leave the area (the button is replaced by 'struggle', which is futile). To move to another area, first change Violet's form. Later in her story you can also ask her to release you."
+
+  - heading: Glace's ice armor
+    items:
+      - item: i_icearmorfull
+        text: |
+          Grants an extension for HP and MP. Unlike Violet, this armor removes the charm spell and
+          replaces it with the Halberd attack, the ice spell will now freeze enemies, Celica becomes
+          Ice element and she resists poison, paralysis, confusion, sleep, spirit binding and frost.
+          Be careful, because Glace will take over if you use it too much: a bar ("Glace's Spirit")
+          will appear, and you can reset it by eating a [[i_soul_cookie]] from the
+          [[l_bakery|bakery]]. Glace first steals Celica's body during the Forsaken Keep events with
+          Evie (see [[e_icearmor|Glace]]); after that, if Glace takes control, you have to get your
+          body back and defeat her again.
+      - item: i_icearmorpanties
+        text: "A second version of the armor, adorned with Vivi's panties: Ice and Light element, no Glace's Spirit bar. In 0.77.5 it only shows up in the event viewer; we found no regular event that gives it yet."
+        since: "0.77"
+
+  - heading: Hairstyles
+    since: "0.77"
+    text: |
+      Hairstyles have their own equipment slot. You start with the ponytail; the others
+      are given when a spirit has full influence over Celica's body (the Body Influence Levels in the
+      party screen).
+    items:
+      - {item: i_blondepony, text: "Celica's default hairstyle.", since: "0.77"}
+      - {item: i_himecut, text: "Nel's hairstyle. Nel restyles Celica's hair at home when she is possessing Celica with full influence, late in her story (after she starts deciding Celica's wardrobe).", since: "0.77"}
+      - {item: i_twintails, text: "Elize's hairstyle. If [[e_phantomelize|Elize]] has taken Celica's body with full influence, Clara helps you get it back and Elize leaves Celica with her twin tails.", since: "0.77"}
+      - {item: i_blondegenie, text: "As a genie with the Genie's influence at full and wearing the genie hairstyle, Celica's wish is to keep it permanently.", since: "0.77"}
+      - {item: i_blondecascade, text: "Sylvia's hairstyle. After you have the whole elegant set, a later visit to Xantherus with Sylvia's influence at full gives you this hairstyle.", since: "0.77"}

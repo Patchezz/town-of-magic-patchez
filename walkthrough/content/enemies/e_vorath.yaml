@@ -1,0 +1,18 @@
+id: e_vorath
+chapter: enemies
+order: 870
+group: Bosses
+title: Vorath
+image: char:vorath
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_vorath]
+  - heading: When
+    text: |
+      A cutscene in [[e_pirate|Capt. Ceres]]' story: a ship appears off the [[l_cursedshore|Cursed Shore]], and Vorath, who
+      told Ceres about the curse, asks her for the coin with the skull. The game defines a reward and no attacks for him, but
+      no battle against Vorath is started in 0.77.5.
+  - heading: Status ailments
+    text: |
+      Nothing.

@@ -1,0 +1,35 @@
+# Abandoned House - text from shadow's 0.67 guide (p82), checked against 0.77.5.
+id: l_abandonedhouse
+chapter: places
+order: 130
+title: Abandoned House
+image: pdf:p082_1
+blocks:
+  - heading: Events
+    list:
+      - text: "You unlock this location by reaching **level 8** (any day after beating the slime boss) and
+          asking Bert at the [[l_guild|guild HQ]] for new assignments. You will be assisting Evie in dealing
+          with a ghost ([[e_ghost|Nel]]) here. Bert only gives you the assignment before 16:00, and the
+          first visit has to be during the day (07:00 to 17:00)."
+        since: "0.77"
+      - text: "Traveling to this location between midnight and 03:30 will trigger the event to 'meet' Nel,
+          but you can't see her (you need the [[i_spirit_stone|Spirit Stone]])."
+        since: "0.77"
+      - "If you come here again at night after 'meeting' Nel in the previous event, without the spirit stone,
+        you will have another animation where Celica tries to attack Nel, without effect, and runs away
+        again."
+      - "Go to Evie the next day and tell her you saw the ghost. She will tell you to get a Spirit Stone and
+        her house ([[l_eviehome|Evie's home]]) becomes available. She will try to give you her Spirit Stone
+        but it has been stolen; you will find the Spirit Stone in the [[l_pawnshop|pawn shop]] (open at
+        night)."
+      - "Now come here at night with the spirit stone equipped and you will be able to face Nel. For story
+        progression purposes you need to 'lose' 2 times."
+      - text: "Much later, when Nel wants a home of her own (her bond above 10.9 and her story advanced,
+          Faylen's and the puppet's stories advanced, after the anchor training), she asks for her dream
+          home here. Godrin builds it; after Celica repays Godrin's debt, come back two days later to see
+          him still working on it. When it is done, Nel's new home ([[l_nelhomenew|Nel's Home]]) opens in
+          the forest. See [[e_ghost]] for the details."
+        since: "0.77"
+      - text: "During [[e_faylen|Faylen]]'s story, a few days after Nel possesses Faylen for the first time,
+          Nel trains Faylen's body here."
+        since: "0.77"

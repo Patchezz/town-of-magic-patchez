@@ -1,0 +1,52 @@
+# Dark Woods (PDF p46).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_darkwoods
+chapter: locations
+order: 60
+title: Dark Woods
+image: pdf:p046_1
+blocks:
+  - heading: How to unlock
+    text: |
+      Advancing through the story, there will be an event in the [[l_guild|guild HQ]] where you meet the
+      Count, who tells you about a demon (this comes after the bandits stole the magic box and you have
+      progressed with the toymaker). Then:
+
+      1. Visit [[l_eviehome|Evie's home]]: Evie decides to go after the demon in Dred Valley. You now team
+         up with [[e_evie|Evie]] to search for clues.
+      2. Take Evie with you to the [[l_tavern|Tavern]]. The barkeeper tells you where Dred Valley is and
+         the [[l_travelercamp|Traveler's camp]] is added to the map.
+      3. Go to the Traveler's camp with Evie in your party. Talking with the [[e_traveler|traveler]] there
+         will unlock the Dark Woods.
+
+      The enemies here can put you to sleep, so bring [[i_antisleep_potion_1|Anti-Sleep potions]]. The
+      [[i_sleeplessrose|Sleepless Rose]] they need drops here; the very first chest you find here is
+      always one.
+    since: "0.77"
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      Pairs of [[e_darkfairy_A|Dark Fairies]], level 25 in the morning up to 29 before dawn. If you come
+      here before finding the [[l_magmamounds|Magma Mounds]], the game hints that there are areas with
+      easier enemies you haven't discovered yet.
+
+  - heading: Events
+    list:
+      - Going here with Evie for the first time, she comments on the place. After the first monster
+        molests you while Evie is in your party, she will comment about it.
+      - text: "Exploring with Evie after winning **3 battles** here results in finding the
+          [[l_ruins|Ancient Ruins]] and meeting the [[e_demoness|Demoness]]. The next day you must go to
+          the [[l_guild|guild]] to advance with the story, where [[e_liam|Liam]] will be introduced."
+        since: "0.77"
+      - text: "Once [[e_liam|Liam]] has become a hero (the [[l_tavern|Tavern]] scene with Liam and the
+          Count, the day after you meet him), exploring here with 3 or more battles won will find the
+          door of the Forsaken Keep ([[l_keepdoor|Forsaken Keep Entrance]]). If you have allies with you,
+          Celica decides to come back alone. See [[l_keep|Forsaken Keep]]."
+        since: "0.77"
+      - text: Once you have won 7 battles here, with any Treasure Finder equipped the next treasure chest
+          is guaranteed to be the [[i_enchantedthread|Enchanted Thread]].
+        since: "0.77"

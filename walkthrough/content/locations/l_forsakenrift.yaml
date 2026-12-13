@@ -1,0 +1,40 @@
+# Forsaken Rift - new since the 0.67 guide, Dark World zone of the Gluttony Demon.
+id: l_forsakenrift
+chapter: locations
+order: 210
+title: Forsaken Rift
+image: map:l_forsakenrift
+since: "0.77"
+blocks:
+  - heading: How to unlock
+    text: |
+      Defeat the Wrath Demon in the [[l_toxicbrink|Toxic Brink]] (you now own one Sovereign Soul Shard),
+      then go to [[l_lucinashop|Lucina's shop]]. [[e_lucina|Lucina]] shows you more places where shards are
+      hidden. Ask her "Can you teleport me to another location?" and pick the Forsaken Rift. The first trip
+      costs 50 [[i_soul_gem|Crystalized Soul Gems]], later trips 5. Allies can't come along. Use the
+      [[i_warpvial|Warp Vial]] to get back to Lucina's hut.
+
+      On your first arrival Celica spots another tower far away, on the other side of a cliff, and someone
+      watching her.
+
+  - heading: Drop list
+    items:
+      - item: i_soul_gem
+        text: "the chests here only contain soul gems."
+
+  - heading: Enemies
+    text: |
+      [[e_noxtar_A|Noxtar]]. Below level 85 they have your level; from level 85 on they are level 85–89.
+      While you are looking for the Tower of Gluttony key, [[e_skullimpgluttony_A|Skull Imps]] also show up
+      (about one fight in four alone, one in four together with a Noxtar).
+
+  - heading: Events
+    list:
+      - "**[[e_lilith|Lilith]]:** after you win 3 battles here, you meet Lilith on the
+        [[l_forsakenbridge|Forsaken Bridge]], which is added to the map. This starts her storyline (see
+        [[e_lilith]]). Right after, Celica finds the door of the Tower of Gluttony, and a Skull Imp runs off
+        with the key."
+      - "From now on Skull Imps appear in the fights here; defeat one to get the
+        [[i_demongluttonykey|Tower of Gluttony Key]]. Use it at the tower door and go inside: you face the
+        Gluttony Demon (level 91) and get the [[i_soulshardgluttony|Sovereign Soul Shard: Gluttony]]."
+      - "Meeting Lilith also lets Lucina teleport you to the [[l_scarletmaw|Scarlet Maw]]."

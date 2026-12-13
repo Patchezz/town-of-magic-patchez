@@ -1,0 +1,22 @@
+id: e_demonenvy
+chapter: enemies
+order: 660
+group: Bosses
+title: Envy Demon
+image: char:demonenvy
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_demonenvy]
+  - heading: When
+    text: |
+      Defeat the Envy [[e_skullimpwrath_A|Skull Imp]] at the [[l_duskfallruins|Duskfall Ruins]] to get
+      the [[i_demonenvykey]], then enter the [[l_envytower|Tower of Envy]]. The demon is level 95.
+      Winning gives you the [[i_soulshardenvy]].
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      She copies the last damaging spell you used on her and casts it back at you at half power, so
+      every different spell you throw at her adds to her arsenal. Light spells and the Celestian
+      Form can't be copied, and Light deals ×2.5 damage to her, so stick to Light.

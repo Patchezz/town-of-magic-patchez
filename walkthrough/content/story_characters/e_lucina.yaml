@@ -1,0 +1,30 @@
+# Lucina, the shopkeeper of the Dark World. New short entry for 0.77.5.
+id: e_lucina
+chapter: story_characters
+order: 140
+title: Lucina
+image: char:lucina
+blocks:
+  - heading: Who is she
+    text: |
+      A mysterious woman who runs a shop in the Dark World and knows a lot about demons. Shadow's guide
+      already had her shop in the Void Vale. In 0.77.5 she has become Celica's main helper there.
+  - heading: Where to find her
+    text: |
+      Always in [[l_lucinashop|Lucina's shop]] in the Dark World. You first meet her at
+      [[l_lucinahut|Lucina's Hut]] after you use the portal for the first time; this unlocks her shop
+      and the [[l_graveyard|Cryptic Chasm Cemetary]], where you get the crystallized soul gems she
+      wants as money.
+  - heading: What she does for you
+    list:
+      - Her shop (prices in crystallized soul gems) has the [[i_light_bell|Bell of Dawn]] that takes you back to
+        Granoria (added after you have explored the cemetery once), the
+        [[i_etherealbra|Ethereal Bra]] and [[i_etherealpanties|Ethereal Panties]] (needed for
+        [[e_noctriel|Noctriel]]), potions and more.
+      - For 5 soul gems she restores your health and magic.
+      - She tells you about the Sovereign Soul Shards and sends you to fetch a grimoire from the
+        Cursed Citadel. After that she makes new potions and restocks her shop.
+      - She teleports you to other regions of the Dark World ("Can you teleport me to another
+        location?"), and later shows you more warp shard locations.
+      - She helps you in the battle against the Envy demon (see [[sin_demons]]).
+      - She already knows [[e_lilith|Lilith]]. Take Lilith to her shop for their meeting.

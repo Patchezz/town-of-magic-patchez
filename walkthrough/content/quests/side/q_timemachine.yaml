@@ -1,0 +1,58 @@
+# Galgatin's time machine in the dwarf lab of Dirn Kibhar.
+# Written for 0.77.5 from renpy_events_galgatin.rpy, renpy_events_timemachine.rpy, scheduler.rpy,
+# pass_time.rpy (trip conditions) and pass_time_lists.rpy (list of trips).
+id: q_timemachine
+chapter: quests
+order: 66
+title: The time machine
+subtitle: (Galgatin)
+blocks:
+  - text: |
+      The dwarf inventor [[e_galgatin|Galgatin]] has built a time machine in his lab in Dirn Kibhar.
+      Your first trips with it are part of the main story (they reveal where Celica's Celestian powers
+      come from). After that, the machine becomes a way to **watch the past of other characters**.
+      Several relationships need one of these trips to move on.
+
+  - heading: How to unlock
+    text: These first trips are part of the main story (see [[q_main_5]]).
+  - steps:
+      - "Win 3 battles in the [[l_mine|Dirn Kibhar Mine]]. You meet Galgatin, and his lab,
+        [[l_dwarflab|the dwarf lab]], is added to the map."
+      - "Once a day has passed and [[e_avalloc|Avalloc]] has found out that Celica is a Celestian (main
+        story), visit the lab: Galgatin's assistant [[e_rusty|Rusty]] travels through time and gets
+        lost."
+      - Talk to Galgatin and ask *Can't we use the time machine to get Rusty back?*. Agree to try it
+        yourself. This is Celica's first trip.
+      - Let a day pass and visit the lab again for the second trip. After it, Galgatin knows about
+        Celica's Celestian origin and the machine is ready for regular use.
+
+  - heading: Using the time machine
+    text: |
+      Talk to Galgatin and pick **Can we use time machine…?**. If a trip is available and you haven't
+      used the machine yet today, he asks if you are willing to travel. Say *Yes*. You can only make
+      **one trip per day**, and when you come back the clock and your energy are reset to what they
+      were before you left, so a trip costs you nothing. If no trip is available, he tells you so.
+      The trips play in this order, as soon as their conditions are met:
+
+  - table:
+      columns: [Trip into the past, When it becomes available]
+      rows:
+        - ["[[e_ghost|Nel]] meets Leraie", "Nel's storyline is past the point where she starts training Celica (Celica has learned invisibility)."]
+        - ["Leraie revisits Nel", "On a later day, after the trip above."]
+        - ["[[e_icearmor|Glace]] and Nel's past", "Glace has stolen Celica's body once and Nel has got it back for you, and you have done the Leraie trips. Needed for the second Inferno Globe at the [[l_liontemple|Lion's Temple]] (Glace's story)."]
+        - ["[[e_pirate|Capt. Ceres]] and the pirates' past", "Capt. Ceres's storyline has reached the point where she sunbathes on her ship during the day, and Valen has become a hero. Also needs the Leraie trips."]
+        - ["The [[e_genie|Genie]]'s origin story", "The Genie has been set free (see [[q_genie]]) and Nel can possess Celica."]
+        - ["[[e_elith|Elith]], Gaius and the egg", "Elith has become human and her relationship bar is at 2.9. This trip raises her to 3."]
+
+  - heading: Young versions of old friends
+    since: "0.77"
+    images: [char:celicachild, char:elithchild, char:elithteen, char:cephrinachild]
+    text: |
+      The trips to the past show characters as they were long ago: Celica as a child on the road
+      with her father, and Elith's and Cephrina's earlier selves in the Elith trip
+      ([[e_elith|Elith, Gaius and the egg]]). These scenes are story only.
+
+  - heading: Rewards
+    list:
+      - Story scenes from the past that move several relationships forward (Glace, the Genie, Elith).
+      - The first trips are needed for the main story.

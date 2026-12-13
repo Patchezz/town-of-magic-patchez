@@ -1,0 +1,50 @@
+# Lucina's shop - text from shadow's 0.67 guide (p90), checked against 0.77.5.
+id: l_lucinashop
+chapter: places
+order: 420
+title: Lucina Shop
+image: pdf:p090_1
+aliases: [l_lucinahut]
+blocks:
+  - heading: How to unlock
+    text: |
+      Once you reach the Void Vale map through the [[l_fireportal|Inferno Archway]], go to
+      [[l_lucinahut|Lucina's Hut]]: you meet Lucina, and her shop and the
+      [[l_graveyard|Cryptic Chasm Cemetary]] are unlocked.
+
+      In here you can buy some items that can only be used in the Void Vale. You pay with
+      [[i_soul_gem|Crystalized Soul Gems]], which you get in the Cryptic Chasm Cemetary; you don't possess
+      any other form of money here.
+    since: "0.77"
+
+  - heading: Item list
+    auto: shop
+    shop: lucina_shop
+    notes:
+      i_light_bell: "needed to return to the normal world map. It is added after you explore the Cryptic Chasm Cemetary at least once"
+      i_invisibilityvial: "after you have brought Lucina the spellbook from the [[l_cursedcitadeldoor|Cursed Citadel]]"
+      i_healthvial: "after Lucina has made her new potions (later in her story, after the Shattered Keep's introduction)"
+      i_magicvial: "after Lucina has made her new potions"
+      i_allurevial: "after Lucina has made her new potions"
+      i_lightvial: "after Lucina has sent you to the Toxic Falls and Celica has become a Celestian"
+    since: "0.77"
+
+  - heading: Events
+    list:
+      - "When entering this world map this will be one of the locations available; entering will have a
+        cutscene where Lucina is introduced."
+      - "After you explore the Cryptic Chasm Cemetary at least once, Lucina will tell you of a way to return
+        to your home world, and the [[i_light_bell|Bell of Dawn]] will be added to the shop."
+      - text: "After you learn about the Sovereign Soul shards at the Inferno Archway, Lucina asks you for a
+          spellbook from the Cursed Citadel and gives you an [[i_invisibilityvial|Invisibility Vial]]. This
+          is the start of the main story in the Void Vale."
+        since: "0.77"
+      - text: "After the Shattered Keep's introduction, Lucina tells you she lost the spellbook and has made
+          new potions (new vials in the shop)."
+        since: "0.77"
+      - text: "Later, after Lucina sends you away to the Toxic Falls, come back to confront her. After you
+          defeat the Demon of Wrath, ask her for more shards and she shows you more warp shard locations."
+        since: "0.77"
+      - text: "In [[e_lilith|Lilith]]'s story, once Lilith can travel through the item portal, Lilith and
+          Lucina meet here."
+        since: "0.77"

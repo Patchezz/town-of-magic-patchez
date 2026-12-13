@@ -1,0 +1,19 @@
+id: e_joanna
+chapter: enemies
+order: 860
+group: Bosses
+title: Joanna
+image: char:joanna
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_joanna]
+  - heading: When
+    text: |
+      Joanna of the Mirage Marauders, met at the [[l_deserttownpalace|Asayuh Palace]] in
+      [[e_slimegirl|Violet]]'s story (in [[q_main_4]] a Joanna at the palace tells you about the ghost ship).
+      You never fight her: in the fight against [[e_saya|Saya]] she is one of your allies
+      at level 90, and her only attack is a plain one.
+  - heading: Status ailments
+    text: |
+      Nothing.

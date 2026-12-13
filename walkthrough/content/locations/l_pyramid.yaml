@@ -1,0 +1,30 @@
+# Ancient Pyramid (PDF p53).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_pyramid
+chapter: locations
+order: 120
+title: Ancient Pyramid
+image: pdf:p053_1
+blocks:
+  - heading: How to unlock
+    text: |
+      Once you have entered the elves' enclave ([[l_eleth|Eleth]]) and [[e_faylen|Faylen]] tells you that
+      you are a Celestian, she will give you the [[i_celestianruinkey|Celestian Key]]. Just go to the
+      [[l_desertruins|Celestian ruins]] and use the key there (use it from your inventory while you are at
+      the ruins). The ground shakes and the way into the pyramid opens.
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      [[e_anubis_A|Anubis Warrior]], level 55 in the morning up to 59 before dawn.
+
+  - heading: Events
+    since: "0.77"
+    list:
+      - There are no story events inside the pyramid in 0.77.5. Opening it is what matters for the story;
+        once the pyramid is open and [[e_zaid|Zaid]] has stopped you at the gate of the desert town
+        Asayuh, visiting the [[l_desertruins|Celestian ruins]] continues the story with Silver
+        [[e_jack|Jack]] (Liam gets his sword back and the desert town opens up).

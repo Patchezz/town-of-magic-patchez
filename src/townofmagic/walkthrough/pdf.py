@@ -1,0 +1,171 @@
+"""Print the one-page edition of the guide (print.html) to an A4 PDF.
+
+    uv run playwright install chromium     # once
+    uv run tom-pdf [--out F]
+
+`tom-build` builds the PDF into public/ by default; this command builds only the PDF.
+Internal cross-references become PDF links, headings become bookmarks (outline)
+and the PDF is tagged. Metadata is reset so it carries no author and no local
+paths. Highlights of the "changes since" switch are off in the PDF.
+"""
+
+import argparse
+import sys
+import tempfile
+from pathlib import Path
+
+lazy import pymupdf
+lazy from playwright.sync_api import Browser, Playwright, sync_playwright
+
+from townofmagic.paths import GUIDE, ROOT
+from townofmagic.release import common
+from townofmagic.site.downloads import downloads_context
+from townofmagic.walkthrough.build import PRINT_PAGE, build
+
+TITLE = "Town of Magic Guide {version} — by Patchez"
+A4 = (595, 842)
+NO_CHROMIUM = "No Chromium found. Run: uv run playwright install chromium"
+# Drop links that are not inside this page: they would become file:// links.
+JS_PREPARE = """async (title) => {
+    await Promise.all([...document.fonts].map(f => f.load()));
+    await document.fonts.ready;
+    document.title = title;
+    document.querySelectorAll('a[href]').forEach(a => {
+        const h = a.getAttribute('href');
+        if (!h.startsWith('#') && !/^https?:/.test(h)) a.removeAttribute('href');
+    });
+}"""
+
+
+def build_print_site(print_dir: Path) -> None:
+    """Render print.html with its assets into `print_dir` (input for `render`)."""
+    if build(GUIDE, None, extra=downloads_context(with_pdf=False), print_dir=print_dir):
+        sys.exit("site build failed")
+
+
+def launch(p: Playwright) -> Browser:
+    """Bundled Chromium, else a system Edge or Chrome."""
+    for channel in (None, "msedge", "chrome"):
+        try:
+            return (
+                p.chromium.launch(channel=channel) if channel else p.chromium.launch()
+            )
+        except Exception:  # noqa: S112 - any failure means "try the next one"
+            continue
+    sys.exit(NO_CHROMIUM)
+
+
+def render(print_dir: Path, out: Path, version: str) -> None:
+    """Print `print_dir/print.html` to an A4 PDF at `out`."""
+    title = TITLE.format(version=version)
+    with sync_playwright() as p:
+        browser = launch(p)
+        page = browser.new_page()
+        page.goto((print_dir / PRINT_PAGE).as_uri(), wait_until="load")
+        page.evaluate(JS_PREPARE, title)
+        page.emulate_media(media="print")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        page.pdf(
+            path=str(out),
+            format="A4",
+            print_background=True,
+            outline=True,
+            tagged=True,
+            prefer_css_page_size=True,
+            margin={"top": "15mm", "bottom": "15mm", "left": "14mm", "right": "14mm"},
+        )
+        browser.close()
+    scrub(out, title)
+
+
+def scrub(pdf: Path, title: str) -> None:
+    """Reset metadata (no author, no creator) and keep bookmarks and links."""
+    doc = pymupdf.open(pdf)
+    doc.set_metadata(
+        {
+            "title": title,
+            "author": "",
+            "subject": "",
+            "keywords": "",
+            "creator": "",
+            "producer": "",
+            "creationDate": "",
+            "modDate": "",
+        }
+    )
+    tmp = pdf.with_suffix(".tmp")
+    doc.save(tmp, garbage=3, deflate=True)
+    doc.close()
+    tmp.replace(pdf)
+
+
+def count_links(doc: pymupdf.Document) -> tuple[int, int, int]:
+    """(internal, broken internal, external) link counts; asserts no file: links."""
+    n = len(doc)
+    names = doc.resolve_names()
+    internal = bad = external = 0
+    for page in doc:
+        for lk in page.get_links():
+            kind = lk["kind"]
+            if kind == pymupdf.LINK_GOTO:
+                internal += 1
+                bad += not 0 <= lk["page"] < n
+            elif kind == pymupdf.LINK_NAMED:
+                internal += 1
+                dest = names.get(lk["nameddest"])
+                bad += not dest or not 0 <= dest["page"] < n
+            elif kind == pymupdf.LINK_URI:
+                external += 1
+                assert not lk["uri"].lower().startswith("file:"), "file: link in PDF"
+    return internal, bad, external
+
+
+def verify(pdf: Path) -> dict[str, int]:
+    """Assert A4, working internal links, bookmarks, clean metadata."""
+    doc = pymupdf.open(pdf)
+    n = len(doc)
+    assert n > 10, f"too few pages: {n}"
+    for page in doc:
+        w, h = page.rect.width, page.rect.height
+        assert abs(w - A4[0]) < 2, f"page {page.number} is {w}x{h}, not A4"
+        assert abs(h - A4[1]) < 2, f"page {page.number} is {w}x{h}, not A4"
+    internal, bad, external = count_links(doc)
+    assert internal > 100, f"only {internal} internal links"
+    assert bad == 0, f"{bad} internal links do not resolve to a page"
+    toc = doc.get_toc()
+    assert len(toc) >= 8, "no bookmarks (outline)"
+    meta = doc.metadata or {}
+    assert not meta.get("author"), "PDF has an author"
+    assert "Patchez" in (meta.get("title") or "")
+    raw = pdf.read_bytes()
+    for needle in (b"Users\\", b"Users/", b"file:///", b"C:\\"):
+        assert needle not in raw, f"{needle!r} found in PDF"
+    return {
+        "pages": n,
+        "internal_links": internal,
+        "external_links": external,
+        "bookmarks": len(toc),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument(
+        "--out", type=Path, default=ROOT / "dist" / "Town_of_Magic_guide.pdf"
+    )
+    ap.add_argument("--no-verify", action="store_true")
+    a = ap.parse_args(argv)
+    version = common.read_version("walkthrough")["game_version"]
+    out = a.out.resolve()
+    with tempfile.TemporaryDirectory() as tmp:
+        print_dir = Path(tmp) / "print"
+        build_print_site(print_dir)
+        render(print_dir, out, version)
+    if not a.no_verify:
+        print(verify(out))
+    print("wrote", out.name)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

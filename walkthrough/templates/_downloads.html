@@ -1,0 +1,17 @@
+<h1 class="chapter">Downloads</h1>
+<p class="chintro">Each part is versioned as <code>&lt;game version&gt;-r&lt;N&gt;</code>: the game version it was checked
+against, and a revision number that goes up when a release is fixed.</p>
+<table>
+<tr><th>Component</th><th>Version</th><th>What it is</th><th>Download</th></tr>
+{% for c in downloads %}
+<tr><td><b>{{ c.title }}</b></td><td>{{ c.version }}</td><td>{{ c.description }}</td>
+<td><a href="{{ c.url }}">{{ c.tag }}</a>{% if c.pdf %}<br><a href="{{ c.pdf }}">PDF edition ({{ c.pdf }})</a>{% endif %}</td></tr>
+{% endfor %}
+</table>
+<p class="muted">Links point to the release page of that exact version. Newer or older versions are listed on the
+<a href="{{ releases_url }}">releases page</a>.</p>
+<h2 id="credits">Credits</h2>
+<ul>
+{% for line in credits %}<li>{{ md(line, inline=True) }}</li>
+{% endfor %}
+</ul>

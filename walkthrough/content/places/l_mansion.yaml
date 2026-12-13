@@ -1,0 +1,39 @@
+# Gergant's Mansion - new section for 0.77.
+id: l_mansion
+chapter: places
+order: 170
+title: Gergant's Mansion
+image: map:l_mansion
+since: "0.77"
+aliases: [l_ballroom, l_gallery, l_mansionbalcony, l_mansioncorridor, l_mansiongarden, l_mansionbedroom]
+blocks:
+  - text: |
+      The home of Count Cornelius Gergant in the NorthEastern District, where the masquerade parties take
+      place. Open from 06:30 to 00:00. The Count's maid ([[e_vivi|Vivi]]) is the one you talk to here.
+
+  - heading: How to unlock
+    text: |
+      After the thieves strike [[l_lab|Morden's Lab]] and you have finished the toymaker's fairy dust quest,
+      go to the [[l_guild|guild HQ]]: the Count comes to invite you, and the NorthEastern District and the
+      mansion open.
+
+  - heading: What you can do
+    list:
+      - "Once you have met Liam, the maid gives you a key from the Count: the key to the
+        [[l_keep|Forsaken Keep]]."
+      - "After the Count's masquerade invitation (at the guild, once you have met the Count, Edgar has
+        invited you to the lighthouse, the Order of Mages has visited the guild and Liam has met Graham),
+        ask the maid **About the masquerade party**. If there is a party for you tonight she dresses you
+        up and you attend. Only one party per day, and only when there is a new masquerade event for you
+        (an icon shows next to the option)."
+
+  - heading: Masquerade events
+    list:
+      - "The first masquerade party with Edgar."
+      - "Meeting a masked dwarf, who gives you the [[i_dwarfcrest|Dwarven Royal Crest]]: once you have
+        found the [[l_dwarfcitydoor|Dirn Kibhar entrance]]."
+      - "Meeting Domenea: when the [[e_demoness|Demoness]]' story is far enough along."
+      - "Learning the Demon King's identity: after Bert asks you to attend the Count's masquerade and
+        find out what Marlene knows."
+      - "The second masquerade party with Edgar (after enough Sovereign Soul shards, later in the main
+        story) starts at the guild."

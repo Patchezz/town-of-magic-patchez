@@ -1,0 +1,72 @@
+# Wandering Wagon of Wonders - text from shadow's 0.67 guide (p37-39), checked against 0.77.5.
+id: l_wagonshop
+chapter: places
+order: 165
+title: Relationship shop / Wandering wagon of wonders
+blocks:
+  - text: |
+      As of version 0.65.008 a new shop was added to the game. This shop in particular sells items to
+      increase the relationship with the characters, instead of doing their increase relationship method.
+      You can also buy one of the stones required to upgrade your wallet here, and a few rare items.
+      The shopkeeper is Lena.
+
+  - heading: How to unlock
+    text: |
+      After you meet Liam at the [[l_guild|guild HQ]] (the day after your first visit to the
+      [[l_ruins|Ancient Ruins]]), let two days pass and then go to the Ancient Ruins: the wagon will be
+      there and you meet the cloaked shopkeeper.
+
+      Once you have met Miriam and the [[l_waterwayruins|Fairlily Ruins]] are unlocked, the wagon moves
+      every day between the Ancient Ruins and the Fairlily Ruins. If you don't find it in one, try the
+      other one (or the next day).
+    since: "0.77"
+
+  - heading: Items
+    since: "0.77"
+    list:
+      - "**Affection items** for every relationship character: [[i_affection_ghost|Nel]],
+        [[i_affection_evie|Evie]], [[i_affection_galiene|Galiene]], [[i_affection_slimegirl|Violet]],
+        [[i_affection_selena|Selena]], [[i_affection_demoness|Demoness]],
+        [[i_affection_pirate|Capt. Ceres]], [[i_affection_faylen|Faylen]], [[i_affection_icearmor|Glace]],
+        [[i_affection_kitsune|Kimiko]], [[i_affection_vivi|Vivi]], [[i_affection_elith|Elith]],
+        [[i_affection_topi|Topi]], [[i_affection_genie|Genie]], [[i_affection_lilith|Lilith]],
+        [[i_affection_noctriel|Noctriel]] and [[i_affection_sylvia|Sylvia]]. Each one appears only after
+        that character's relationship has started properly (her story has gone a few steps), and only
+        while her bar is not full. Using it fills her bar up to the next n.9."
+      - "**Price of the affection items**: 55 coins for every 0.1 missing up to n.9. So it costs 495 coins
+        when the relationship is at n.0, less at n.1, n.2… and it will not appear when the relationship is at
+        n.9 (then you need the character's story event to reach the next level)."
+      - "**One wallet stone**: the first one you have never owned, [[i_turquoisestone|Turquoise Stone]]
+        (330 coins), [[i_rubystone|Ruby Stone]] (660 coins) or [[i_topazstone|Topaz Stone]] (2000 coins).
+        You can only ever buy one stone here; the others you have to find by exploring or in the mystery
+        box."
+      - "**Mystery box** and the items below:"
+
+  - since: "0.77"
+    auto: shop
+    shop: wagon_shop
+    notes:
+      i_mystery_box: "the price shown is only a placeholder, see below"
+      i_bumpricot: "always offered"
+      i_topiegg: "once Elith has learned her human form, until you give the egg away (starts [[e_topi|Topi]]'s story)"
+      i_book_shrinebodyratio: "after you have registered two vessels at the [[l_onsenshrine|Mystic Fox Shrine]] and read the Body Proficiency book"
+      i_spiritvesselpaper: "once the [[l_onsenshrine|Mystic Fox Shrine]] works and you still have a vessel to register"
+      i_spirittalisman_inc_bundle: "once the [[l_onsenshrine|Mystic Fox Shrine]] works, only once"
+
+  - heading: Mystery box
+    list:
+      - "Random content. The price indicates what is inside. 77 coins is a lucky box (a wallet stone, or the
+        tavern's beer cup if you lost it). 50 to 100 coins is a common ingredient. 500 to 1000 coins is one of
+        the unique items, the last [[i_dwarvencogwheel|Dwarven Cogwheel]] or the last
+        [[i_enchantedthread|Enchanted thread]], which you can only get from here. 2000 to 5000 coins is an
+        item from a chest you haven't found yet; getting it removes it from its drop location. A higher
+        Luck makes the boxes cheaper."
+      - "The wagon only has room for a few items, and the offer is shuffled every day."
+
+  - heading: Hidden event
+    text: |
+      If you spend over 5000 coins in the shop (5020 or more in total), the next time you visit the wagon
+      at the Ancient Ruins you will have a cutscene where you see Lena without her cloak.
+
+  - note: Lena only chats with you (Talk) on a day you have bought something from her.
+    since: "0.77"

@@ -1,0 +1,115 @@
+# Evie - Celica's first friend and teammate.
+# Text kept from shadow's 0.67 guide (p117-119) and checked against the 0.77.5 code.
+# Her bar has 7 hearts, but the last story event still sets her to 6, so 6.9 is the real cap.
+id: e_evie
+chapter: characters
+order: 40
+title: Evie
+image: pdf:p117_1
+blocks:
+  - heading: Meeting conditions
+    text: |
+      You meet Evie at the very start of the game. She will help you as a teammate and give you a
+      spell book. Her relationship starts as story dependent (it rises by itself), but after meeting
+      the [[e_demoness|Demoness]] you will have to increase her relationship on your own.
+
+  - heading: Enemy drop
+    text: You can't fight against Evie.
+
+  - heading: Perks
+    list:
+      - She will become an Ally, helping Celica while exploring to fight monsters. You need to have
+        her around so she will level up.
+      - text: Her level cap is the game's level cap (95 in this version).
+        since: "0.77"
+      - "Her fighting style is about using magic (Magic Arrow and the Fire spell Fireball) and
+        healing the party with Heal."
+      - text: "From her 4.5 – 5 event on, [[e_ghost|Nel]] can take her along when Nel goes
+          exploring with your body; in Nel's \"suggestions\" menu you choose whether she brings Evie
+          always, sometimes or never."
+        since: "0.77"
+
+  - heading: Events with other characters
+    text: |
+      Nel will help you to make her your girlfriend, so her events are tied to Nel's relationship.
+  - since: "0.77"
+    list:
+      - "[[e_slimegirl|Violet]] joins in later (Nel uses Violet as a toy with Evie, and Violet visits
+        Evie on her own), see Violet's section."
+      - "[[e_icearmor|Glace]] meets Evie when she takes over Celica's body, and has her own scenes
+        with her."
+      - "[[e_topi|Topi]]'s theater visit also involves Evie and raises her bond."
+
+  - heading: Increase relationship method
+    list:
+      - Once you finish the event of meeting the Demoness for the first time (the event where you
+        meet her in the ruins and are unable to use magic), you can go to Evie's house
+        ([[l_eviehome]]) and ask her to go monster hunting. Fighting monsters together increases her
+        relationship (+0.1 for every battle won).
+      - text: "Don't let her get knocked out: an ally who ends a battle at 0 HP loses 0.1 bond."
+        since: "0.77"
+      - text: After her 5.9 – 6 event, every time Nel takes over Celica's body in a quiet place she
+          may go to Evie's house for another round, which raises Evie's bond again.
+        since: "0.77"
+      - "Buy her relationship item, [[i_affection_evie|Evie's Affection]], from the
+        [[l_wagonshop|Wandering Wagon of Wonders]]. It is offered once you have met the Demoness in
+        the ruins, and costs 55 coins for every 0.1 it fills (up to x.9)."
+
+  - heading: Relationship levels
+    note: |
+      From 2.9 on, all of Evie's events are played by Nel: ask Nel to take over Celica's body (or
+      let her do it), with **nobody in your party**, between **7:00 and 23:50**. Nel goes to the
+      place where the event waits. If several events are stockpiled, it's more than likely you will
+      need to let her take over several times.
+  - levels:
+      - range: "0 – 1"
+        text: It's story dependent. By the time you meet the Demoness in the ruins it will already be
+          level 1.
+      - range: "1 – 1.9"
+        text: Go to her house and take her monster hunting until it reaches the cap.
+      - range: "1.9 – 2"
+        text: For this you need Nel's relationship to be at level 6. Going to Evie's house will
+          trigger an event where Nel will possess Celica and have a talk with Evie.
+      - range: "2 – 2.9"
+        text: Go to her house and take her monster hunting.
+      - range: "2.9 – 3"
+        text: |
+          Let Nel possess you and an event will occur where Evie visits the [[l_guild|guild]] and
+          Nel gives her tips on how to declare herself to Edgar, just for a misunderstanding to
+          occur.
+
+          Now visit the guild the next day (or later), and a new event will take place.
+          Note: if you have multiple events stockpiled then it's more than likely that you will need
+          to visit the guild multiple times.
+      - range: "3 – 4.5"
+        text: You can either go monster hunting with her, or, once the second guild event has
+          happened, have Nel possess you for an event to occur at Evie's house. That will skyrocket
+          her relationship to about level 4.5 (you will also increase Nel's relationship at the same
+          time).
+      - range: "4.5 – 5"
+        since: "0.77"
+        text: |
+          At least one day after the previous event, let Nel take over again. She will go to Evie's
+          house for a new event to occur. (Nel level 6 is enough for this; the old guide asked for
+          level 7.) If that doesn't happen, there could be other events stockpiled, so try again.
+      - range: "5 – 5.9"
+        text: Go to her house and take her monster hunting.
+      - range: "5.9 – 6"
+        text: |
+          Once her bar is full at 5.9 and at least one day has passed since the previous event,
+          call Nel again to possess you: her final event, lesbian sex, will start. Evie is now
+          Celica's girlfriend.
+      - range: "6 – 6.9"
+        text: Take her monster hunting, or let Nel take over so she visits Evie again.
+  - text: |
+      As of version 0.77.5 this is the max level you can reach with Evie (6.9). Her bar shows 7
+      hearts, but no event takes her beyond 6 yet.
+
+  - heading: Hidden events
+    since: "0.77"
+    list:
+      - "Once Evie is Celica's girlfriend, you wear [[e_slimegirl|Violet]] and Nel knows her, Nel
+        brings Violet along to Evie's house (see [[e_slimegirl|Violet]] for the exact conditions).
+        After that, Nel's visits to Evie can also be this version."
+      - "If Celica is wearing [[e_icearmor|Glace]] (the ice armor) when one of Nel's visits to Evie
+        plays, Glace also gets to know Evie, which opens Glace's own scenes with her."

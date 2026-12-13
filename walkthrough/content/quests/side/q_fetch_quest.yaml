@@ -1,0 +1,143 @@
+# Fetch quest: the long item chain from the Stone Slab to the Magic Lamp.
+# Shadow's PDF p96-97 checked against 0.77.5 and continued past the Honey Jar
+# (renpy_events_morden/fisherman/plaza/fairy/toymaker/fortuneteller/cave/bellona/mirania/
+# fargrim/auction/margarilda/miragetemple.rpy, scheduler.rpy, procedures.rpy, renpy_events_barkeeper.rpy).
+id: q_fetch_quest
+chapter: quests
+order: 52
+title: Fetch quest
+blocks:
+  - text: |
+      This has been a quest since a long time ago, and it keeps growing. Here we track what items you
+      need, where you need to take them and what rewards you get along the way (besides the items).
+      In 0.77 the chain no longer stops at the Honey Jar: it now leads through the Mirage Temple all the
+      way to the [[i_magiclamp|Magic Lamp]] and the [[e_genie|Genie]].
+
+      If you get stuck, ask the barkeeper at the [[l_tavern|Tavern]] for rumors: for most steps he marks
+      the next place to go on the map.
+
+  - heading: Part 1 – Morden, the toymaker and the fortune teller
+    steps:
+      - text: "**Stone Slab:** after defeating the slime boss in the [[l_forest|Deepwood forest]], let a day
+          pass and visit the plaza while wearing an allure pendant (like the
+          [[i_silver_allure_pendant|Silver Allure Pendant]]) or having some Allure. Morden will give you the
+          [[i_stoneslab|Stone Slab]] and [[l_lab|Morden's Lab]] will be unlocked. Evie must already have
+          shown you the [[l_magicshop|Spells and Magic Shop]], and you must have visited the
+          [[l_clothingshop|Accessories and Equipment shop]] 3 times (or have the seaside unlocked)."
+        image: pdf:p096_1
+        since: "0.77"
+      - text: "Now you need to get 2 items for the toymaker, Phineas Pholly: **fairy dust** and the
+          **puppet shoe**. He visits the guild once the eastern town and the lake are on your map, you have
+          been to the [[l_blossomwoods|Fullblossom woods]] and a day has passed since the slime boss. Go to
+          his toy store, the [[l_toystore|Magical Toy Wonderland]], and help his dwarf assistant
+          [[e_godrin|Godrin]]. Phineas then asks for fairy dust."
+        since: "0.77"
+      - text: "**Fish:** when you have unlocked the [[l_palmtree|Palmtree Spot]], win 3 battles there to
+          trigger the event where you meet the fisherman. Talk to him at the
+          [[l_fishermandock|Fisherman's Dock]] and give him the Stone Slab for his broken chair. He gives you
+          a [[i_bluefish|Fish]]."
+        image: pdf:p096_2
+        since: "0.77"
+      - text: "**Fairy Dust:** explore the [[l_blossomwoods|Fullblossom woods]] until you find the fairy.
+          After a few sightings you chase [[e_fairy|Lily]] to the [[l_fairytree|Fairy Tree]]. Talk to her and
+          she will ask you for a [[i_plumberry|Plumberry]]. Give it to her and you get the
+          [[i_fairydust|Fairy Dust]] (later this also lets you rest at the Fairy Tree)."
+        image: pdf:p096_3
+      - text: "**Funny Shoe:** in the central plaza a black cat with this shoe will appear (you need to be
+          level 8 or higher, and a day must have passed since you met Morden). Pick *Try to give her
+          something…* and give her the Fish, and you get the [[i_funnyshoe|Funny Shoe]]. If you don't have
+          the fish yet she runs off, and she comes back on a later visit."
+        image: pdf:p096_4
+        since: "0.77"
+      - text: "**Stone Emblem:** giving the Fairy Dust to the toymaker gets you the
+          [[i_cavekey|Stone Emblem]]. It's used in the [[l_cave|Dimore Cave]]: after winning 3 battles there
+          you find a door with an empty slot. Insert the emblem to open the way to the
+          [[l_magmamounds|Magma Mounds]] and the Furnace Fields map, a new exploration area that you will
+          also need for main story progression."
+        image: pdf:p096_5
+        since: "0.77"
+      - text: "**Crystal Ball:** after the fairy dust, once the seaside is unlocked, a cat event plays at
+          the toy store and Phineas asks you to find a missing shoe. Give him the Funny Shoe and he gives
+          you the [[i_crystalball|Crystal Ball]]. By now you should have met the fortune teller in the
+          central plaza."
+        image: pdf:p096_6
+      - "**Reward:** now, if you go to the toy store in the evening (18:00 to midnight), you get to meet
+        the puppet, [[e_puppet|Candy]]. This is necessary to start [[e_faylen|Faylen]]'s and
+        [[e_icearmor|Glace]]'s relationships."
+      - text: "**Magic Beans:** at the [[l_fortuneteller|Fortuneteller's House]], ask the fortune teller
+          about *Relationships*. She tells you her crystal ball broke. Now pick *I've found a crystal ball…*
+          to give her the Crystal Ball, and she will give you the [[i_magicbeans|Magic Beans]]
+          (achievement *Crystal Fortune*). **Reward:** this enables her relationship advice, and all of her
+          services are free from now on."
+        image: pdf:p097_1
+        since: "0.77"
+
+  - heading: Part 2 – Willow's End and the Honey Jar
+    steps:
+      - text: "Now advance the story until you reach the [[l_waterway|Fairlily Lake]]. You need to trigger
+          the events of this location: reach the dwarf door, meet [[e_miriam|Miriam]] (step 1 of
+          [[q_dark_nova]]), then let at least two days pass and explore the lake again to meet
+          [[e_bellona|Bellona]]. You discover a new location, [[l_willowsend|Willow's End]], where you can
+          use the check button (*Check the area…*) to plant the magic beans."
+        since: "0.77"
+      - After that let a day pass for the beans to grow.
+      - text: "Now when you return to Willow's End and check the area again, the beans have grown into a
+          huge beanstalk. Climb it to enter a new location, the [[l_honeycliffhive|Honeycliff Hive]], where
+          you meet Bellona again. Defeating her gives you the [[i_honeyjar|Honey Jar]] (only the first
+          time you win). If you lose, talk to her to fight again."
+        image: pdf:p097_2
+        since: "0.77"
+
+  - heading: Part 3 – The Mirage Temple and the Magic Lamp
+    since: "0.77"
+    steps:
+      - text: "**Honey Jar → Mirania:** this part needs [[e_slimegirl|Violet]]'s storyline with the Mirage
+          Marauders. When [[e_fargrim|Fargrim]] and Violet have found the Mirage Temple and the lamia
+          [[e_mirania|Mirania]] asks for something sweet she has never tasted (see [[e_slimegirl]]), go to
+          the temple as Celica with Violet in your inventory. Talk to Mirania, pick *About the sweet thing
+          you never tasted before…* and give her the Honey Jar (she has tasted fruit before, and she won't
+          eat cookies). Happy, she reveals the inscribed wall she had hidden, but a large piece of it is
+          missing."
+        since: "0.77"
+      - text: "**Fargrim's Special Lockpick:** go to the
+          [[l_deserttownhideout|Mirage Marauders' Hideout]] as Celica, talk to Fargrim and pick *About the
+          Mirage Temple's inscription…*. Violet talks you into borrowing his trusty \"lockpick\", which turns
+          out to be a bent fork with *Giltlock's Auction House* engraved on the back
+          ([[i_forklockpick|Fargrim's Special Lockpick]])."
+        image: icon:i_forklockpick
+        since: "0.77"
+      - text: "**Unusual Rock:** take the fork to Baron Everard at [[l_auction|Giltlock's Auction House]]
+          (open 10:00 to midnight) as Celica and pick *Give him Fargrim's Special Lockpick…*. He gives you
+          the [[i_rockcandy|Unusual Rock]] for your honesty. See [[q_auction]]."
+        image: icon:i_rockcandy
+        since: "0.77"
+      - text: "**Indestructible Bread:** take the rock to [[e_margarilda|Margarilda]] at the
+          [[l_bakery|Sweetway Bakery]] in Dirn Kibhar and pick *Give her the Unusual Rock…* (as Celica, and
+          you must have visited her bakery before). It's rock candy, and she bakes something special with
+          it: the [[i_indestructiblebread|Indestructible Bread]]. Nobody can cut it, let alone eat it."
+        image: icon:i_indestructiblebread
+        since: "0.77"
+      - text: "**Stone Slab, again:** go to the fisherman at the [[l_fishermandock|Fisherman's Dock]] and
+          pick *I need that stone slab back.* He uses your old slab as a chair leg. Give him the
+          Indestructible Bread instead, and he gives you back the [[i_stoneslab|Stone Slab]]."
+        image: pdf:p096_1
+        since: "0.77"
+      - text: "**Magic Lamp:** go back to the Mirage Temple's
+          [[l_miragetemple_inscribedwall|Inscribed Wall]], press the check button and pick *Check the
+          inscribed wall…*. Insert the Stone Slab and the wall opens: you find the
+          [[i_magiclamp|Magic Lamp]] and meet the [[e_genie|Genie]]. What to do with her is in
+          [[q_genie]]."
+        image: icon:i_magiclamp
+        since: "0.77"
+
+  - text: As of version 0.77.5 this is as far as this quest goes.
+    since: "0.77"
+
+  - heading: Rewards
+    list:
+      - "[[l_lab|Morden's Lab]] (fusions), the Furnace Fields (through the [[l_cave|Dimore Cave]] door) and
+        the puppet [[e_puppet|Candy]]."
+      - Free fortune teller services and her relationship advice.
+      - Resting at the [[l_fairytree|Fairy Tree]].
+      - {text: "[[l_willowsend|Willow's End]] and the [[l_honeycliffhive|Honeycliff Hive]].", since: "0.77"}
+      - {text: "The [[i_magiclamp|Magic Lamp]] and the Genie (see [[q_genie]]).", since: "0.77"}

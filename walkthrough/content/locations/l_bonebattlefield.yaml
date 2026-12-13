@@ -1,0 +1,34 @@
+# Bone Battlefield - new since the 0.67 guide, Dark World zone of the Sloth Demon.
+id: l_bonebattlefield
+chapter: locations
+order: 250
+title: Bone Battlefield
+image: map:l_bonebattlefield
+since: "0.77"
+blocks:
+  - heading: How to unlock
+    text: |
+      Once [[e_lilith|Lilith]] has entered your world (after the Lust Demon, see
+      [[l_scarletmaw|Scarlet Maw]]), [[e_lucina|Lucina]] can teleport you here from
+      [[l_lucinashop|her shop]], together with the [[l_greenthornfields|Greenthorn Fields]] and the [[l_goldveinwastes|Goldvein Wastes]]. The first trip costs 50
+      [[i_soul_gem|Crystalized Soul Gems]], later trips 5. Allies can't come along. Use the
+      [[i_warpvial|Warp Vial]] to get back to Lucina's hut.
+
+  - heading: Drop list
+    items:
+      - item: i_soul_gem
+        text: "the chests here only contain soul gems."
+
+  - heading: Enemies
+    text: |
+      [[e_tentaknight_A|Tentaknights]]. Below level 90 they have your level; from level 90 on they are level 90–94.
+      While you are looking for the Tower of Sloth key, [[e_skullimpsloth_A|Skull Imps]] also show up (about one
+      fight in four alone, one in four together with a Tentaknight).
+
+  - heading: Events
+    list:
+      - "**Tower of Sloth:** after you win 3 battles here, Celica finds the door of the Tower of Sloth
+        and a Skull Imp runs off with the key. From now on Skull Imps appear in the fights here; defeat one
+        to get the [[i_demonslothkey|Tower of Sloth Key]]."
+      - "Use the key at the tower door and go inside: you face the Sloth Demon (level 94) and get the
+        [[i_soulshardsloth|Sovereign Soul Shard: Sloth]]."

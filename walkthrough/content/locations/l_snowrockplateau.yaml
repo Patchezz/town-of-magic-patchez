@@ -1,0 +1,39 @@
+# Snowrock Plateau - new since the 0.67 guide, the ice golem hunting ground near the Shattered Keep.
+id: l_snowrockplateau
+chapter: locations
+order: 170
+title: Snowrock Plateau
+image: map:l_snowrockplateau
+since: "0.77"
+blocks:
+  - heading: How to unlock
+    text: |
+      This plateau is unlocked through [[e_miriam|Miriam]] after you start living at the Shattered Keep.
+
+      1. You need to have met Miriam at [[l_waterway|Fairlily Lake]] first.
+      2. Do the Shattered Keep introduction: after Lucina tells you about the Sovereign Soul Shards,
+         go to the guild, then talk to [[e_noctyra|Noctyra]] at the [[l_eastgate|Main Eastern Gate]] and
+         pick "About heading to the Shattered Keep…". She shows you the Keep, your room and the
+         [[l_snowcastleportal|Shattered Keep Archway]].
+      3. Talk to Noctyra at the Keep so she offers you quarters there (you can then set the Keep as your home).
+      4. Let at least two days pass, then go to the [[l_snowcastleroof|Shattered Keep Rooftop]]: you meet
+         Miriam again. She wants to hunt ice golems.
+      5. Talk to Miriam, choose "About hunting ice golems…" and then "Yes, I'm ready." She takes you to the
+         plateau, where you fight a level 90 [[e_icegolem_A|Ice Golem]] together with her (you can't escape
+         this fight). After it, Snowrock Plateau stays on the map.
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    text: |
+      Only [[e_icegolem_A|Ice Golems]]. Their level depends on the time of day: level 90 in the morning
+      (06:00–14:00), 92 in the afternoon, 93 in the evening, 94 after midnight and 95 in the early morning
+      (04:00–06:00). Each one gives 120 coins. Come at level 90 or higher (see [[e_icegolem_A]] for the best spells).
+
+  - heading: Events
+    list:
+      - The first visit is the ice golem hunt with Miriam described above. After it, Miriam can be found
+        on the map and can join you as an ally ("Let's go fight some monsters!").
+      - There are no other events here in version 0.77.5; it is a place to farm experience, coins,
+        [[i_winterfluff|Winterfluff]] and [[i_solarite|Solarite]].

@@ -1,0 +1,19 @@
+# Traveler's Camp - new section for 0.77.
+id: l_travelercamp
+chapter: places
+order: 160
+title: Traveler's Camp
+image: map:l_travelercamp
+since: "0.77"
+blocks:
+  - text: |
+      A camp at the entrance of the Dred Valley.
+
+  - heading: How to unlock
+    text: |
+      In [[e_evie|Evie]]'s story, after she decides to hunt the demon, go to the [[l_tavern|Tavern]]: she
+      learns about the Dred Valley, and the camp opens.
+
+  - heading: Events
+    list:
+      - "Your first visit: you meet the traveler, and the [[l_darkwoods|Dark Woods]] open."

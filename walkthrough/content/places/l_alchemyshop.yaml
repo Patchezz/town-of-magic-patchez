@@ -1,0 +1,37 @@
+# Alchemy and Technique shop - text from shadow's 0.67 guide (p63-64), checked against 0.77.5.
+id: l_alchemyshop
+chapter: places
+order: 30
+title: Alchemy and Technique shop
+image: pdf:p063_1
+blocks:
+  - text: |
+      Here you will buy all the items related to alchemy. At first you will only have the book and a bottle
+      available; advancing in the game and creating potions (raising your Alchemy level) will make new
+      books available for purchase. It opens on the first visit to the [[l_plaza|central plaza]] and is
+      open from 06:30 to 00:00. Each book is sold only until you own it.
+
+  - heading: Item list
+    since: "0.77"
+    auto: shop
+    shop: alchemy_shop
+    notes:
+      i_book_alchemy: "from the start"
+      i_empty_potion_bottle: "from the start"
+      i_book_equipzoom: "from day 8"
+      i_book_f_antipoison_potion_1: "anti-poison recipe, at Alchemy level 2"
+      i_book_f_antiparalysis_potion_1: "anti-paralysis recipe, at Alchemy level 3"
+      i_book_f_antisleep_potion_1: "anti-sleep recipe, at Alchemy level 4"
+      i_book_f_anticonfusion_potion_1: "anti-confusion recipe, at Alchemy level 5 and after Liam becomes a hero"
+      i_book_autoalchemy: "at Alchemy level 5"
+      i_book_intermediatealchemy: "at Alchemy level 10 (raises the Alchemy cap)"
+      i_book_f_alchemite_2: "Greater Alchemite recipe, at Alchemy level 16"
+      i_lightcrystal: "after beating the slime boss, until you have made the [[i_lantern|Lantern]] at Morden's Lab"
+      i_book_equipunder: "after your first visit to the [[l_tailorshop|Tailor Shop]]"
+      i_book_partyenable: "after you have read the alchemy book"
+      i_book_bondlinks: "after you have read the Party Menu book"
+      i_book_bodyproficiency: "after you have read the Party Menu book"
+
+  - note: The shop only has room for a few items at a time. If something you qualify for is missing,
+      buy what is on the shelves and let a day pass (sleep).
+    since: "0.77"

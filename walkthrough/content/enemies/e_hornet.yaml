@@ -1,0 +1,17 @@
+id: e_hornet_A
+chapter: enemies
+order: 20
+group: Regular enemies
+title: Giant Hornet
+image: pdf:p154_1
+blocks:
+  - auto: enemy
+    of: [e_hornet_A]
+  - heading: Status ailments
+    text: This enemy can poison you with its sting.
+  - heading: Notes
+    since: "0.77"
+    text: |
+      The sting itself barely hurts; the poison is what slowly drains your Health. An
+      [[i_antipoison_potion_1]] cures it and keeps you immune for a while, and the
+      [[i_spellbook_cleanse|Cleanse]] spell clears it too.

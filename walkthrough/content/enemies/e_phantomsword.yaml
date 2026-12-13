@@ -1,0 +1,18 @@
+id: e_phantomsword
+chapter: enemies
+order: 890
+group: Bosses
+title: Phantom sword
+image: char:phantomsword
+blocks:
+  - auto: enemy
+    of: [e_phantomsword]
+  - heading: When
+    text: |
+      Summoned in the fight against [[e_pirate|Capt. Ceres]]: her Summon Phantom Sword brings one into the battle.
+      It is Ice with a hidden weakness to Electric, and immune to poison, paralysis, confusion, sleep, charm and the bound
+      ailments. Its Weapon Attack All hits everyone, so kill them first with
+      [[i_spellbook_thunderbolt|Thunderbolt]].
+  - heading: Status ailments
+    text: |
+      Nothing.

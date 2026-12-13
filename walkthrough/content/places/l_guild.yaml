@@ -1,0 +1,73 @@
+# Red Phoenix Guild HQ - text from shadow's 0.67 guide (p65), checked against 0.77.5.
+id: l_guild
+chapter: places
+order: 20
+title: Red Phoenix guild HQ
+image: pdf:p065_1
+aliases: [l_guild_office]
+blocks:
+  - text: |
+      In here you will find [[e_bert|Bert]]. Every time you hit a milestone he will tell you of a new
+      location; you need to investigate the new place and reach another milestone to unlock the next one.
+      Most of the story events take place here. Open from 06:30 to 00:00.
+
+  - heading: Talking with Bert
+    since: "0.77"
+    list:
+      - "**What should I do?**: at the very start Bert sends you to the
+        [[l_eastgate|Main Eastern Gate]] and the [[l_forest|Deepwood forest]] beyond it. Once you have
+        explored the forest and won at least one battle, ask again and he unlocks the
+        [[l_tavern|Tavern]]. The tavern will help you as a guide for the events available to you at the
+        moment."
+      - "**Are there any new assignments?** (after Evie has shown you the magic shop): at **level 8** or
+        higher, any day after beating the Slime boss, he assigns you to help Evie deal with a ghost
+        ([[e_ghost|Nel]]) in the [[l_abandonedhouse|Abandoned House]]. If it is after 16:00 he tells you
+        to come back in the morning. Later the same question opens the [[l_spidercave|Spider Cave]]
+        (after you meet Liam), the [[l_mistymarsh|Misty Marsh]] (after the Elf King's visit) and the
+        [[l_watertunnel|Water Tunnel]] (when Evie has gone there, see [[e_elith|Elith]])."
+      - "Once you have had the first drink with Bert, you can give him a [[i_cupbeer|beer]] from the
+        tavern (once per day) to raise his relationship."
+
+  - heading: Events
+    list:
+      - text: "When you first come here after arriving in the plaza you are introduced to the guild."
+        since: "0.77"
+      - text: "Once you are **level 4** and have visited the Tavern, coming here triggers an event where
+          Bert tells Evie to take you to the [[l_magicshop|Spells and Magic Shop]]."
+        since: "0.77"
+      - text: "Reaching **level 8** and talking with Bert will assign you to help Evie in dealing with a
+          ghost (Nel) in the Abandoned House (see above)."
+        since: "0.77"
+      - text: "Once you have been to the [[l_blossomwoods|Fullblossom woods]], any day after beating the
+          Slime boss, the toymaker visits the guild and the [[l_toystore|Magic Toy Wonderland]] is unlocked."
+        since: "0.77"
+      - text: "When Nel's story reaches the point where Bert and Evie have promised to train you (you must
+          have the [[i_spirit_stone|Spirit Stone]] equipped, or Nel has already visited your home), Galiene
+          tells you about a new monster and the [[l_palmtree|Palmtree Spot]] is unlocked. New items appear
+          in the [[l_clothingshop|Accessories and equipment shop]] after this."
+        since: "0.77"
+      - text: "Once Nel has moved into your home and you have met the fisherman, Bert has his first beer
+          with you (you need at least 5 coins on you). This starts Bert's relationship."
+        since: "0.77"
+      - text: "The day after your first visit to the [[l_ruins|Ancient Ruins]] you meet Liam here; he is
+          sent to the inn above the tavern. The next day he becomes a hero at the [[l_tavern|Tavern]]."
+        since: "0.77"
+      - text: "After the thieves rob [[l_lab|Morden's Lab]] and you have finished the toymaker's fairy
+          dust quest, Count Gergant invites you; the NorthEastern District and
+          [[l_mansion|Gergant's Mansion]] open."
+        since: "0.77"
+      - text: "After Liam meets Avalloc (or after you find Liam at the desert ruins) the Elf King visits
+          the guild; afterwards Bert sends you to the [[l_mistymarsh|Misty Marsh]]."
+        since: "0.77"
+      - text: "Once Avalloc has given you the light spellbook and you have won a battle in the Misty
+          Marsh, the Order of Mages visits the guild."
+        since: "0.77"
+      - text: "After you have found the [[l_eleth|elves' enclave]], found Liam at the desert ruins and seen
+          the Order of Mages' visit, Liam loses his sword."
+        since: "0.77"
+      - text: "Many later story events also start here: meeting [[e_icearmor|Glace]] for the first time,
+          Edgar's plans against the Demon King and the masquerade parties, the trip with Bert to the
+          [[l_fireportal|Inferno Archway]], Noctyra's visit after Lucina tells you about the Sovereign Soul
+          shards, and Avalloc's investigation of the Demon King. See the character and quest sections
+          for the exact conditions."
+        since: "0.77"

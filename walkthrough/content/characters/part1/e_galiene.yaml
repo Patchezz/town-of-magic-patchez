@@ -1,0 +1,112 @@
+# Galiene - Lucan's sister, the elf swordswoman.
+# Text kept from shadow's 0.67 guide (p120-122), checked against the 0.77.5 code and
+# continued from 2.9 up to the current cap (3.9, the bar has 4 hearts).
+id: e_galiene
+chapter: characters
+order: 50
+title: Galiene
+image: pdf:p120_1
+blocks:
+  - heading: Meeting conditions
+    text: |
+      You will be seeing her as you start the game, but her relationship will start once you make
+      enough purchases at her brother Lucan's store (the [[l_groceryshop|Grocery Shop]]; **200
+      coins** spent there in total). Then the next time you go to the store an event will take
+      place: Lucan introduces her as his sister, you will go to her place and she will gift you the
+      [[i_battle_menu_lens|Battle Lens]] item.
+  - since: "0.77"
+    text: |
+      To be able to take her along as a teammate, continue the story until the elf king visits the
+      [[l_guild|guild]] (Liam's storyline), then visit Galiene at the [[l_gardencafe|Garden Cafe]]:
+      she reveals that she is an elf. After that you can ask her to go monster hunting.
+
+  - heading: Enemy drop
+    text: You can't 'fight' Galiene, so she doesn't have a drop. (When [[e_pirate|Capt. Ceres]]
+      is in her body you fight Ceres, see her section.)
+
+  - heading: Perks
+    list:
+      - She will become an Ally, helping Celica while exploring to fight monsters. You need to have
+        her around so she will level up.
+      - text: Her level cap is the game's level cap (95 in this version).
+        since: "0.77"
+      - "Her fighting style can be a 2-turn attack, first attacking with lightning and then with her
+        sword (Strike, a Light attack); otherwise she will only use her sword."
+      - If Celica is bound by an enemy, she will use her turn to free her.
+      - text: "When [[e_pirate|Capt. Ceres]] possesses her, she fights differently (ghost sword,
+          later Shark Strike) and no longer frees Celica. See Ceres' section."
+        since: "0.77"
+
+  - heading: Events with other characters
+    text: |
+      When you meet [[e_pirate|Captain Ceres]] and start her relationship, Galiene's relationship
+      will be heavily involved with hers. Through Ceres she also gets close to [[e_ghost|Nel]].
+  - since: "0.77"
+    list:
+      - "She takes [[e_faylen|Faylen]] to the lighthouse in Faylen's first visit (see
+        [[l_forest|Deepwood forest]])."
+      - "Nel's first spirit training needs Galiene to be herself (not possessed by Ceres)."
+      - "Her brother Lucan worries when Ceres keeps her body for too long."
+
+  - heading: Increase relationship method
+    list:
+      - Once you advance with the story and can have her as an ally, you will be able to increase her
+        relationship by battling together (+0.1 for every battle won). This also works while Ceres
+        is in her body.
+      - text: "Don't let her get knocked out: an ally who ends a battle at 0 HP loses 0.1 bond."
+        since: "0.77"
+      - text: "The scenes with Ceres and Nel raise both Ceres' and Galiene's bars (see
+          [[e_pirate|Capt. Ceres]])."
+        since: "0.77"
+      - "Buy her relationship item, [[i_affection_galiene|Galiene's Affection]], from the
+        [[l_wagonshop|Wandering Wagon of Wonders]]. It is offered once she has revealed that she is
+        an elf, and costs 55 coins for every 0.1 it fills (up to x.9)."
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 1"
+        text: Once you make enough purchases at her brother's store and you trigger the 'meeting'
+          event, her starting relationship will be 1.
+      - range: "1 – 1.9"
+        text: Once you can add her as a teammate (after she reveals she is an elf), just bringing her
+          along to fight enemies will raise her level.
+      - range: "1.9 – 2.8"
+        text: |
+          This level is completely dependent on Ceres' relationship. When you reach Ceres'
+          relationship level 2 (the event where you talk with Nel about the Emerald Galleon
+          Pirates), the relationship of both Galiene and Ceres will increase to about 2.8. In Nel's
+          case it will also go up if she is not at a level cap.
+      - range: "1.9 (note)"
+        since: "0.77"
+        text: That Ceres event only happens if Galiene's own bar is already at 1.9, so fill it first
+          by fighting with her.
+      - range: "2.8 – 2.9"
+        text: Just have her as a teammate and fight monsters (if she is possessed by Ceres, you will
+          also increase her relationship).
+      - range: "2.9 – 3"
+        since: "0.77"
+        text: |
+          First reach Ceres' level 5 (Ceres sunbathing on the ship, see [[e_pirate|Capt. Ceres]]).
+          Then, with Ceres in Galiene's body and Galiene **not** in your party, wait at least one
+          day and use the [[i_magicmirror|Magic Mirror]] during the day (6:00 – 19:55) to visit the
+          [[l_quarterdeck|Quarterdeck]], where Ceres sunbathes. Galiene's spirit watches what Ceres
+          does with her body and admires her, and her bar is set to 3.
+      - range: "3 – 3.9"
+        since: "0.77"
+        text: Have her as a teammate and fight monsters (herself or with Ceres inside), or let Nel
+          take over Celica's body, she sometimes takes you to Galiene.
+  - text: |
+      And that's it: as of version 0.77.5 this is as far as her relationship bar goes (3.9, the bar
+      has 4 hearts). Still, there are multiple events with Ceres that make use of her.
+
+  - heading: Hidden events
+    since: "0.77"
+    list:
+      - "If Ceres (in Galiene's body) kissed Celica during a fight, talk to Galiene once she is
+        herself again: a new option \"So, Galiene… regarding the pirate…\" appears. The talk raises
+        her bond by 0.1 (only once)."
+      - "After the 2.9 – 3 event, the day after the Quarterdeck scene, visiting the
+        [[l_gardencafe|Garden Cafe]] alone shows Ceres learning a shark move with Galiene's body and
+        unlocks [[l_galienehome|Galiene's home]] (part of Ceres' 5 – 5.9 events)."
+      - "When Galiene's spirit has been pushed out of her body and is left on the ship, Penelope may
+        visit her late at night."

@@ -1,0 +1,16 @@
+id: e_jellyfish_A
+chapter: enemies
+order: 30
+group: Regular enemies
+title: Electric Jellyfish
+image: pdf:p155_1
+blocks:
+  - auto: enemy
+    of: [e_jellyfish_A]
+  - heading: Status ailments
+    text: This enemy can paralyze you with its Electrocute attack.
+  - heading: Notes
+    since: "0.77"
+    text: |
+      While paralyzed you can't act, so bring an [[i_antiparalysis_potion_1]] (it also gives you
+      a short immunity). The [[i_topigloves]] and [[i_topiboots]] protect against paralysis.

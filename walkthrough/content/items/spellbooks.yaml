@@ -1,0 +1,96 @@
+# Spellbooks - where to get every spell book (PDF p25-26), checked against 0.77.5.
+id: spellbooks
+chapter: items
+order: 40
+title: Spellbooks
+blocks:
+  - heading: Celica's spellbooks
+    text: |
+      Using a spellbook teaches the spell to Celica for good. Once Celica knows a spell, its book
+      is removed from the shops (and from your bag), so you can never buy the same spell twice.
+    items:
+      - item: i_spellbook_magicarrow
+        text: you get this book just by starting the game.
+      - item: i_spellbook_rocksmash
+        text: you buy this spellbook in the [[l_magicshop]] (50 coins). It only appears after you
+          have defeated the giant slime in the [[l_forest|Deepwood forest]].
+      - item: i_spellbook_iceburst
+        text: you buy this spellbook in the [[l_magicshop]] (50 coins).
+      - item: i_spellbook_thunderbolt
+        text: you buy this spellbook in the [[l_magicshop]] (50 coins).
+      - item: i_spellbook_tornado
+        text: you buy this spellbook in the [[l_magicshop]] (50 coins).
+      - item: i_spellbook_bubbleblast
+        text: you buy this spellbook in the [[l_magicshop]] (50 coins). It only appears after you
+          have defeated the giant slime in the [[l_forest|Deepwood forest]].
+      - item: i_spellbook_fireball
+        text: you buy this spellbook in the [[l_magicshop]] (50 coins). It only appears after you
+          have defeated the giant slime in the [[l_forest|Deepwood forest]].
+      - item: i_spellbook_cleanse
+        text: once you meet the fisherman, return to the [[l_eastgate|main gate]] to trigger the
+          [[e_evie|Evie]] event where her spellbook is stolen by two thieves. If you point out that
+          "this book looks suspicious", they hand over the right book and Evie takes it home; visit
+          her later and ask about the spellbook and she gives you a copy. If you let them go, the
+          stolen book ([[i_spellbook_cleanse_dummy]]) ends up in the [[l_pawnshop]] for 300 coins;
+          buy it, bring it to Evie and she gives you the copy.
+      - item: i_spellbook_darkbomb
+        text: you get this spell book by defeating the [[e_demoness|Demoness]] for the first time.
+      - item: i_spellbook_darknova
+        text: you get this spell book by defeating the [[e_mindflayer|Mindflayer]] for the first
+          time. The numerous quests to do are in the special quest "Get the Dark Nova Spell book".
+      - item: i_spellbook_charm
+        text: reward from completing [[e_selena|Selena]]'s second event, getting her memento back
+          ([[i_selenamemento]]).
+      - item: i_spellbook_lightbeam
+        text: continue to level up, and after the event where Avalloc and the elves come to the
+          guild, go to the [[l_mystictower]]; [[e_avalloc|Avalloc]] will give you this spell.
+      - item: i_spellbook_icerain
+        text: bought in the [[l_elethshop]] for 850 coins **plus** one [[i_iceflake]] and one
+          [[i_waterjewel]]. It only shows up once Celica already knows both Iceburst and Bubbleblast.
+        since: "0.77"
+      - item: i_spellbook_maelstorm
+        text: bought in the [[l_elethshop]] for 850 coins **plus** one [[i_windcone]] and one
+          [[i_electricshard]]. It only shows up once Celica already knows both Thunderbolt and Tornado.
+        since: "0.77"
+      - item: i_spellbook_meteor
+        text: bought in the [[l_elethshop]] for 850 coins **plus** one [[i_firestone]] and one
+          [[i_earthpine]]. It only shows up once Celica already knows both Fireball and Rocksmash.
+        since: "0.77"
+      - item: i_spellbook_holyrain
+        text: once [[e_faylen|Faylen]]'s relationship has reached level 2 and you are in Faylen's
+          body, go to [[l_elethiumtreehousebedroom]] and choose "Check the books…"; a spell book
+          is hidden among them.
+
+  - heading: Elemental materials for the Eleth spellbooks
+    since: "0.77"
+    text: |
+      The element stones are paid together with the coins when you buy the book. Where to find them:
+      [[i_iceflake]] (defeating [[e_pirate|Captain Ceres]]), [[i_waterjewel]], [[i_windcone]],
+      [[i_electricshard]], [[i_firestone]] and [[i_earthpine]] (silver chests, see
+      [[dropped_items]]).
+
+  - heading: Faylen's spellbooks
+    since: "0.77"
+    text: |
+      These books can only be used by [[e_faylen|Faylen]]'s body, and they teach the spell to her body
+      while **Celica is possessing it**. They are not in the normal [[l_elethshop]] list: you have to
+      walk into the shop *in Faylen's body*. The shopkeeper first shows them to you in an event at
+      [[l_elethiumtreehouse]] once Faylen's relationship bar is full at 3.9 (after Celica has dressed
+      Faylen's body). After that event, every time you enter the Eleth shop as Faylen you can buy them,
+      200 coins each and no materials needed. All five hit multiple enemies.
+    items:
+      - item: i_spellbook_firevortex_faylen
+        text: Fire + Wind, multi target attack.
+      - item: i_spellbook_glacialshock_faylen
+        text: Ice + Electric, multi target attack.
+      - item: i_spellbook_meteor_faylen
+        text: Fire + Earth, multi target attack.
+      - item: i_spellbook_icerain_faylen
+        text: Ice + Water, multi target attack.
+      - item: i_spellbook_mudfist_faylen
+        text: Earth + Water, multi target attack.
+
+  - heading: All spells
+    since: "0.77"
+    text: Element, base power and magic cost of every spell book.
+    auto: spells

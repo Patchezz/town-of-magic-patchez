@@ -1,0 +1,60 @@
+# Sylvia - the ghost of the Memorial Stone near the snow castle (new, not in the 0.67 guide).
+id: e_sylvia
+chapter: characters
+order: 180
+title: Sylvia
+image: char:sylvia
+since: "0.77"
+blocks:
+  - heading: Meeting conditions
+    text: |
+      Sylvia is a spirit who has loved Xantherus, the leader of the Wolfbourne, from afar for a
+      lifetime. She wants to borrow Celica's body to finally be with him.
+
+      - Advance Xantherus's story until he has told you about the Dark World shards, then wait at least
+        five more days.
+      - Sleep in the [[l_snowcastlebedroom|Shattered Keep Chamber]] in the snow castle as Celica
+        (not possessed by anyone). One night, when you wake up, a floating light leads you outside to
+        a grave, the [[l_snowgrave|Memorial Stone]]. This doesn't happen every night, so keep trying.
+      - Go back to the Memorial Stone between **0:00 and 5:00**, when Sylvia is there, and talk to
+        her. She tells you about her "dearest" and asks to use your body.
+
+  - heading: Enemy drop
+    text: You can't fight this character.
+
+  - heading: Perks
+    text: |
+      Every time she borrows your body to visit Xantherus she leaves you a gift, until you own her
+      whole "Elegant" outfit: first the [[i_bansheeblindfold|Elegant Blindfold]] and
+      [[i_bansheeshoes|Elegant Shoes]], then the [[i_bansheebra|Elegant Bra]] and
+      [[i_bansheepanties|Elegant Panties]], then the [[i_bansheedress|Elegant Dress]]. Once her hold
+      on your body is strong enough you also keep the [[i_blondecascade|Blonde Cascade]] hairstyle.
+      Her affection item, [[i_affection_sylvia|Sylvia's Affection]], is sold in
+      [[l_wagonshop|Lena's wagon]] once Xantherus has woken up during one of her visits.
+
+  - heading: Events with other characters
+    list:
+      - Xantherus, the leader of the Wolfbourne in the snow castle, is the one Sylvia loves. All of her
+        scenes are with him.
+      - Rurik, one of the Wolfbourne, sees you go out after the light the first time.
+
+  - heading: Increase relationship method
+    text: |
+      Talk to her at the Memorial Stone (between 0:00 and 5:00) and choose "I'll lend you my body for a
+      bit." She changes Celica into her Elegant outfit and hairstyle and visits Xantherus while he
+      sleeps. Each visit raises her bond by 0.3.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.9"
+        text: |
+          Lend her your body. The first visit makes her relationship bar appear, and each one after that
+          adds 0.3. After every visit she gives you a piece of her outfit.
+      - range: "0.9 – 1"
+        text: |
+          Keep lending her your body until you own the whole Elegant outfit. On the next visit Xantherus
+          wakes up while she is with him. Her bond becomes 1 (this doesn't depend on the bar being full).
+      - range: "1 – 1.9"
+        text: Keep lending her your body; each visit gives 0.3.
+
+  - text: As of version 0.77.5 this is as far as her relationship goes (bond 1.9).

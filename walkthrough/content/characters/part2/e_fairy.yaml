@@ -1,0 +1,78 @@
+# Lily - the fairy of the Fairy Tree.
+# Text kept from shadow's 0.67 guide (p146-147), checked against the 0.77.5 code,
+# and continued up to the current end of her bar (1.9).
+id: e_fairy
+chapter: characters
+order: 110
+title: Lily
+image: pdf:p146_1
+aliases: [e_fairybig]
+blocks:
+  - heading: Meeting conditions
+    text: |
+      You "meet" this character when the toymaker asks you to gather fairy dust, and you end up
+      chasing Lily in the [[l_blossomwoods|Fullblossom Woods]] to the [[l_fairytree|Fairy Tree]].
+      Talk to her and select "I've brought you a berry…" while carrying a
+      [[i_plumberry|Plumberry]] to get the [[i_fairydust|Fairy Dust]].
+
+      And again, when you trigger another cutscene at the Fairy Tree that enables it as a small
+      resting area (after you have given her the berry, Nel has haunted you in the abandoned house
+      and you have finished the toymaker's fairy dust quest).
+  - since: "0.77"
+    text: |
+      However, the relationship bar of this character will be unlocked once you start helping
+      [[e_kitsune|Kimiko]], the lady attending the [[l_onsenentrance|hot springs]] (see Kimiko's
+      meeting conditions). Kimiko tells you that fairies put a curse on her face, so Celica remembers
+      that she has met a fairy before (Lily). When you return to the Fairy Tree, Lily agrees to help
+      you search for the fairy village and the relationship officially starts. The
+      [[l_willowforest|Willow Forest]] is unlocked: win 3 battles there and you reach the fairy village,
+      [[l_fairyvillage|Glimmerleaf Glade]], where the fairies agree to help Kimiko.
+
+  - heading: Enemy drop
+    text: You can't fight this character.
+
+  - heading: Perks
+    text: |
+      She will become an ally, helping Celica fight monsters while exploring. Ask her "Let's go fight
+      some monsters…" at the Fairy Tree. You need to have her around so she will level up; when she
+      joins your party she is raised to at least level 77.
+
+      Her fighting style is that of a healer, meaning that her moveset is centered on healing the
+      teammates (single heal, heal all, health regeneration and cleanse), and she can also cast the
+      Tornado spell and put enemies to sleep.
+  - since: "0.77"
+    list:
+      - "Once you have the [[i_mysticmallet|Mystic Morphing Mallet]] you can shrink Celica into a
+        fairy in places where fairies live (the Fairy Tree and the fairy village). At the Fairy Tree
+        this takes you to its porch, where Lily is your size."
+
+  - heading: Events with other characters
+    since: "0.77"
+    list:
+      - "[[e_kitsune|Kimiko]]: Lily and the fairies of Glimmerleaf Glade lift the curse on Kimiko's
+        face. Go back to the hot springs entrance after your first visit to the fairy village and
+        Pixella restores Kimiko's face."
+      - "[[e_lilith|Lilith]]: when you bring Lilith to the fairy village, Celica ends up with the
+        Mystic Morphing Mallet, which leads to Lily's next step (see 0.9 – 1)."
+
+  - heading: Increase relationship method
+    text: Ask her to go monster hunting, and win battles with her in your party.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.9"
+        text: Go monster hunting with her.
+      - range: "0.9 – 1"
+        since: "0.77"
+        text: |
+          This step comes from [[e_lilith|Lilith]]'s story: once Lilith arrives at the
+          [[l_fairyvillage|fairy village]] with you, you get the
+          [[i_mysticmallet|Mystic Morphing Mallet]]. Now go to the [[l_fairytree|Fairy Tree]] and use the
+          mallet to turn Celica into a fairy. On the Fairy Tree's porch Lily sees you at her size for
+          the first time; her bar goes straight to 1 (even if you hadn't filled it yet).
+      - range: "1 – 1.9"
+        since: "0.77"
+        text: Go monster hunting with her.
+
+  - text: |
+      As of version 0.77.5 this is as far as her relationship goes (1.9).

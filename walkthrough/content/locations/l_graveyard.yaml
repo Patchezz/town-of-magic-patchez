@@ -1,0 +1,66 @@
+# Cryptic Chasm Cemetary - first zone of the Dark World.
+# Text kept from shadow's 0.67 guide (PDF p59-60) and checked against the 0.77.5 code.
+id: l_graveyard
+chapter: locations
+order: 180
+title: Cryptic Chasm Cemetary
+image: pdf:p059_1
+blocks:
+  - heading: How to unlock
+    text: |
+      For this one you need to have been assigned the task of awakening the Celestian form. It doesn't
+      need to be completed, but it's recommended to have it. Also be around level 90 so you don't struggle
+      a lot, and upgrade your equipment as much as possible.
+
+      After receiving the Celestian task, re-enter the Phoenix guild to receive a new mission from
+      [[e_bert|Bert]]. Go to the new masquerade, where you will learn the demon king's identity, and
+      report to the Phoenix guild.
+
+  - heading: The Inferno Archway and the Dark World
+    since: "0.77"
+    steps:
+      - After the cutscene at the guild, go to the [[l_magmamounds|Magma Mounds]]. [[e_bert|Bert]]
+        joins you as a teammate (Bert is a buff type of ally). You first fight two Fire Rays (level 80 or
+        higher) and then a Fire Wyvern (level 85 or higher). If you are under-leveled the wyvern will wipe
+        you easily, so be level 85–90. It is also recommended to have either the steampunk set or Violet in
+        the latex suit form for the health recovery, and to have the water and dark based spells.
+      - After defeating the wyvern a new cutscene plays and the [[l_fireportal|Inferno Archway]] becomes
+        available in the Furnace Fields.
+      - Now go to the Inferno Archway. You must have entered the dwarf city with the Dwarven Royal Crest
+        (see [[l_mine]]) for the next scene to play. You get the [[i_dark_bell|Bell of Twilight]] and
+        enter the [[l_abyssportal|Abyssal Archway]] in the Dark World.
+      - "In the Dark World you don't have any of your items, coins or equipped clothes: it has its own
+        inventory, which starts empty, and whatever you find there stays there when you go back. Only
+        Celica can go through the portal; your allies stay behind. So it's best to have mastered all the
+        equipment so far so you can equip more abilities."
+      - Go to [[l_lucinahut|Lucina's Hut]] and a cutscene plays where [[e_lucina|Lucina]] tells you how
+        to get the currency of this place, the Crystalized Soul Gems from the Cryptic Chasm Cemetary. The
+        cemetery and [[l_lucinashop|Lucina's shop]] are now unlocked.
+      - After your first visit to the cemetery, go back to Lucina's shop. She puts the
+        [[i_light_bell|Bell of Dawn]] on sale, which you need to open the portal back home. From then on
+        the Inferno Archway is also a destination of the magic mirror.
+
+  - heading: Drop list
+    since: "0.77"
+    items:
+      - item: i_soul_gem
+        text: "the only thing the chests here contain. This is the money of the Dark
+          World, used in [[l_lucinashop|Lucina's shop]]."
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      Only [[e_undead_A|Undead]]. Below level 80 they have your level; from level 80 on they are
+      level 80–84.
+
+  - note: |
+      The enemies here drop 5 Crystalized Soul Gems when defeated, so it's better to defeat them than to
+      open the treasure boxes.
+
+  - heading: Events
+    since: "0.77"
+    list:
+      - "[[e_velvetia|Velvetia]]: once you have lost the battle in the Cursed Citadel and seen Fortus' face, exploring
+        here starts a scene where Celica, under Velvetia's control, hunts a Cellshroom. It escapes and you end up
+        in the [[l_mushroomforest|Mushroom Forest]], which is unlocked together with the
+        [[l_mushroomportal|Fungal Archway]]."

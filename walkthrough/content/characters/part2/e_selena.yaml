@@ -1,0 +1,146 @@
+# Selena - the succubus neighbour.
+# Text kept from shadow's 0.67 guide (p128-131), checked against the 0.77.5 code,
+# and continued up to the current end of her bar (4.9).
+id: e_selena
+chapter: characters
+order: 70
+title: Selena
+images: [pdf:p128_1, pdf:p128_2]
+aliases: [e_succubus]
+blocks:
+  - heading: Meeting conditions
+    text: |
+      You meet her as early as you go to the town's gate: going back to the
+      [[l_plaza|Central Plaza]] you will be able to trigger her first event (this one also unlocks the
+      library).
+
+  - heading: Enemy drop
+    text: You can't fight this character.
+
+  - heading: Perks
+    text: |
+      Once you reach the point of visiting her in the spirit world you will be able to see events in
+      the [[l_obelisk|Obelisk of Reminiscence]].
+
+      Also, when you rescue her and return her to her body you can have her as an ally. She only
+      fights with Celica alone: she refuses to come if anyone else is in your party, because she wants
+      to keep her real identity hidden (the only exception is Cephrina, once Elith has made her
+      Celica's protector). Ask her at [[l_witchhome|her home]] while you are in your own body; she
+      won't come while Nel is controlling Celica. When she joins she is raised to at least level 60.
+      Her fighting style is to use the dark magic spells, Dark bomb and Dark nova, and to also use
+      charm spells on the enemy.
+  - since: "0.77"
+    list:
+      - "Rewards along the way: the [[i_silver_allure_pendant|Silver Allure Pendant]] for the key, the
+        [[i_spellbook_charm|Book of Charm Spell]] for her memento, and a [[i_darkorb|Dark Orb]] each
+        time she visits you in your dreams (up to 3)."
+      - "Her affection item, [[i_affection_selena|Selena's Affection]], can show up at the
+        [[l_wagonshop|Wandering Wagon of Wonders]] once you have found her in the dream world (bar at 2
+        or more). It fills her bar up to the next x.9 and costs 55 coins for every 0.1 it adds."
+
+  - heading: Events with other characters
+    list:
+      - "When you are going to rescue her, [[e_ghost|Nel]] is the one that is going to fight her body
+        being controlled, and ultimately free her."
+      - text: "[[e_elith|Elith]]: when Selena's bar is at 3.9 and Elith's at 0.9, talking to Elith
+          starts the event where Elith becomes Celica's protector and Selena becomes Celica's lover
+          (see 3.9 – 4.3 below)."
+        since: "0.77"
+      - text: "Selena can be possessed by Cephrina (Elith's pet). While that happens some of Selena's
+          and Elith's events wait until Selena is herself again."
+        since: "0.77"
+
+  - heading: Increase relationship method
+    text: |
+      For this character you first need to finish the events listed below. Unlike the other
+      characters, the start of her relationship is story / quest related. Once you rescue her, she
+      increases her relationship just like Evie and Galiene: take her with you and win battles (every
+      battle won with her in your party gives 0.1). You can also buy her affection item at the
+      wagon.
+
+  - heading: Events
+    steps:
+      - "**Retrieve her house key**: once you meet her, she will ask you to help her find her house
+        key. Go to another place and then back to the Central Plaza and you will be able to find the
+        [[i_housekey|House Key]]. Give it to her and her relationship bar starts at 0.2; she takes
+        you to [[l_witchhome|her home]] and gives you the
+        [[i_silver_allure_pendant|Silver Allure Pendant]]."
+      - "**Get her memento back**: for this event you need to have completed the event of returning
+        the shoe to the toymaker and have seen the puppet. Go to [[l_witchhome|Selena's house]] and
+        the event will trigger. Now go to the [[l_toystore|toymaker's store]], talk with the front
+        desk guy until you can see the puppet in the [[l_toystore_warehouse|warehouse]]; talk with
+        her and select \"Have you found anything else in the crates?\" and you will get
+        [[i_selenamemento|Selena's Memento]]. Give it to Selena: her bar jumps to 1.0 and she gives
+        you the [[i_spellbook_charm|Book of Charm Spell]]."
+      - text: "**The cat and the ring**: you need to have met the black cat in the Central Plaza (she
+          shows up once you are level 8 and have met Morden there; give her a [[i_bluefish|Fish]] and
+          she leaves the [[i_funnyshoe|Funny Shoe]]), and you need to have seen the guild event where
+          the Order of Mages visits the HQ (it comes after Avalloc gives you the light spell book and
+          you have won a battle in the [[l_mistymarsh|Misty Marsh]]). Wait **3 days** after that guild
+          event, then visit her house. She will not be there, but her cat will; an event will take
+          place where the cat takes you to the [[l_dock|Old Harbor Dock]], and here you will get the
+          [[i_succubus_ring|Succubus Ring]]."
+        since: "0.77"
+      - "Now with the ring, equip it before going to sleep and you will enter the dream world, where
+        you will find Selena. She will tell you that something happened to her body. Her relationship
+        goes to 2.0. Talking with her and selecting \"You are different from the other demons…\" will
+        raise her relationship to 2.1."
+      - Selecting the option "I met another demoness in a keep…" (once you have met the demoness)
+        will reveal the demoness' true name, Domenea.
+      - Select "How can I help you return?", talk to her again and select "How do I get back to the
+        real world…?". Now "I want to return to the real world…" wakes you up; this is also the option
+        that starts her rescue once you meet the conditions below.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 2.1"
+        text: As described above, her relationship up to here is story event related.
+      - range: "2.1 – 3"
+        since: "0.77"
+        text: |
+          For this you need to have done most of the Mindflayer quest (see [[q_dark_nova]]). The
+          fortune teller walks you through it in this order:
+
+          1. Improve your relationship with [[e_ghost|Nel]] (she must have taken over your body at
+             least once and you must have talked to the medium) and with [[e_faylen|Faylen]] (bar at 1,
+             after Nel has taught Faylen her body).
+          2. Encounter [[e_miriam|Miriam]], the bounty hunter, at [[l_waterway|Fairlily Lake]].
+          3. Wait until the next day, then find and help Miriam at the [[l_mistymarsh|Misty Marsh]].
+             This part of the quest only opens while Selena is trapped in the dream world.
+          4. Go to the [[l_prison|Darkgate Prison]] in Faylen's body: her Staff of Reveal dispels the
+             prison's demonic illusions, and you unveil and fight the Mindflayer.
+
+          Now go to your house and equip the [[i_succubus_ring|Succubus Ring]] before going to sleep.
+          Talk with Selena and ask her to return to the real world. A new cutscene will play, a long
+          one at that; when it's finished you will have rescued Selena and her relationship will be
+          at level 3.
+
+          Now go to [[l_witchhome|her house]] and talk to her (she gives the ring back). From this
+          point on you can ask her to join your party, but she only goes with Celica alone.
+      - range: "3 – 3.9"
+        text: Ask her to go monster hunting and go fight enemies (or buy her affection item).
+      - range: "3.9 – 4.3"
+        text: |
+          For this next level you need to have done multiple things regarding [[e_elith|Elith]]: have
+          her at relationship level 0.9 and have defeated her, gaining
+          [[i_cephrinaeye|Cephrina's Eye]]. With that done, talk to Elith and a new cutscene will
+          play: you will have reached level 4.3 with Selena and 1.2 with Elith, and Selena becomes
+          Celica's lover.
+      - range: "4.3 – 4.9"
+        since: "0.77"
+        text: |
+          Make sure Selena is herself (not possessed by Cephrina or anyone else). Then put her ring on
+          and go to sleep: in the dream world Selena visits sleeping Celica. This scene fills her bar
+          (it gives many 0.1 steps) and you get a [[i_darkorb|Dark Orb]]. Afterwards you can ask her
+          "About visiting during my sleep…" at her home.
+
+          Otherwise, ask her to go monster hunting and go fight enemies.
+
+  - heading: Hidden events
+    since: "0.77"
+    list:
+      - In the dream world, after the rescue, you can ask her "About your friend Nia…" to learn that
+        her cat was once human.
+
+  - text: |
+      As of version 0.77.5 this is as far as her relationship goes (4.9).

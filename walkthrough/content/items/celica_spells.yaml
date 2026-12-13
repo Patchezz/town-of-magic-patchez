@@ -1,0 +1,111 @@
+# Celica's spells - spells and skills per body/form (PDF p27-29), checked against 0.77.5.
+id: celica_spells
+chapter: items
+order: 50
+title: Celica's spells
+blocks:
+  - text: |
+      Not every spell or attack is obtained through a spellbook. Here we list all of the spells and
+      skills that Celica has when using her body or another body, with their element(s). It does
+      not cover damage output, since this changes with level difference, attributes, spell level, etc.
+      For the base power and magic cost of each spellbook see [[spellbooks]].
+
+  - heading: Celica's body
+    list:
+      - "**Magic arrow**: normal attack spell, the weakest and starting spell of the game, single
+        target attack ([[i_spellbook_magicarrow]])."
+      - "**Fireball**: fire-based spell, gained through the [[i_spellbook_fireball]], single target attack."
+      - "**Bubble blast**: water-based spell, gained through the [[i_spellbook_bubbleblast]], single target attack."
+      - "**Iceburst**: ice-based spell, gained through the [[i_spellbook_iceburst]], single target
+        attack. If wearing Glace ([[i_icearmorfull]]), this spell will also freeze the enemy."
+      - "**Rock smash**: earth-based spell, gained through the [[i_spellbook_rocksmash]], single target attack."
+      - "**Thunderbolt**: thunder-based spell, gained through the [[i_spellbook_thunderbolt]], single target attack."
+      - "**Tornado**: wind-based spell, gained through the [[i_spellbook_tornado]], single target attack."
+      - "**Charm**: normal-based spell, gained through the [[i_spellbook_charm]], single target. It
+        hits all enemies once you have the *Charm Plus* skill of the [[i_succubus_ring]] (or while
+        Selena is in your party). This spell will make the enemies try to molest Celica; if Celica is
+        wearing an outfit that can't be molested (Violet's latex suit form) the enemy will be unable to attack."
+      - "**Cleanse**: normal-based spell, gained from the [[i_spellbook_cleanse]], single target;
+        this spell cures any status ailment."
+      - "**Lightbeam**: light-based, gained from the [[i_spellbook_lightbeam]], single target."
+      - "**Dark bomb**: dark-based, gained from the [[i_spellbook_darkbomb]], single target attack."
+      - "**Maelstorm**: wind + thunder based attack, gained from the [[i_spellbook_maelstorm]], multi area attack."
+      - "**Meteor shower**: fire + earth based, gained from the [[i_spellbook_meteor]], multi area attack."
+      - "**Icerain**: water + ice based, gained from the [[i_spellbook_icerain]], multi area attack."
+      - "**Dark Nova**: dark-based, gained from the [[i_spellbook_darknova]], multi area attack."
+      - "**Holy rain**: light-based, gained from the [[i_spellbook_holyrain]], multi area attack."
+      - "**Celestian Form**: transform magic, you gain this spell from the hot spring event (see the
+        special quest \"Get the Celestian Form\"). It transforms you into the Celestian form, gaining
+        new spells. It costs Celestian power, not magic."
+
+  - heading: Wearing Glace (ice armor)
+    list:
+      - "**Halberd attack**: normal-based, can only be used while wearing Glace ([[i_icearmorfull]]);
+        the charm spell is replaced by this attack. It has no cooldown, like the magic arrow, but is much stronger."
+      - text: "**Iceburst** becomes Glace's ice cast: it freezes the enemy and gives you another turn
+          right away. It can't be used on an enemy that is already frozen."
+        since: "0.77"
+      - text: "While Glace herself is possessing Celica, the Celestian Form needs more Celestian power
+          (at least 200) before you can transform."
+        since: "0.77"
+
+  - heading: Celica's body (Celestian form)
+    list:
+      - "**Lightball**: light-based attack, only available in Celestian form; it doesn't cost any MP
+        to cast, but deals a small amount of damage compared to the other spells."
+      - "**Lightbeam**: light-based attack, single target attack."
+      - "**Holy Rain**: light-based attack, multi target attack."
+      - "**Divine retribution**: light + time-based. This spell stops time, allowing you to attack
+        multiple times. It costs Celestian power instead of magic."
+
+  - heading: Candy's body (puppet)
+    text: |
+      When you play as [[e_puppet|Candy]], all of her moves are available right away; they are physical
+      (normal element) attacks.
+    list:
+      - text: "**Puppet punch**: normal attack, single target attack."
+        since: "0.77"
+      - text: "**Puppet kick**: normal attack, multi target attack."
+        since: "0.77"
+      - "**Puppet combo**: normal attack, stronger single target attack."
+      - text: "**Power punch**: normal attack, the strongest single target attack; it partly ignores
+          the defence of higher-level enemies (fully at max level)."
+        since: "0.77"
+      - text: "**Defence up** and **Attack up**: buffs that raise Candy's defence or attack for a while."
+        since: "0.77"
+
+  - heading: Faylen's body
+    since: "0.77"
+    text: |
+      When Celica is possessing [[e_faylen|Faylen]], she fights with Faylen's own spells. Faylen's
+      body has a very large magic pool (five times normal) but a bit less health.
+    list:
+      - "**Magic arrow**: normal attack, single target."
+      - "**Tornado**: wind-based, single target."
+      - "**Maelstorm**: wind + thunder, multi target."
+      - "**Holy rain**: light-based, multi target."
+      - "**Staff of Reveal**: light-based, dispels demonic illusions and reveals secrets. It appears
+        later in Faylen's storyline."
+      - "**Fire Vortex**, **Glacial Shock**, **Meteor Shower**, **Icerain** and **Mudfist**: multi
+        target spells learned from Faylen's own spellbooks, bought in the Eleth shop while you are in
+        her body (see [[spellbooks]])."
+
+  - heading: Fairy form
+    since: "0.77"
+    text: |
+      Using the [[i_mysticmallet]] (a gift from [[e_kitsune|Kimiko]] during [[e_lilith|Lilith]]'s
+      story, when you reach the fairy village) shrinks Celica into a tiny fairy. In this form she is a
+      bit faster and has double magic, and she can use all of Celica's spells **except Charm and the
+      Celestian Form**. Use the mallet again to return to normal.
+
+  - heading: Celica's spirit
+    since: "0.77"
+    text: |
+      When Celica is outside her body (for example while [[e_ghost|Nel]] is using it), her spirit
+      can **Possess** a compatible body. After Nel's anchor training at home (it happens a day or
+      more after the event in Faylen's bed, when Faylen's relationship bar is full at 1.9), the spirit also learns three
+      non-battle skills:
+    list:
+      - "**Body Anchor**: reappear next to your body."
+      - "**Home Anchor**: reappear at your home."
+      - "**Pass Time**: reappear three hours later."

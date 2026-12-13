@@ -1,0 +1,17 @@
+id: e_slime_A
+aliases: [e_slime_B, e_slime_C]
+chapter: enemies
+order: 10
+group: Regular enemies
+title: Slime
+image: pdf:p153_1
+blocks:
+  - auto: enemy
+    of: [e_slime_A, e_slime_B, e_slime_C]
+  - heading: Status ailments
+    text: This enemy does not inflict any status ailment.
+  - heading: Notes
+    text: |
+      The best spells to use are Thunderbolt and Maelstorm. The dark-based spells don't deal
+      as much damage as those. There are also variant encounters where you fight up to 3 slimes
+      at the same time, but this changes nothing.

@@ -1,0 +1,17 @@
+id: e_icearmorglace
+chapter: enemies
+order: 880
+group: Bosses
+title: Glace (past self)
+image: char:icearmorglace
+blocks:
+  - auto: enemy
+    of: [e_icearmorglace]
+  - heading: When
+    text: |
+      This is not the living armor you fight: that is [[e_icearmor|Glace]]. This second Glace, with a human body, is
+      only used in the scenes of her past that [[e_ghost|Nel]] tells you about. The game gives it Ice, a plain attack and
+      Icecast (which can Frost you), but no battle against it is started in 0.77.5.
+  - heading: Status ailments
+    text: |
+      Icecast can freeze you (Frost).

@@ -1,0 +1,23 @@
+# Lighthouse - new section for 0.77.
+id: l_lighthouse
+chapter: places
+order: 195
+title: Lighthouse
+image: map:l_lighthouse
+aliases: [l_lighthouseviolet, l_lighthousevioletbed]
+blocks:
+  - text: |
+      A lighthouse on the peninsula, open from 06:30 to 00:00. Galiene takes Faylen here after you "meet"
+      her in the [[l_forest|Deepwood forest]], and Edgar's meetings with everyone happen here.
+
+  - heading: How to unlock
+    text: |
+      After Galiene has taken Faylen there (Avalloc asks you to talk to Captain Edgar), go to the
+      [[l_guild|guild HQ]] with no one in your party, tell Bert you want to talk to the captain, and choose
+      **Magistrate Avalloc has asked me to talk to him**. Edgar invites you to the lighthouse and it opens.
+      At this meeting you are made the ambassador to the elves (see [[l_eleth]]).
+
+  - heading: Events
+    list:
+      - "Late in [[e_slimegirl|Violet]]'s story Violet gets a lighthouse of her own ([[l_mystictower]]), and
+        the day after she redecorates it; Violet's Lighthouse becomes her home."

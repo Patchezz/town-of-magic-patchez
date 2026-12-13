@@ -1,0 +1,42 @@
+# Fullblossom Woods - second exploration zone (PDF p42).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_blossomwoods
+chapter: locations
+order: 20
+title: Fullblossom woods
+image: pdf:p042_1
+blocks:
+  - heading: How to unlock
+    text: |
+      Just continue with the story. After beating the slime boss in the [[l_forest|Deepwood forest]]
+      (Evie finds a path to the north), you will be able to traverse here. The [[l_cave|Dimore Cave]]
+      opens at the same time.
+
+      The first time you explore here you will get a message telling you about status ailments: in
+      here the enemies will inflict you with poison, so it is a good idea to prepare
+      [[i_antipoison_potion_1|Anti-Poison potions]] before exploring. The recipe is sold at the
+      [[l_alchemyshop|Alchemy and Technique Shop]], and the [[i_lightbloom|Light Bloom]] you need for
+      it drops right here.
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      [[e_hornet_A|Giant Hornet]], level 7 in the morning up to level 11 in the early hours before dawn
+      (enemies everywhere get a little stronger as the day goes on: +1 in the afternoon, +2 in the
+      evening, +3 after midnight and +4 between 04:00 and 06:00).
+
+  - heading: Events
+    list:
+      - "After you get the quest from the toymaker ([[e_toymaker|Phineas Pholly]]) at the
+        [[l_toystore|Magical Toy Wonderland]] to collect fairy dust, while exploring **alone** you will
+        find a fairy (cutscene). You need to repeat this 3 times and you will find the
+        [[l_fairytree|Fairy Tree]]. In this new location you have to give the fairy
+        ([[e_fairy|Lily]]) a [[i_plumberry|Plumberry]] and she will give you the
+        [[i_fairydust|Fairy dust]]."
+      - text: "When [[e_morden|Morden]] shows you the Fusemaster in [[l_lab|Morden's Lab]], the next
+          treasure chest you find here is guaranteed to hold a [[i_gold_nugget|Gold nugget]] (as long as
+          there are any left to find)."
+        since: "0.77"

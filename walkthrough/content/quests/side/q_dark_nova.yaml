@@ -1,0 +1,89 @@
+# Get the Dark Nova spellbook. Shadow's PDF p91-92, checked against 0.77.5
+# (renpy_events_miriam.rpy, renpy_events_mindflayer.rpy, renpy_battle.rpy, scheduler.rpy).
+id: q_dark_nova
+chapter: quests
+order: 50
+title: Get the Darknova spellbook
+blocks:
+  - text: |
+      Here are the quests that get you a special item or spell. Some of them need you to advance
+      in a relationship or in the story before they become available. If an item is obtained
+      because a relationship milestone or event was reached, it is not listed here.
+
+  - heading: Introduction
+    text: |
+      For this spell you will be seeing a mercenary/hunter, [[e_miriam|Miriam]], while exploring the
+      [[l_waterway|Fairlily Lake]]. You will fight different bosses and need to have advanced in your
+      relationships with [[e_ghost|Nel]] and [[e_faylen|Faylen]]. The reward is the
+      [[i_spellbook_darknova|Book of Darknova]], a Dark spell that hits all enemies.
+
+  - heading: Prerequisites
+    since: "0.77"
+    list:
+      - You have reached the [[l_waterway|Fairlily Lake]] in the story and seen [[e_liam|Liam]] meet Graham
+        at the waterfall (the same events that lead you to the Dirn Kibhar entrance).
+      - For step 3, [[e_selena|Selena]]'s storyline must be at the point where you have **found her spirit
+        in the dream world** with the [[i_succubus_ring|Succubus Ring]], but not yet rescued her (see
+        [[e_selena]]). In 0.67 this step asked for the dwarf crest from the masquerade; in 0.77.5 it's
+        Selena's story that unlocks it. You can't rescue Selena before the warden has been unmasked
+        (step 5), so there's no risk of missing it.
+      - For step 5, [[e_ghost|Nel]] must be able to possess [[e_faylen|Faylen]] and Faylen's storyline must
+        have reached the point where her body prefers Nel (around Faylen's relationship level 1). Getting
+        there needs Nel's relationship at level 10 or more.
+
+  - heading: Steps
+    steps:
+      - text: "First, when exploring the [[l_waterway|Fairlily Lake]] after the events that lead you to the
+          Dirn Kibhar entrance, win 3 battles there. Exploring again you will hear fighting and get to a
+          new location, the [[l_waterwayruins|Fairlily Ruins]], meeting the mercenary/hunter
+          [[e_miriam|Miriam]]. Agree to help her and you will fight a queen bee, [[e_bellona|Bellona]]
+          (level 75, Miriam fights with you)."
+        since: "0.77"
+      - text: "Let at least a day pass (sleep). When Selena's story is at the dream-world point (see the
+          prerequisites), go to the [[l_mistymarsh|Misty Marsh]] for a new event where you will meet
+          Miriam again. Agree to help and you will fight some of the monsters there, the
+          [[e_cyclopus_A|Cyclopes]] (level 70–75), twice. After that you will find a new variant, a white
+          one (level 80, or your level if you are higher). It's recommended that for this fight you
+          upgrade the arcane ring to the [[i_solarite_arcane_ring|Solarite arcane ring]], are as high level
+          as you can be, and have [[e_slimegirl|Violet]] as a full body suit for the chance of a second
+          attack. The cyclopes are weak to Light."
+        since: "0.77"
+      - After the fight you will arrive at the [[l_prison|Darkgate Prison]], where you will meet the
+        warden. He tells you to get out of his property.
+      - text: "Now go back to the Darkgate Prison **in [[e_faylen|Faylen]]'s body** (possess her) while the
+          warden is there. Use Faylen's **Staff of Reveal** skill on him to reveal his true form, and a new
+          fight starts against the [[e_mindflayer|Mindflayer]]. You can't escape this fight. He is at least
+          level 12 and otherwise as strong as Faylen's level, so it's recommended that you level Faylen up
+          and have some health potions in hand. He is weak to Light (holy) attacks. If he turns invisible,
+          use the Staff of Reveal skill on him again. Once you defeat him you find the
+          [[i_mindflayer_ring|Mindflayer Ring]] on the warden's desk. The barkeeper will hint at Faylen's
+          staff once this step is available."
+        since: "0.77"
+      - text: "Now go back to Celica's body, equip the Mindflayer Ring and go explore the
+          [[l_mistymarsh|Misty Marsh]] **as Celica herself** (not possessed). During a fight with cyclopes,
+          one of them may turn into the white variant. Higher luck makes it happen sooner. While you wear
+          the ring, enemies can't turn invisible."
+        since: "0.77"
+      - "Eliminate the other enemies, but let the white one grab you by the head and take over your mind.
+        Unlike with the relationship character fights you can't give up, so it will take a while."
+      - text: "**Note:** before going to explore the Misty Marsh, make sure you have bought the
+          [[i_mind_cookie|Mind Cookie]], made [[i_antisleep_potion_1|anti-sleep]] and
+          [[i_anticonfusion_potion_1|anti-confusion]] potions, and learned the **Potion Time Plus** and
+          **Free Soul** skills. Just in case, make health and magic potions too. If you are using Violet,
+          switch to an outfit whose effects help you in the fight. The [[i_steampunktop|steampunk outfit]]
+          is a nice option because of its HP regeneration."
+        since: "0.77"
+      - "Now the enemy will take you to the Mindflayer. For this fight you will be naked, but the effects
+        of the clothes you selected will remain. Break free and use the potions to gain resistance. This
+        is a hard fight but with this you should be okay. Make sure to defeat the white cyclops first.
+        When you are done the enemy will once again run away, but you will obtain the
+        [[i_spellbook_darknova|Book of Darknova]]."
+
+  - heading: Rewards
+    items:
+      - {item: i_mindflayer_ring, text: "Enemies can't turn invisible while you wear it, and white cyclopes can appear in the Misty Marsh."}
+      - {item: i_spellbook_darknova, text: "Dark spell, power 25, 92 MP, hits all enemies. Only given the first time you beat the Mindflayer."}
+  - note: |
+      You can trigger the white cyclops and the Mindflayer again by wearing the ring, but the spellbook
+      is only given once.
+    since: "0.77"

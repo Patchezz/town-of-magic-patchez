@@ -1,0 +1,23 @@
+id: e_voidgazer_A
+chapter: enemies
+order: 240
+group: Regular enemies
+title: Voidgazer
+image: char:voidgazer
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_voidgazer_A]
+  - heading: Location
+    text: |
+      [[l_scarletmaw|Scarlet Maw]] in the Netherworld, sometimes together with the Lust
+      [[e_skullimpwrath_A|Skull Imp]]. It matches your level until you are above level 90, then it is
+      level 90 to 94.
+  - heading: Status ailments
+    text: |
+      Its Hypnosis Stare hypnotizes you. While you are hypnotized it can command you, and you can't
+      use the Celestian Form.
+  - heading: Notes
+    text: |
+      Hypnosis can be cleansed ([[i_spellbook_cleanse|Cleanse]]). Celica in Celestian Form is immune
+      to it, so transform before it stares at you if you can. Light deals ×2.5 damage.

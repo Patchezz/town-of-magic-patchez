@@ -1,0 +1,94 @@
+# Main story part 6. From shadow's "Get the Celestian Form" quest (p93-95) and p58, checked against
+# 0.77.5: renpy_events_avalloc.rpy (hot springs), renpy_events_dwarfwatch.rpy, renpy_events_dwarfking.rpy,
+# renpy_events_liontemple.rpy, renpy_events_kitsune.rpy, renpy_events_edgar.rpy
+# (events_edgars_plan_for_the_demon_king, edgar_talk), renpy_events_fairy.rpy, renpy_events_onsen.rpy,
+# renpy_events_ghost.rpy (Nel at the hot springs), renpy_events_celica.rpy (Celestian bar), scheduler.rpy.
+id: q_main_6
+chapter: quests
+order: 7
+title: "Main story 6: The hot springs and the Celestian awakening"
+subtitle: (the Lion's Temple, Snowy Haven, Kimiko, the fairy village and the Celestian form)
+image: char:kitsune
+blocks:
+  - text: |
+      Avalloc and his colleague Roderick think Celica can awaken her true Celestian form at the
+      Snowy Haven hot springs, north of Dirn Kibhar. Getting there takes you to the dwarf king and
+      the Lion's Temple; at the hot springs you must first help the proprietor,
+      [[e_kitsune|Kimiko]], with the help of the fairies. Meanwhile Captain Edgar gives you your real
+      mission against the Demon King. The old guide called this quest "Get the Celestian Form".
+
+  - heading: Steps
+    steps:
+      - "Once the [[l_dwarfcitycenter|Dirn Kibhar Center]] is open and you have been to the two
+        masquerades of part 5, go to the [[l_mystictower|Mystic Tower]]. A cutscene plays where they
+        talk about the springs of transformation and tell you of the Snowy Haven hot springs. The new
+        location, the [[l_dwarfcitysnowdoor|Dirn Kibhar Northern Gate]], is unlocked."
+      - text: Go to the Northern Gate. The [[e_dwarfwatch|Dwarf Watch]] explains the gate is frozen,
+          and sends you to the king. The [[l_dwarfthroneroom|Dirn Kibhar Throne Room]] is unlocked.
+        since: "0.77"
+      - "Go to the throne room. [[e_dwarfking|King Therbin]] and
+        [[e_dwarfqueen|Queen Brynja]] tell you that the gate mechanism needs an
+        [[i_inferno_globe|Inferno Globe]], and that there may be one at the
+        [[l_liontemple|Lion's Temple]] in Furnace Fields, which is unlocked."
+      - "Go to the Lion's Temple and fight the fire golem (a prompt lets you prepare first). It is level
+        60, or your level if you are higher. After the fight Captain Edgar and Avalloc show up and Edgar
+        learns that you are a Celestian. You get the Inferno Globe."
+      - text: Go back to the Northern Gate and talk to the Dwarf Watch. The globe unfreezes the gate and
+          it opens. The snowy valley is unlocked, with the [[l_onsenentrance|Snowy Haven Hot Springs]],
+          the [[l_icecavedoor|Glacial Grotto Entrance]] and the [[l_snowvillagecenter|Snowrock Village
+          Center]].
+        since: "0.77"
+      - Go to the hot springs. Kimiko, who wears a mask, keeps making excuses and does not allow you
+        in.
+      - "Go to the Red Phoenix guild. You see a cutscene where Celica wants to fight the Demon King and
+        [[e_edgar|Edgar]] gives you a mission: find concrete evidence of the Demon King's identity, find
+        the secret of his immortality, and unlock your Celestian powers. The journal now lists these
+        main quests."
+      - text: "Return to the hot springs and talk to Kimiko. She tells you that she was pranked by some
+          fairies and you agree to help. This only works when **two side conditions** are met:
+          [[e_ghost|Nel]]'s relationship has reached level 5 (the step where you ask her \"Can you take
+          over?\" at 5.9, see [[e_ghost]]), and you have been back to the [[l_fairytree|Fairy Tree]]
+          after the Fairy Dust quest of part 1 (an event there lets you rest at the tree)."
+        since: "0.77"
+      - "Now you need to meet the fairy that gave you the Fairy Dust: go to the Fairy Tree. A new
+        cutscene plays, the fairy introduces herself as [[e_fairy|Lily]] and tells you to go to the fairy
+        village, through the [[l_willowforest|Willow Forest]], which is unlocked. Lily joins your party."
+      - text: "With Lily in your party, explore the Willow Forest (enemies level 75–79, the strongest of
+          the region, so don't go under-leveled). After winning 3 battles you reach the fairy village,
+          [[l_fairyvillage|Glimmerleaf Glade]]. If Lily left your party, recruit her again at the Fairy
+          Tree."
+        since: "0.77"
+      - "Go to the hot springs. Just entering, you see a cutscene where the fairy [[e_pixella|Pixella]]
+        removes the curse from Kimiko. Now talk to Kimiko and select \"Hot springs…\": she gives you a
+        tour, and a \"sub-map\" with all the facilities of the hot springs replaces the world map."
+      - "The routine is: shower, go to the hot spring (bath), meditate, have dinner and sleep. You can
+        only meditate between 8:00 and 19:55, and only after you have washed and bathed that day. The
+        first time, after showering and entering the hot springs, go and see Kimiko so she teaches you
+        how to meditate. Every time you meditate your lewdness bar decreases."
+      - text: "Rinse and repeat. After you have meditated more than 3 times there is an event in the
+          guest room, and after more than 6 times (with Nel's relationship at level 5 or more) Nel learns
+          that you are a Celestian."
+        since: "0.77"
+      - "Keep meditating alone. At some point Nel appears during the meditation: don't interrupt her when
+        she is teasing you. She starts unlocking the form, and a new spell, **Celestian form**, is
+        displayed in the spells section with a bar under it. Fill that bar with more meditations. If
+        Nel can take over your body (her relationship, see [[e_ghost]]), meditating while she is in
+        control fills it much faster (about 3 sessions); meditating alone also works, but takes about 10
+        sessions."
+      - text: When the bar is full, Celica awakens her Celestian form and becomes a Celestian. This is
+          **required** for part 7. You can report it to Captain Edgar in his office (ask Bert to see the
+          captain with "I have information regarding the Demon King…", then "Awakening Celestian
+          powers…").
+        since: "0.77"
+      - text: Go on to [[q_main_7|part 7]]. Part 7 starts before you finish the Celestian form (Bert's
+          request only needs Edgar's mission), but you need the form by the middle of it.
+        since: "0.77"
+
+  - heading: Notes
+    list:
+      - text: Later, a second Inferno Globe can appear at the Lion's Temple for the Glacial Grotto; that
+          belongs to [[e_icearmor|Glace]]'s story, not the main story.
+        since: "0.77"
+      - text: "Shadow's note still holds: the Willow Forest has some of the strongest enemies so far, and
+          it's a good idea to be level 80 or more before the Inferno Archway of part 7."
+        since: "0.77"

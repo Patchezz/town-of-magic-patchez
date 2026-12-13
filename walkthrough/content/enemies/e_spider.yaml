@@ -1,0 +1,18 @@
+id: e_spider_A
+chapter: enemies
+order: 70
+group: Regular enemies
+title: Giant Spider
+image: pdf:p159_1
+blocks:
+  - auto: enemy
+    of: [e_spider_A]
+  - heading: Status ailments
+    since: "0.77"
+    text: It can throw its web at you, leaving you Bound (unable to act until you break free).
+  - heading: Notes
+    since: "0.77"
+    text: |
+      The spider has no element, but it has a hidden weakness to Fire:
+      [[i_spellbook_fireball|Fireball]], [[i_spellbook_meteor|Meteor Shower]] and Fire Vortex deal
+      ×1.5 damage. It is not strong against any kind of element.

@@ -1,0 +1,34 @@
+# Greenthorn Fields - new since the 0.67 guide, Dark World zone of the Pride Demon.
+id: l_greenthornfields
+chapter: locations
+order: 230
+title: Greenthorn Fields
+image: map:l_greenthornfields
+since: "0.77"
+blocks:
+  - heading: How to unlock
+    text: |
+      Once [[e_lilith|Lilith]] has entered your world (after the Lust Demon, see
+      [[l_scarletmaw|Scarlet Maw]]), [[e_lucina|Lucina]] can teleport you here from
+      [[l_lucinashop|her shop]], together with the [[l_goldveinwastes|Goldvein Wastes]] and the [[l_bonebattlefield|Bone Battlefield]]. The first trip costs 50
+      [[i_soul_gem|Crystalized Soul Gems]], later trips 5. Allies can't come along. Use the
+      [[i_warpvial|Warp Vial]] to get back to Lucina's hut.
+
+  - heading: Drop list
+    items:
+      - item: i_soul_gem
+        text: "the chests here only contain soul gems."
+
+  - heading: Enemies
+    text: |
+      [[e_grimmerock_A|Grimmerocks]]. Below level 90 they have your level; from level 90 on they are level 90–94.
+      While you are looking for the Tower of Pride key, [[e_skullimppride_A|Skull Imps]] also show up (about one
+      fight in four alone, one in four together with a Grimmerock).
+
+  - heading: Events
+    list:
+      - "**Tower of Pride:** after you win 3 battles here, Celica finds the door of the Tower of Pride
+        and a Skull Imp runs off with the key. From now on Skull Imps appear in the fights here; defeat one
+        to get the [[i_demonpridekey|Tower of Pride Key]]."
+      - "Use the key at the tower door and go inside: you face the Pride Demon (level 93) and get the
+        [[i_soulshardpride|Sovereign Soul Shard: Pride]]."

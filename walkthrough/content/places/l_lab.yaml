@@ -1,0 +1,35 @@
+# Morden's Lab - text from shadow's 0.67 guide (p74-77), checked against 0.77.5.
+id: l_lab
+chapter: places
+order: 100
+title: Morden Lab
+image: pdf:p074_1
+blocks:
+  - text: |
+      This location is unlocked after you meet Morden in the [[l_plaza|plaza]] (after beating the slime boss,
+      and with some Allure, e.g. the allure pendant equipped). It is next to the
+      [[l_magicshop|Spells and Magic Shop]] and is open from 06:30 to 00:00. On your first visit Morden gives
+      you the [[i_stoneslab|Stone Slab]].
+
+      In the game you will upgrade your items here with the Fusemaster. The upgrades are available after
+      you get your first items to fuse.
+
+      - You can't upgrade equipment whose skill you have not mastered yet.
+      - For the items with stat modifiers the upgrades in the stats will be 10, 15 and 20.
+      - Fused items are consumed and the process can't be undone.
+
+  - heading: Events
+    list:
+      - text: "Any day after meeting Morden, once you have been to the [[l_blossomwoods|Fullblossom woods]]
+          and to the lab, Morden shows you the Fusemaster. From then on you can fuse items here."
+        since: "0.77"
+      - text: "After you have met the thieves at the [[l_eastgate|Main Eastern Gate]], visiting the lab
+          triggers the event where the thieves strike Morden's lab. This is needed for Count Gergant's
+          invitation (see [[l_guild]])."
+        since: "0.77"
+      - text: "You can ask Morden for hints on how to use the Fusemaster."
+        since: "0.77"
+
+  - heading: Fusions
+    since: "0.77"
+    auto: fusions

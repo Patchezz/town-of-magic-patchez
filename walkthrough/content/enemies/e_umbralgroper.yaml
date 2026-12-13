@@ -1,0 +1,19 @@
+id: e_umbralgroper_A
+chapter: enemies
+order: 280
+group: Regular enemies
+title: Umbral Groper
+image: char:umbralgroper
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_umbralgroper_A]
+  - heading: Location
+    text: |
+      [[l_duskfallruins|Duskfall Ruins]] in the Netherworld, sometimes together with the Envy
+      [[e_skullimpwrath_A|Skull Imp]]. It matches your level until you are above level 90, then it is
+      level 90 to 94.
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: It is a strong grabber. Light deals ×2.5 damage.

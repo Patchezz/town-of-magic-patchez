@@ -1,0 +1,32 @@
+# Spider Cave (PDF p47).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_spidercave
+chapter: locations
+order: 70
+title: Spider Cave
+image: pdf:p047_1
+blocks:
+  - heading: How to unlock
+    text: |
+      After the event where [[e_liam|Liam]] is introduced at the guild, talk with [[e_bert|Bert]] and ask
+      "Are there any new assignments?". He tells you about a cave filled with spiders in the north of the
+      Dred Valley, and this location will become available. There is no level requirement in 0.77.5, but
+      the spiders are level 30 and up.
+    since: "0.77"
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      [[e_spider_A|Giant Spider]], level 30 in the morning up to 34 before dawn.
+
+  - heading: Events
+    since: "0.77"
+    list:
+      - There are no story events here. You need this cave unlocked (together with the
+        [[l_magmamounds|Magma Mounds]] and the [[l_keep|Forsaken Keep]]) before Liam's story can continue
+        to the [[l_sands|Scorching Sands]].
+      - With any Treasure Finder equipped, the next treasure chest after your 7th win here is guaranteed
+        to be an [[i_enchantedthread|Enchanted Thread]], and the one after your 14th win the second one.

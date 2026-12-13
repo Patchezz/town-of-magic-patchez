@@ -1,0 +1,42 @@
+# Scorching Sands (PDF p49).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_sands
+chapter: locations
+order: 90
+title: Scorching Sands
+image: pdf:p049_1
+blocks:
+  - heading: How to unlock
+    text: |
+      Once you have met [[e_liam|Liam]] and seen him become a hero in the [[l_tavern|Tavern]], you need
+      to have unlocked the [[l_magmamounds|Magma Mounds]], the [[l_spidercave|Spider Cave]] and the
+      [[l_keep|Forsaken Keep]]. Then go alone to the [[l_inn|Inn]] between 07:00 and midnight: Liam meets
+      [[e_avalloc|Avalloc]], and Liam heads off to the desert. The Scorching Sands are added to the map,
+      and you must follow him here.
+
+      Note: in this event you will go to the [[l_mystictower|Mystic Tower]], so that location will also
+      become available.
+    since: "0.77"
+
+  - heading: Drop list
+    auto: drops
+
+  - note: |
+      The [[i_turquoisestone|Turquoise stone]] is a wallet stone. You always get the first wallet stone you
+      have never owned: if you already had the Turquoise stone (for example you bought it), you will get
+      the [[i_rubystone|Ruby stone]] instead, and the [[i_topazstone|Topaz stone]] if you also had the
+      Ruby (for example from [[l_waterfall|Emerline Falls]]). Once you have won 3 battles here, the next
+      treasure chest is guaranteed to be this stone.
+    since: "0.77"
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      [[e_lamia_A|Lamia]], level 40 in the morning up to 44 before dawn.
+
+  - heading: Events
+    list:
+      - text: "After you have won **5 battles** here, exploring will catch up with Liam, who stumbled into
+          the [[l_desertruins|Sundry Celestian Ruins]] and is attempting to unleash his sword's full power.
+          The ruins are added to the map."
+        since: "0.77"

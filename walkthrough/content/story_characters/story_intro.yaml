@@ -1,0 +1,15 @@
+# Intro of the "Story / side characters" chapter (shadow's p150, updated for 0.77.5).
+id: story_characters_intro
+chapter: story_characters
+order: 10
+title: Story / side characters
+blocks:
+  - text: |
+      Here are listed the characters whose relationship increases as you progress the story, or
+      that, as of right now, don't have enough events, perks, fights and so on to get their own
+      section in the relationship chapter.
+
+      Since the 0.67 guide some of them have grown a full storyline: [[e_vivi|Vivi]] now has her
+      own relationship section. The rest of this chapter is a short "who's who" of the recurring
+      characters you will meet: where to find them and what they do for you.
+    since: "0.77"

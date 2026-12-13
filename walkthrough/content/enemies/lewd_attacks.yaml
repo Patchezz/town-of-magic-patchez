@@ -1,0 +1,32 @@
+# How lewd attacks work. Facts from attribute.rpy (attribute_get, attribute_set, attribute_mod),
+# renpy_battle.rpy (arousal increase, break-free odds, lust lock) and pass_time.rpy; see docs/RESEARCH.md.
+id: lewd_attacks
+chapter: enemies
+order: 2
+title: How lewd attacks work
+since: "0.77"
+blocks:
+  - text: |
+      Enemies marked **lewd attack** in the tables below do not hurt Celica. They fill her **Lust**
+      bar (the pink bar next to health and magic). A lewd hit adds about 7 to 35 percent of the bar,
+      most often 15 to 30, so a few hits fill it. Some lewd attacks also take clothing off or
+      grab and hold her; a grab stays until you break free.
+  - heading: What a full Lust bar does
+    list:
+      - "**Willpower drops.** Every point of Lust takes Willpower away, up to 40 percent of it at a full bar. Willpower decides how well you break free from a grab or a binding spell, how well you resist mind control, and how easily you run from a fight."
+      - "**Climax.** When the bar is full Celica climaxes. In a fight she gets the Climax status: Willpower counts as 0, Lust cannot rise while it lasts, and an enemy that is climaxing itself lets go of her. When it wears off, Lust drops to about a fifth of the bar and is locked for a few turns (one turn per climax so far in that fight)."
+      - "**Lewdness goes up.** Each climax adds 1 to **Lewdness**, a slow stat that almost never drops. It makes Lust fade faster over time, and some scenes need it (the toy scenes with [[e_ghost|Nel]] and [[e_faylen|Faylen]] need 30)."
+      - "**It does not end the fight.** A climax alone is not a defeat. You lose when your health runs out (the game offers to reload), or in a few scripted fights where you gave in while climaxing (for example against [[e_mirania|Mirania]]) and the enemy gets her scene. Some enemies, such as the Shades, possess Celica when she is held with a full bar and no Willpower."
+  - heading: Does it matter for progression?
+    text: |
+      Only a little. Lewd attacks never lock a story event or an achievement. The first one earns
+      [[achievement_list|Mating Season]], and Lewdness from climaxes is what the 30-point scenes ask for,
+      so you cannot avoid them completely if you want those. Everything else is about how comfortable
+      the fights are.
+  - heading: How to resist or avoid it
+    list:
+      - "Raise **Willpower** with equipment (the tailor's boots, rings and similar pieces list it) and with the *Willpower +5/10/15/20* enchantments; the *Free Soul* enchantment makes breaking free much more likely."
+      - "Kill or disable lewd enemies first, or use the *Climax Cut* enchantment (the Climax status wears off twice as fast) and *Climax Health* (a climax heals a quarter of your health)."
+      - "Drink a [[i_sedative_potion_1|Sedative Potion]] to take Lust away; a [[i_lust_potion_1|Lust Potion]] does the opposite."
+      - "Lust fades by itself: 5 per turn in a fight and 20 per time step outside, less the higher Lewdness is. The cursed *Lust Plus* item doubles every hit, so avoid it if you want to resist."
+      - "Some lewd attacks are chosen more often the higher your Allure is; that is the price of the Allure clothes."

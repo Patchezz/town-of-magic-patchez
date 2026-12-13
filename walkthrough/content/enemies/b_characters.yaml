@@ -1,0 +1,53 @@
+id: boss_characters
+chapter: enemies
+order: 700
+group: Bosses
+title: Fighting the characters
+since: "0.77"
+blocks:
+  - text: |
+      Several relationship and story characters fight you during their storylines, and some of them
+      can be challenged again later by talking to them ("Fight her"). How these fights fit into
+      their stories is explained in their own sections; here is what matters in battle.
+
+  - heading: Demoness
+    text: |
+      First at the [[l_keep|Forsaken Keep]] after Liam has become a hero, later in her chamber and
+      when you challenge her. At least level 40; cursed items are switched off. She is Dark, so Light
+      deals ×2.5. When she holds Celica with full arousal and no Willpower left, she can mesmerize
+      her. Your first win gives you the [[i_spellbook_darkbomb]]. See [[e_demoness]].
+  - auto: enemy
+    of: [e_demoness]
+
+  - heading: Elith
+    text: |
+      First in the [[l_watertunnel|Water Tunnel]] (level 60, or your level if higher), later when you
+      challenge her. She is Dark and immune to sleep. Her Sleeprings put you to sleep, her tentacles
+      leave you Bound, her tentacle attack hits the whole party, and while she holds Celica she drains
+      MP and lowers Willpower. The first time you beat her you get [[i_cephrinaeye]]. See [[e_elith]].
+  - auto: enemy
+    of: [e_elith]
+
+  - heading: Capt. Ceres
+    text: |
+      Level 45, or your level if higher; cursed items are switched off. She is an Ice spirit, immune
+      to Frost, and regenerates Health every turn. Spirit Bound takes control of your body, and she
+      summons Phantom Swords (Ice, with a hidden weakness to Electric and immune to most status
+      ailments) whose sword attacks can hit everyone. Fire ([[i_spellbook_fireball|Fireball]],
+      [[i_spellbook_meteor|Meteor Shower]]) works on both her and the swords, Thunderbolt on the
+      swords. Your first win gives an [[i_iceflake]]. See [[e_pirate]].
+  - auto: enemy
+    of: [e_pirate]
+
+  - heading: Noctriel
+    text: |
+      She fights at her maximum level, regenerates a lot of Health and MP every turn, and summons
+      [[e_noxtar_A|Noxtars]] that she can command. She is Dark, so Light deals ×2.5. See
+      [[e_noctriel]].
+  - auto: enemy
+    of: [e_noctriel]
+
+  - heading: Mirania and the Shades
+    text: |
+      They have entries of their own: [[e_mirania|Mirania]], [[e_shadeorchid|Orchid]],
+      [[e_shadeamber|Amber]] and [[e_shadejade|Jade]].

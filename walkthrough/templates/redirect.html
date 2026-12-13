@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · {{ book.title }}</title>
+<meta http-equiv="refresh" content="0; url=index.html#{{ target }}">
+<link rel="canonical" href="index.html#{{ target }}">
+<script>location.replace("index.html" + (location.hash.length > 1 ? location.hash : "#{{ target }}"));</script>
+</head>
+<body>
+<p>The guide is now one page. Go to <a href="index.html#{{ target }}">{{ title }}</a>.</p>
+</body>
+</html>

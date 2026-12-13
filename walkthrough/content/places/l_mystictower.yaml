@@ -1,0 +1,22 @@
+# Mystic Tower - new section for 0.77.
+id: l_mystictower
+chapter: places
+order: 185
+title: Mystic Tower
+image: map:l_mystictower
+blocks:
+  - text: |
+      Avalloc's tower in the Northern District, open from 06:30 to 00:00. It opens when Liam meets Avalloc
+      (upstairs at the [[l_inn|Inn]], after Liam has become a hero and once the Magma Mounds, the Forsaken
+      Keep and the Spider Cave are open). Many main story events with Avalloc happen here.
+
+  - heading: Events
+    list:
+      - "After the Elf King's visit to the guild, Avalloc has a gift for you: come here and he gives you the light spellbook."
+      - "After Faylen has told you to visit Asayuh and the Order of Mages has visited the guild, Avalloc
+        learns that Celica is a Celestian."
+      - "Once [[l_dwarfcitycenter|Dirn Kibhar]] is open, and after the first masquerade with Edgar and
+        meeting the masked dwarf, Avalloc suggests the hot springs: the Northern Gate of Dirn Kibhar
+        opens (see [[l_onsenentrance]])."
+      - "In [[e_slimegirl|Violet]]'s story (bar full at 8.9, after Fargrim asks for a new hideout, wearing
+        Violet) Violet gets a lighthouse here."

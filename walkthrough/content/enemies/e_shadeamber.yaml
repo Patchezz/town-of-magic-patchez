@@ -1,0 +1,22 @@
+id: e_shadeamber
+chapter: enemies
+order: 810
+group: Bosses
+title: Shade (Amber)
+image: char:shadeamber
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_shadeamber]
+  - heading: When
+    text: |
+      At the [[l_forsakenbridge|Forsaken Bridge]] in the Dark World, after you have beaten the
+      [[e_demongluttony|Gluttony Demon]]: you fight one of the three Shades (later you can challenge them). Level 90, or
+      your level if higher. See [[q_shade]] for their story.
+  - heading: Status ailments
+    text: |
+      Nothing. When a Shade holds Celica with full arousal and no Willpower left, she possesses her.
+  - heading: Notes
+    text: |
+      Amber is Fire. Shades regenerate a lot of Health every turn, so use their counter element (Water).
+      Her Stripstrike and the undress attacks take Celica's clothes off, and Grasp, Dildo Sword and the rest are lewd.

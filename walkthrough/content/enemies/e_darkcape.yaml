@@ -1,0 +1,21 @@
+id: e_darkcape_A
+chapter: enemies
+order: 220
+group: Regular enemies
+title: Dark Cape
+image: char:darkcape
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_darkcape_A]
+  - heading: Location
+    text: |
+      [[l_toxicbrink|Toxic Brink]] in the Netherworld, sometimes together with the Wrath
+      [[e_skullimpwrath_A|Skull Imp]]. It matches your level until you are above level 85, then it is
+      level 85 to 89.
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      It casts Thunderbolt and Darkbomb and is a strong grabber. Light is by far the best element
+      against it (×2.5); [[i_spellbook_rocksmash|Rocksmash]] is the best of the base elements.

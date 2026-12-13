@@ -1,0 +1,42 @@
+# Asayuh, the desert town - new section for 0.77.
+id: l_deserttowncenter
+chapter: places
+order: 230
+title: Asayuh (the desert town)
+image: map:l_deserttowncenter
+aliases: [l_deserttowngate, l_deserttownpalace, l_deserttownport, l_deserttownhideout, l_saffronveil,
+  l_saffronveil_lounge, l_saffronveil_dancefloor, l_desertruins]
+blocks:
+  - text: |
+      Asayuh is the town in the desert, next to the [[l_sands|Scorching Sands]]. It has a main gate, a
+      central plaza, the palace, a port, the Saffron Veil club and, hidden away, the Mirage Marauders'
+      hideout.
+
+  - heading: How to unlock
+    list:
+      - "Explore the Scorching Sands after Liam has met Avalloc; after 5 won battles there you find Liam at
+        the [[l_desertruins|Sundry Celestian Ruins]]."
+      - "After your first visit to the [[l_eleth|elves' enclave]], Faylen tells you to visit Asayuh in the
+        Eleth House. This opens **Asayuh Main Gate**. Going there, the guard Zaid stops you and won't let
+        you in."
+      - "Once Zaid has stopped you (and the [[l_pyramid|Ancient Pyramid]] is open), go to the Sundry
+        Celestian Ruins: the thieves' leader reveals his identity, and the **Central Plaza**, the
+        **Palace** and the **Port** open."
+
+  - heading: Places and events
+    list:
+      - "**Asayuh Palace** (open 06:30 to 00:00): Prince Rajoan can be found here. Talking to him about
+        the curse of the Phantom Pirate opens the port at night (see [[l_deserttowncave]]). Later in
+        Liam's story Joanna reveals the real sword here (after Nel teaches the pirate to remove a spirit,
+        you met Domenea at the masquerade, and Faylen is possessed by Cindy)."
+      - "**Asayuh Port**: between midnight and 03:30, after Joanna has told you about the phantom pirate,
+        you meet the pirate ghost that leads you to the [[l_deserttowncave|Blacksand cave]]."
+      - "**The Saffron Veil** (open 06:00 to 02:00): a club run by Samira. Its introduction plays in the
+        Central Plaza at least 3 days after the thieves' leader revealed his identity; the lounge and the
+        dance floor open during it. Layla is in the lounge from 18:00 to 04:00, Inara from 06:30 to 00:00."
+      - "**Mirage Marauders' Hideout**: in [[e_slimegirl|Violet]]'s story, when she wants to join the
+        thieves, ask Prince Rajoan about joining the Mirage Marauders (wearing Violet) and you meet Fargrim.
+        Violet's heist storyline (the [[l_auction|auction house]] heist, the
+        [[l_miragetempleentrance|Mirage Temple]]) continues from here."
+      - "**Sundry Celestian Ruins**: besides the events above, Silgri meets you here after you have
+        returned her book (see [[l_library]])."

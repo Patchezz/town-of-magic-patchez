@@ -1,0 +1,19 @@
+id: e_anubis_A
+chapter: enemies
+order: 120
+group: Regular enemies
+title: Anubis Warrior
+image: pdf:p164_1
+blocks:
+  - auto: enemy
+    of: [e_anubis_A]
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      This enemy can deal the normal elemental damages of fire, wind, water and rock (Fireball,
+      Tornado, Bubbleblast and Rocksmash).
+  - since: "0.77"
+    text: |
+      It has no element, but a hidden weakness to Dark, so [[i_spellbook_darkbomb|Darkbomb]] and
+      [[i_spellbook_darknova|Darknova]] deal ×1.5 damage. Its weapon throw hits your whole party.

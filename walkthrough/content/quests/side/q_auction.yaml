@@ -1,0 +1,61 @@
+# Giltlock's Auction House in the Noble's Quarter.
+# Written for 0.77.5 from renpy_events_auction.rpy, renpy_events_slimegirl.rpy (reconnaissance),
+# renpy_events_fargrim.rpy (the lockpick), actionbtn.rpy (bid buttons) and achievement.rpy.
+id: q_auction
+chapter: quests
+order: 57
+title: The auction
+subtitle: (Baron Everard)
+since: "0.77"
+blocks:
+  - text: |
+      Baron Everard Giltlock runs [[l_auction]] in the Noble's Quarter of Agranor. You can return
+      his stolen fork there for a reward you need in the [[q_fetch_quest|fetch quest]], and bid against
+      other collectors for the Mystic Fox Shrine talismans.
+
+  - heading: How to unlock
+    text: |
+      The auction house shows up on the map during [[e_slimegirl|Violet]]'s storyline with the Mirage
+      Marauders. When Fargrim takes you to scout the auction house before the heist, the Noble's
+      Quarter and [[l_auction]] are added to the map (see [[e_slimegirl]] for how to get there). It is
+      open from **10:00 to 00:00**. Baron Everard is always there. Talk to him for everything below.
+
+  - heading: Returning the Baron's fork
+    steps:
+      - "During the Mirage Temple part of the [[q_fetch_quest|fetch quest]], [[e_fargrim|Fargrim]] lends
+        you his \"special lockpick\" at the [[l_deserttownhideout|Mirage Marauders' Hideout]]. It's
+        [[i_forklockpick|a bent fork]] with the auction house's name engraved on the back."
+      - "Go to [[l_auction]] as Celica (not possessed) and talk to Baron Everard. Pick **Give him
+        Fargrim's Special Lockpick…**. While you carry it, the barkeeper's rumors mark the auction house on the map."
+      - "After some insults he rewards your \"honesty\" with a rock: the [[i_rockcandy|Unusual Rock]].
+        Keep it, it's the next item of the fetch quest (the baker in Dirn Kibhar wants it)."
+
+  - heading: Bidding
+    text: |
+      Once [[e_kitsune|Kimiko]] has shown you the Mystic Fox Shrine (see [[q_kitsune_shrine]]), the
+      Baron auctions talismans for it. A star on the map marks the auction house while there is
+      something left to sell. Talk to him and pick **Attend the Auction** (you need at least some coins
+      on you). The auction starts at 20:00, and you can't save during it.
+
+      * Each item starts at **50 coins**. You get bid buttons for +10%, +25%, +33% and +50% over the
+        current price, but only the ones you can pay for.
+      * The clock runs about 30 seconds. Every bid adds time, and the Baron calls "going once… going
+        twice…" near the end. Whoever holds the highest bid at the end wins. If nobody bids, the item
+        comes back on another day.
+      * Your rivals are the fisherman, the toymaker, the pawnshop keeper and a masked dwarf in a crimson
+        hat. Each bid they lose to pushes them closer to giving up. The masked dwarf bids rarely, but
+        when he does he jumps by a lot (+25% to +50%). Bidding again right after a rival bids, and
+        bidding big, makes them give up sooner. Higher luck makes the fisherman and the dwarf bid less.
+      * After each item you can keep bidding or leave. If you lose, just come back and try again. Items
+        you haven't won yet are offered again.
+
+  - heading: What is sold
+    items:
+      - {item: i_spirittalisman_inc, text: "One more amplifying talisman to use at the Mystic Fox Shrine. Sold 3 times in total."}
+      - {item: i_spirittalisman_dec, text: "One more sealing talisman to use at the Mystic Fox Shrine. Sold 3 times in total."}
+
+  - heading: Rewards
+    list:
+      - "[[i_rockcandy|Unusual Rock]] for returning the fork (needed for the [[q_fetch_quest|fetch quest]])."
+      - Up to 3 of each Mystic Fox Shrine talisman.
+      - Achievement *Auct-ion Time* for winning your first item.

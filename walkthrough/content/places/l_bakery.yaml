@@ -1,0 +1,23 @@
+# Sweetway Bakery - text from shadow's 0.67 guide (p87), checked against 0.77.5.
+id: l_bakery
+chapter: places
+order: 320
+title: Sweetway Bakery
+image: pdf:p087_1
+blocks:
+  - text: |
+      You need to explore the [[l_mine|Dirn Kibhar mine]] at least once; then in
+      [[l_dwarfcitycenter|Dirn Kibhar's center]] a new event will be waiting for you, where you will go to
+      this place. The items sold here remove curses or abnormal states from Celica. Open from 06:30 to
+      00:00.
+    since: "0.77"
+
+  - note: Unlike other stores, in here you can only have one of each item at a time. If you use (or sell)
+      one of them, you need to let a day pass (sleep) for it to become available again.
+
+  - heading: Item list
+    auto: shop
+    shop: bakery_shop
+    notes:
+      i_mind_cookie: "removes the Mind Takeover state (from the Mindflayer or from Cephrina)"
+      i_soul_cookie: "removes Glace's spirit takeover: it clears the progress bar for Glace to take over when you are wearing her"

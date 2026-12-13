@@ -1,0 +1,41 @@
+# Tavern - text from shadow's 0.67 guide (p67), checked against 0.77.5.
+id: l_tavern
+chapter: places
+order: 80
+title: Old harbor district – Tavern
+image: pdf:p067_1
+blocks:
+  - text: |
+      Now this is one of the most frequented places you will find yourself in. In here you can talk to the
+      barkeeper to get hints of events. Some events are random though, so you will need to visit the place
+      numerous times to trigger them. The barkeeper will also tell you the level milestone you need to
+      reach to trigger an event in the guild HQ. Open from 06:30 to 00:00.
+
+  - heading: Unlock conditions
+    text: |
+      Just explore and battle at least once in the [[l_forest|Deepwood forest]], then talk with Bert at the
+      [[l_guild|guild HQ]] and ask him what to do.
+
+  - heading: What you can do
+    list:
+      - "Get hints of events available to you (**Heard any good rumors lately?**). An exclamation mark
+        next to the option means he has something new. The hint also puts a marker on the map."
+      - text: "When there are no main events left in this version, the barkeeper tells you so, together
+          with how many hidden events you still haven't found."
+        since: "0.77"
+      - "Get food (**Today's special**, 15 coins): it fully replenishes your HP and MP."
+      - "Buy beer. This is later in the game and helps you raise [[e_bert|Bert]]'s relationship. You get
+        the first [[i_cupbeer|beer]] from Bert's first drink; after you return the
+        [[i_cupempty|empty cup]] here you can order another one. You must give the cup back before you
+        can buy the next beer."
+      - text: "Go upstairs to the [[l_inn|Inn]]. This option appears once the hero you released in the
+          [[l_ruins|Ancient Ruins]] (Liam) has become a hero here."
+        since: "0.77"
+
+  - heading: Events
+    list:
+      - text: "The day after meeting Liam at the guild, coming here shows Liam becoming a hero."
+        since: "0.77"
+      - text: "After Evie decides to hunt the demon, coming here she learns about the Dred Valley (part of
+          [[e_evie|Evie]]'s story)."
+        since: "0.77"

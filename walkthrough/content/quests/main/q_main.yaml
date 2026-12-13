@@ -1,0 +1,80 @@
+# Main story overview. New for this edition: the 0.67 PDF had the story steps spread over its
+# location pages (p40-90). Facts from scheduler.rpy, pass_time.rpy / pass_time_lists.rpy (when
+# story scenes may start) and renpy_events_barkeeper.rpy (rumors), game 0.77.5.
+id: q_main
+chapter: quests
+order: 1
+title: Main story walkthrough
+since: "0.77"
+image: chibi:celica
+blocks:
+  - text: |
+      The old guide described the story steps on the pages of the places where they happen. This
+      walkthrough puts them in order, from the moment Celica arrives in Agranor to the current end
+      of the main story in version 0.77.5. It is split into nine parts. Each part tells you where to
+      go, what level you need, who must (or must not) be with you and when you have to wait a day.
+
+      The main story is the guild's story: [[e_bert|Bert]], [[e_edgar|Captain Edgar]],
+      [[e_avalloc|Magistrate Avalloc]] and the hunt for the Demon King. Some steps need a side
+      character's story to be far enough along. These spots are pointed out, with a link to the
+      character's own walkthrough.
+
+  - heading: How story events work
+    list:
+      - Most story scenes "wait" at a place and start the next time you go there. If nothing happens,
+        check the conditions in the step again (level, time of day, a day passed, battles won).
+      - "Almost every story scene only starts when you are **alone** (nobody in your party), playing as
+        Celica in her own body, and not under a strange status (for example [[e_ghost|Nel]] in control
+        of your body). The exceptions are said in the steps: the trip to Dred Valley needs
+        [[e_evie|Evie]] in your party, the way to the fairy village needs [[e_fairy|Lily]], the
+        Inferno Archway needs [[e_bert|Bert]], and [[e_lilith|Lilith]] must be with you when she
+        crosses into Granoria."
+      - Most scenes in town only start in the daytime, between about 7:00 and 23:50.
+      - '"Let a day pass" means: sleep, or wait until the next day. Some steps need one or two full
+        days after the previous scene.'
+      - '"Win 3 battles at X" counts all the battles you have ever won at that place, so if you already
+        explored there a lot, the scene can start right away.'
+      - If you are stuck, go to the [[l_tavern|Tavern]] and ask the [[e_barkeeper|barkeeper]] for rumors.
+        His rumors are the developer's own hints, and the place they talk about gets a mark on the
+        world map.
+      - The Quests menu (added when Bert first talks to you) keeps a journal of the current main
+        quests.
+
+  - heading: Levels
+    text: |
+      The story only asks for a level three times at the start: level 4 for the magic shop, level 5
+      for the slime boss and level 8 for Bert's first assignment. After that the only limit is the
+      strength of the monsters. Celica's maximum level is 95. Here are the enemy levels of the
+      exploration zones in the order the story sends you there, as a guide to when you are ready:
+  - table:
+      columns: [Area, Enemy levels, Area, Enemy levels]
+      rows:
+        - ["[[l_forest]]", "1", "[[l_sands]]", "40–44"]
+        - ["[[l_blossomwoods]]", "7–11", "[[l_mistymarsh]]", "45–49"]
+        - ["[[l_palmtree]]", "10–14", "[[l_oasis]]", "50–54"]
+        - ["[[l_cave]]", "15–19", "[[l_pyramid]]", "55–59"]
+        - ["[[l_magmamounds]]", "20–24", "[[l_waterfall]]", "60–64"]
+        - ["[[l_darkwoods]]", "25–29", "[[l_waterway]]", "65–69"]
+        - ["[[l_spidercave]]", "30–34", "[[l_mine]]", "70–74"]
+        - ["[[l_keep]]", "35–39", "[[l_willowforest]]", "75–79"]
+        - ["", "", "[[l_snowrockplateau]]", "90–95"]
+
+  - heading: The parts of the story
+    list:
+      - "[[q_main_1|Part 1: A new mage in Agranor]]: the guild, the Deepwood Forest, the slime boss,
+        the toymaker and Morden."
+      - "[[q_main_2|Part 2: The ghost of the Abandoned House]]: Evie's assignment, Nel, the beach and
+        the way to Furnace Fields."
+      - "[[q_main_3|Part 3: Thieves, the Count and the demon of Dred Valley]]: the thieves, Count
+        Cornelius, the Demoness, Liam and the Forsaken Keep."
+      - "[[q_main_4|Part 4: Liam, the desert and the elves]]: Avalloc, the Celestian ruins, the elven
+        enclave, Faylen and Asayuh."
+      - "[[q_main_5|Part 5: The masquerades and the dwarves]]: Emerline Falls, Fairlily Lake, the
+        Count's masquerade parties, Dirn Kibhar and Galgatin's time machine."
+      - "[[q_main_6|Part 6: The hot springs and the Celestian awakening]]: the Lion's Temple, the
+        Snowy Haven hot springs, Kimiko, the fairy village and the Celestian form."
+      - "[[q_main_7|Part 7: The Demon King's identity and the Void Vale]]: the masquerade with Marlene,
+        the Inferno Archway, Lucina, Noctyra and the Shattered Keep, the Cursed Citadel and Xantherus."
+      - "[[q_main_8|Part 8: The seven demon generals]]: the Dark World and the seven Sovereign Soul
+        Shards."
+      - "[[q_main_9|Part 9: The second masquerade and Gaius]]: the current end of the main story."

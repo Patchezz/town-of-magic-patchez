@@ -1,0 +1,17 @@
+id: e_hugeslime_A
+chapter: enemies
+order: 160
+group: Regular enemies
+title: Huge Slime
+image: pdf:p169_1
+blocks:
+  - auto: enemy
+    of: [e_hugeslime_A]
+  - heading: Status ailments
+    text: This enemy does not inflict any status ailment.
+  - heading: Notes
+    since: "0.77"
+    text: |
+      It has a lot of Health, regenerates some every turn and is a strong grabber. Hit it hard with
+      Electric ([[i_spellbook_thunderbolt|Thunderbolt]], [[i_spellbook_maelstorm|Maelstorm]]) and
+      don't let it hold Celica.

@@ -1,0 +1,25 @@
+# Fairy Tree - new section for 0.77 (the old guide mentioned it under Fullblossom woods / the toy store).
+id: l_fairytree
+chapter: places
+order: 125
+title: Fairy Tree
+image: map:l_fairytree
+aliases: [l_fairytreeporch]
+blocks:
+  - text: |
+      Home of the fairy [[e_fairy|Lily]], by the lake.
+
+  - heading: How to unlock
+    text: |
+      In the [[l_blossomwoods|Fullblossom woods]] a fairy appears and you have to chase it; after the third
+      time you follow her to the Fairy Tree.
+
+  - heading: Events
+    list:
+      - "Give the fairy a [[i_plumberry|Plumberry]] and she gives you the [[i_fairydust|Fairy dust]] for
+        the toymaker (see [[l_toystore|Magic Toy Wonderland]])."
+      - "Once you have given her the berry, finished the toymaker's fairy dust quest and had the first
+        haunting at the [[l_abandonedhouse|Abandoned House]], an event here lets you rest at the Fairy
+        Tree."
+      - "In Lily's and Kimiko's stories, once you decided to help Kimiko, Lily goes searching for her
+        village from here (see [[l_fairyvillage]])."

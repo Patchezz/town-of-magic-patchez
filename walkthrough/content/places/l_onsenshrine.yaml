@@ -1,0 +1,31 @@
+# Mystic Fox Shrine - new section for 0.77.
+id: l_onsenshrine
+chapter: places
+order: 355
+title: Mystic Fox Shrine
+image: map:l_onsenshrine
+since: "0.77"
+blocks:
+  - text: |
+      A shrine at the [[l_onsenentrance|Snowy Haven Hot Springs]]. Here you can register a body (a
+      "vessel") and use spirit talismans to strengthen or weaken the influence of each spirit that has
+      possessed that body. See [[e_kitsune|Kimiko]] for her story.
+
+  - heading: How to unlock
+    text: |
+      Once Celica has started to become a Celestian (through the meditation at the hot springs) and at least
+      one other spirit has possessed Celica's body, go to the guestroom balcony at the hot springs: Kimiko
+      shows you the shrine. Celica's body is the first vessel.
+
+  - heading: What you need
+    list:
+      - "[[i_spiritvesselpaper|Spirit Vessel Paper]] (1000 coins at the
+        [[l_wagonshop|Wandering Wagon of Wonders]]): registers another body as a vessel. Only bodies that
+        have been shared by two or more spirits can be registered."
+      - "[[i_spirittalisman_inc|Spirit Amplification Talismans]] and
+        [[i_spirittalisman_dec|Spirit Sealing Talismans]]: amplify or dampen a spirit's power in a vessel
+        (each spirit can go from -5 to +5). You get them at the
+        [[l_auction|auction house]] (up to 3 of each) and as a bundle of 5 at the wagon. Kimiko can tell you
+        more about them."
+      - "[[i_book_shrinebodyratio|Shrine Body Ratios]] (500 coins at the wagon): enables the body ratios
+        in the shrine, once you have read the Body Proficiency book and have two vessels."

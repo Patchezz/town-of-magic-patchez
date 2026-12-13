@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Guide for the PDF{% endblock %}
+{% block bodyclass %}print{% endblock %}
+{% block nav %}{% endblock %}
+{% block body %}
+<div class="cover">
+  {% if book.cover_image %}<img src="{{ img(book.cover_image) }}" alt="">{% endif %}
+  <h1>{{ book.title }}</h1>
+  <p class="byline">{{ md(book.byline)|striptags }}</p>
+  <p class="ver">Updated for game version {{ book.game_version }}</p>
+</div>
+{{ md(book.intro) }}
+{% for ch in chapters %}
+<div class="pagebreak"></div>
+<h1 class="chapter" id="ch-{{ ch.id }}">{{ ch.title }}</h1>
+{% if ch.intro %}<div class="chintro">{{ md(ch.intro) }}</div>{% endif %}
+{% set ns = namespace(group=None) %}
+{% for s in ch.sections %}{% if s.group and s.group != ns.group %}<h1 class="group">{{ s.group }}</h1>{% set ns.group = s.group %}{% endif %}{% include "_section.html" %}{% endfor %}
+{% set changed = B.chapter_changes(ch) %}
+{% if changed %}
+<div class="chgsummary">
+<h3 class="lbl">Changes since {{ baseline }} in this chapter</h3>
+<ul class="dash">
+{% for what, label, anchor in changed %}<li>{% if anchor %}<a href="@ROOT@index.html#{{ anchor }}">{{ label }}</a>{% else %}{{ label }}{% endif %} <span class="muted">({{ what }})</span></li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+{% endfor %}
+{# Names only, A-Z; each name is a link to its entry. Only in the PDF edition. #}
+<div class="pagebreak"></div>
+<h1 class="chapter" id="ch-az-index">Index</h1>
+<p class="muted tiny azintro">Every section, item and achievement by name. Click a name to jump to its entry.</p>
+<div class="azindex">
+{% for letter, names in az_index %}<div class="azgroup"><h2 class="azletter">{{ letter }}</h2>
+{% for e in names %}<a href="@ROOT@{{ e.u }}">{{ e.n }}</a>
+{% endfor %}</div>
+{% endfor %}
+</div>
+{% endblock %}

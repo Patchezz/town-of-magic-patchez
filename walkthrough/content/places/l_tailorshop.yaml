@@ -1,0 +1,31 @@
+# Tailor Shop - text from shadow's 0.67 guide (p78-80), checked against 0.77.5.
+id: l_tailorshop
+chapter: places
+order: 110
+title: Tailor Shop
+image: pdf:p078_1
+blocks:
+  - text: |
+      The tailor shop is unlocked as early as you explore the Deepwood forest, Galiene gifts you the first
+      potion and you start mastering your equipment (once 4 stats are shown); after that just go to the
+      [[l_plaza|plaza]] to meet the tailor. When you meet him he will comment about your clothes; choose to
+      help him and this place becomes available (Southern District, open 06:30 to 00:00). Your first
+      visit here also enables the clothes menu.
+
+      In here you can get most of Celica's clothes. For that you will need money, Greater alchemite (or
+      Greatest alchemite) and a respective drop item to make a single piece of clothing. Talk to the tailor
+      and pick a design.
+
+  - heading: Item list
+    auto: shop
+    shop: tailor_shop
+
+  - note: Only a few designs are shown at a time. Once you have a piece (or its upgraded version), the
+      next design takes its place after a day passes.
+    since: "0.77"
+
+  - heading: Events
+    list:
+      - text: "After you have met Fargrim, [[e_slimegirl|Violet]] gets a latex disguise here (part of
+          Violet's story)."
+        since: "0.77"

@@ -1,0 +1,54 @@
+# Item sources that the scan of the game's scripts cannot see by itself: the code gives
+# the item out in a loop, through a variable, or from a battle script. Each entry was
+# checked against the code in the file named in its comment. `kind` is one of
+# shop, chest, drop, craft, event, start, unobtainable (see src/townofmagic/walkthrough/sources.py);
+# `text` is inline Markdown with [[id]] links.
+items:
+  # renpy_battle.rpy: after the Skull Imp of that sin is beaten while its demon's story
+  # step is at "got the key"
+  i_demonwrathkey: {kind: drop, text: "Dropped by [[e_skullimpwrath_A|the Skull Imp of Wrath]] during the Tower of Wrath quest"}
+  i_demongluttonykey: {kind: drop, text: "Dropped by [[e_skullimpgluttony_A|the Skull Imp of Gluttony]] during the Tower of Gluttony quest"}
+  i_demonlustkey: {kind: drop, text: "Dropped by [[e_skullimplust_A|the Skull Imp of Lust]] during the Tower of Lust quest"}
+  i_demonpridekey: {kind: drop, text: "Dropped by [[e_skullimppride_A|the Skull Imp of Pride]] during the Tower of Pride quest"}
+  i_demongreedkey: {kind: drop, text: "Dropped by [[e_skullimpgreed_A|the Skull Imp of Greed]] during the Tower of Greed quest"}
+  i_demonslothkey: {kind: drop, text: "Dropped by [[e_skullimpsloth_A|the Skull Imp of Sloth]] during the Tower of Sloth quest"}
+  i_demonenvykey: {kind: drop, text: "Dropped by [[e_skullimpenvy_A|the Skull Imp of Envy]] during the Tower of Envy quest"}
+  # renpy_events_auction.rpy auction_get_item_list(): offered once the Kitsune's shrine
+  # event has happened, up to 3 times each
+  i_spirittalisman_inc: {kind: shop, text: "Bid for at [[l_auction|the auction]] (up to 3 times, once the shrine event with Kimiko has happened)"}
+  i_spirittalisman_dec: {kind: shop, text: "Bid for at [[l_auction|the auction]] (up to 3 times, once the shrine event with Kimiko has happened)"}
+  # item.rpy walletstone_get(): the next wallet stone you do not own is given by any chest
+  # or shop that "has" a stone
+  i_rubystone: {kind: chest, text: "The second wallet stone: whichever stone a chest or shop \"has\" gives you the next one you do not own (see [[dropped_items]])"}
+  i_topazstone: {kind: chest, text: "The third wallet stone: whichever stone a chest or shop \"has\" gives you the next one you do not own (see [[dropped_items]])"}
+  # mimic_chests.yaml (checked against procedures.rpy mimic_*): cursed items and Lustians
+  i_cursed_watch: {kind: drop, text: "Dropped by [[e_mimicchest|Mimic chests]] (one of each, until you have all the cursed items)"}
+  i_cursed_talisman: {kind: drop, text: "Dropped by [[e_mimicchest|Mimic chests]] (one of each, until you have all the cursed items)"}
+  i_cursed_skullring: {kind: drop, text: "Dropped by [[e_mimicchest|Mimic chests]] (one of each, until you have all the cursed items)"}
+  i_cursed_health_regenring: {kind: drop, text: "Dropped by [[e_mimicchest|Mimic chests]] (one of each, until you have all the cursed items)"}
+  i_cursed_magic_regenring: {kind: drop, text: "Dropped by [[e_mimicchest|Mimic chests]] (one of each, until you have all the cursed items)"}
+  i_cursed_exhibitionism_seal: {kind: drop, text: "Dropped by [[e_mimicchest|Mimic chests]] (one of each, until you have all the cursed items)"}
+  i_lust_ring: {kind: drop, text: "Dropped by [[e_mimicchest|Mimic chests]] (one of each, until you have all the cursed items)"}
+  i_lustian: {kind: drop, text: "Dropped by [[e_mimicchest|Mimic chests]] once you have all the cursed items (rarely before)"}
+  # Violet's suit forms (renpy_events_slimegirl.rpy: slimegirlvar_set("slimesuittype"),
+  # events_slimegirl_mimic_magic / _goes_fullbody / _morphs_into_panties /
+  # _latex_disguise; scheduler.rpy gives the triggers). The item is Violet herself: it is
+  # put in the inventory by slimegirlvar_set("slimesuit", "enabled") when you wear her.
+  i_slimesuit: {kind: event, text: "[[e_slimegirl|Violet]] in her first suit form: at relationship level 3 (bar full at 2.9) go to the [[l_oldwell|Old Well]] and she makes you wear her. The suit is in your inventory whenever you wear her"}
+  i_slimesuitfull: {kind: event, text: "[[e_slimegirl|Violet]] as a full-body suit: at relationship level 5 (bar full at 4.9) go to the [[l_oldwell|Old Well]] and she takes this form"}
+  i_slimepanties: {kind: event, text: "[[e_slimegirl|Violet]] as panties: at relationship level 6 (bar full at 5.9) the scene where Morden chases you to the docks, where she takes this form"}
+  i_slimesuitlatex: {kind: event, text: "[[e_slimegirl|Violet]] as a latex suit: after you have met [[e_fargrim|Fargrim]], visit the tailor ([[l_tailorshop]]) while carrying Violet (the latex disguise scene, relationship level 7)"}
+  # renpy_events_icearmor.rpy events_icearmor_fight: got_item(icearmorvar_get("icearmoritem"))
+  # after Glace is beaten in her spirit form; the item is "full" unless the form was set
+  # to "panties", which only the Event Viewer ever does (renpy_events_eventviewer.rpy)
+  i_icearmorfull: {kind: event, text: "Defeat [[e_icearmor|Glace]] in her spirit form: you get her armor, and you get it back every time you defeat her again (it is the full form of her armor)"}
+  i_icearmorpanties: {kind: unobtainable, text: "Glace's armor in its panties form, with the same name as the [[i_icearmorfull|Ice Armor]]. The game only ever gives out the full armor; the panties form is set only by the Event Viewer (the scene replay menu), never by the story"}
+  # procedures.rpy and renpy_battle.rpy still use it (+1 equipment slot), but no shop, chest,
+  # drop, recipe or event script gives it out
+  i_book_equipslot: {kind: unobtainable, text: "The item and its effect (one more equipment slot) are in the game, but no shop, chest, enemy, recipe or event gives it out"}
+by_type:
+  # renpy_events_lena.rpy: Lena's wagon sells one affection item per relationship, priced
+  # by how far the bar is from the next level
+  Affinity:
+    kind: shop
+    text: "Sold at [[l_wagonshop|Lena's wagon]] once the relationship has started; the price depends on how far the bar is from the next level"

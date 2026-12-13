@@ -1,0 +1,23 @@
+# Garden Cafe - new section for 0.77.
+id: l_gardencafe
+chapter: places
+order: 55
+title: Garden Cafe
+image: map:l_gardencafe
+since: "0.77"
+blocks:
+  - text: |
+      A cafe in the Northern District, open from 06:30 to 00:00. Many of [[e_galiene|Galiene]]'s scenes take
+      place here.
+
+  - heading: How to unlock
+    text: |
+      Spend 200 coins or more at the [[l_groceryshop|Grocery shop]] and visit it again: Galiene comes to see
+      her brother and takes you here. This opens the Northern District.
+
+  - heading: Events
+    list:
+      - "After the Elf King's visit to the guild, Galiene reveals that she is an elf."
+      - "In Capt. Ceres' story, after Ceres has used Galiene's body on the ship, Ceres comes back here as
+        'Gal'. Much later (a couple of days after Galiene admires Ceres on the quarterdeck) Galiene learns
+        the pirate's shark move here, which opens [[l_galienehome|Galiene's home]]."

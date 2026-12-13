@@ -1,0 +1,26 @@
+# Cephrina, Elith's Psylith. Short story-character entry for 0.77.5.
+# (The enemies chapter owns the id e_cephrina for her battle data.)
+id: sc_cephrina
+chapter: story_characters
+order: 160
+title: Cephrina
+image: chibi:cephrina
+blocks:
+  - heading: Who is she
+    text: |
+      A Psylith, a small squid-like mind-reading creature with cat-ear-like fins, and the familiar
+      of [[e_elith|Elith]]. Shadow's guide described her as a monster that looks like the ones in
+      the Misty Marsh, but pink with more eyes. [[e_topi|Topi]] is a Psylith too.
+  - heading: Where to find her
+    text: |
+      In the [[l_watertunnel|Water Tunnel]] (beside the Count's mansion) once you have met Elith,
+      except on a day you have beaten her. You can also summon her anywhere with
+      [[i_cephrinaeye|Cephrina's Eye]], which you get by defeating Elith.
+  - heading: What she does for you
+    list:
+      - '"Take me to Elith…", then "Let her prepare your mind." takes you to Elith.'
+      - You can fight her ([[e_cephrina|battle data]]). Beating her gives 150 coins, 2000 XP and 30
+        SP. **Losing** to her raises Elith's bond by 0.3.
+      - After the event where Elith becomes Celica's protector you can ask Cephrina to join your
+        party ("Let's go fight some monsters…").
+      - She can possess other characters. In Topi's theater event she borrows [[e_evie|Evie]]'s body.

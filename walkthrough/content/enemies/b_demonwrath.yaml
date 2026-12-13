@@ -1,0 +1,25 @@
+id: e_demonwrath
+chapter: enemies
+order: 600
+group: Bosses
+title: Wrath Demon
+image: char:demonwrath
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_demonwrath]
+  - heading: When
+    text: |
+      The first of the seven sin demons of the Netherworld. Defeat the Wrath
+      [[e_skullimpwrath_A|Skull Imp]] at the [[l_toxicbrink|Toxic Brink]] to get the
+      [[i_demonwrathkey]], then enter the [[l_wrathtower|Tower of Wrath]]. The demon is level 90.
+      Winning gives you the [[i_soulshardwrath]].
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      Its attacks are Fire and Dark, and Groundsmash, Meteor Shower and Darknova hit the whole party.
+      When it is close to death it can use Demonic Wrath: it spends 200 MP to restore its Health
+      completely, and keeps doing so as long as it still has 200 MP. It has a big MP pool, so expect
+      at least one full heal and keep MP and potions for the second round. Light (×2.5) and Water
+      ([[i_spellbook_bubbleblast|Bubbleblast]], ×1.2) are the best elements.

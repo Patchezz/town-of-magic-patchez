@@ -1,0 +1,33 @@
+# Inferno Archway - text from shadow's 0.67 guide (p89), checked against 0.77.5.
+id: l_fireportal
+chapter: places
+order: 400
+title: Inferno Archway
+image: pdf:p089_1
+blocks:
+  - heading: How to unlock
+    text: |
+      After Edgar learns the Demon King's identity, talk to [[e_bert|Bert]] at the [[l_guild|guild HQ]] and
+      ask him to go find the Inferno Archway at the Furnace Fields; he joins your party. Explore the
+      [[l_magmamounds|Magma Mounds]] with him and you find the archway (there is a battle on the way, and the wyvern
+      shows up). It becomes a place on the Furnace Fields map.
+
+      This location serves as a bridge to the Void Vale.
+    since: "0.77"
+
+  - heading: Events
+    list:
+      - "[[i_dark_bell|Bell of Twilight]]: once you have unlocked this location, going here again will
+        have a cutscene where Celica finds this bell and gets transported to the Void Vale. It is a key item
+        to travel between the two worlds. For this you need the clothes menu (first visit to the
+        [[l_tailorshop|Tailor Shop]]) and to have obtained the Dwarven Royal Crest."
+      - text: "In the Void Vale you arrive near [[l_lucinashop|Lucina's shop]]; the
+          [[l_cursedcitadeldoor|Cursed Citadel]] and the [[l_abyssportal|Abyssal Archway]] are also on that
+          map."
+        since: "0.77"
+      - text: "The day after your first trip, once Lucina has put the Bell of Dawn on sale, coming here
+          teaches you about the Sovereign Soul shards (main story)."
+        since: "0.77"
+      - text: "In [[e_lilith|Lilith]]'s story (after Lily's and Kimiko's stories have advanced), Lilith
+          searches for the fairy village here."
+        since: "0.77"

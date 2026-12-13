@@ -1,0 +1,23 @@
+# Pictures of characters who are children or teens, or could be read as young.
+#
+# HARD RULE (enforced by `tom-build --check`, which fails): the standing pictures of the
+# sprites below may only be shown in a section of an allowed chapter, and never in a
+# section that has lewd content: an enemy with lewd attacks, a lewd scene, a lewd
+# status or costume (a section is marked with `lewd: true`), nor on the same card as
+# such content. A picture on an entry like that is a build error, not a warning.
+#
+# The sprite names are the picture files in assets/char/ (`char:<name>`, `chibi:<name>`).
+# Every sprite whose name matches `patterns` (fnmatch) counts as well.
+sprites:
+  - celicachild
+  - cephrinachild
+  - elithchild
+  - elithteen
+patterns:
+  - "*child"
+  - "*teen"
+# Chapters (ids from content/book.yaml) that are story and character text, not battles.
+allowed_chapters:
+  - introduction
+  - quests
+  - story_characters

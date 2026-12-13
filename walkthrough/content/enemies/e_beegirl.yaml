@@ -1,0 +1,18 @@
+id: e_beegirl_A
+chapter: enemies
+order: 140
+group: Regular enemies
+title: Bee-Girl
+image: pdf:p166_1
+blocks:
+  - auto: enemy
+    of: [e_beegirl_A]
+  - heading: Status ailments
+    text: This enemy can poison you.
+  - since: "0.77"
+    text: Her Honeybomb also leaves you Bound in honey, unable to act until you break free.
+  - heading: Notes
+    since: "0.77"
+    text: |
+      Their queen, [[e_bellona|Bellona]], fights with the same sting and honey (see the bosses at the
+      end of this chapter).

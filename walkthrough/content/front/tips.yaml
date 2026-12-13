@@ -1,0 +1,74 @@
+# Tips about the game - PDF pages 6-7, checked against the 0.77.5 code, plus new tips.
+id: tips
+chapter: introduction
+order: 40
+title: Tips about the game
+image: chibi:celica
+blocks:
+  - heading: Shadow's tips
+    list:
+      - text: |
+          Since version 0.63.14 you can get the [[i_xp_talisman|Talisman of XP]] (sold at the
+          [[l_pawnshop|Pawn Shop]]). If you are new to the game or are starting a new file, you
+          should master this equipment and always have its skill enabled. It doubles the size of
+          the XP meter, giving you bonus experience so you can level up faster.
+        since: "0.77"
+      - text: |
+          Since version 0.64.14 you can upgrade the [[i_treasure_finder|Treasure Finder]] to
+          [[i_mithril_treasure_finder|mithril]] level at [[l_lab|Morden's Lab]] (with
+          [[i_silver_ore|Silver Ore]], then a [[i_gold_nugget|Gold Nugget]], then
+          [[i_mithril|Mithril]]). Each level fills the bar for a guaranteed treasure faster and
+          makes rare finds more likely, so make it a priority to upgrade the treasure finder to
+          its last level.
+        since: "0.77"
+      - The best way to master equipment is by either having Nel possess you (she will equip any
+        item that's not been mastered, and can change the items while exploring, you can't do
+        this) or fighting mimic chests.
+      - For the potions and the books, you need to use alchemy to continue to level it. When
+        reaching a threshold, new recipes will become available for purchase in the
+        [[l_alchemyshop|alchemy store]].
+      - text: |
+          When [[e_slimegirl|Violet]]'s relationship becomes available, it's best to improve her
+          relationship as soon as possible. Her story is one of the longest in the game (up to
+          level 10), and events of Nel, the Demoness and others wait for her progress.
+        since: "0.77"
+      - When the option to have teammates becomes available, try to explore with them as much as
+        possible. You also need to level them up, it will make exploring easier.
+      - text: |
+          One of the pirate girls can possess [[e_faylen|Faylen]] and have her as a teammate.
+          Note that Faylen's level cap is now 45 (see [[faq]]), so there is no need to grind her
+          higher.
+        since: "0.77"
+      - text: |
+          Since version 0.65.010 the [[l_wagonshop|Wandering Wagon of Wonders]] (Lena's
+          relationship shop) is in the game, so it's best to buy the relationship items there to
+          quickly progress the relationships. Each one fills that character's bar up to the next
+          x.9, and its price depends on how much is missing (55 coins for every 0.1).
+        since: "0.77"
+
+  - heading: New tips
+    since: "0.77"
+    list:
+      - There are exactly 7 [[i_mithril|Mithril]] in the game, one at each of
+        [[l_spidercave|Spider Cave]], [[l_keep|Forsaken Keep]], [[l_sands|Scorching Sands]],
+        [[l_mistymarsh|Misty Marsh]], [[l_oasis|Sundry Oasis]], [[l_pyramid|Ancient Pyramid]] and
+        [[l_mine|Dirn Kibhar Mine]]. That's just enough for the 6 mithril accessories plus the
+        mithril treasure finder, so don't waste any.
+      - There are only 5 [[i_solarite|Solarites]] for 6 solarite accessories. Choose which one you
+        leave out (see [[faq]]).
+      - The cursed items from the [[e_mimicchest|mimic chests]] make battles harder (for example
+        enemies scale to your level, or you start battles naked). Their effects are switched off
+        while someone is possessing your body.
+      - Ask the [[l_fortuneteller|Fortune Teller]] for advice on relationships and treasures
+        whenever you are stuck. After you give her the [[i_crystalball|Crystal Ball]] her advice
+        is free.
+      - Keep winning battles without leaving a zone. The XP meter goes up with every win and is
+        lost when you travel or flee.
+      - Exploring while Nel possesses you gives much better odds of rare and legendary treasures
+        than exploring yourself, even better than the mithril treasure finder once Nel's hold on
+        your body is strong.
+      - Some rare treasures are guaranteed after enough wins in their zone. For example the
+        [[i_silver_ore|Silver Ore]] in [[l_cave|Dimore Cave]] is guaranteed after 5 wins with the
+        basic treasure finder equipped.
+      - In Nel's menu (from relationship level 6) you can choose which allies she takes along
+        when she takes over (never, sometimes or always).

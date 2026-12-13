@@ -1,0 +1,40 @@
+# Agranor Central Plaza - text from shadow's 0.67 guide (p68), checked against 0.77.5.
+id: l_plaza
+chapter: places
+order: 10
+title: Agranor central plaza
+image: pdf:p068_1
+blocks:
+  - text: |
+      Multiple events happen in this location (either when you come to this place or as a
+      transition from another event). The game starts here: the first visit opens the
+      [[l_guild|Red Phoenix guild HQ]], the [[l_alchemyshop|Alchemy and Technique shop]] and the
+      [[l_clothingshop|Accessories and equipment shop]].
+
+  - heading: Events
+    list:
+      - text: "Right after the start, the next time you come here you will meet [[e_selena|Selena]]. She is
+          looking for a key (the key to her house). Whatever you answer, she mentions the library, and the
+          [[l_library|Library]] location is unlocked. Going to another location and then coming back here
+          will give you the [[i_housekey|House key]]."
+        since: "0.77"
+      - "After defeating the Slime boss, the next day you come here you will find Morden, the guy from the
+        Order of Mages. Before that, Evie must have shown you the [[l_magicshop|Spells and Magic Shop]], and
+        you must have visited the [[l_clothingshop|Accessories and equipment shop]] at least 3 times (or have
+        reached the part of Nel's story that opens the Palmtree Spot). You need some Allure (equip the
+        [[i_silver_allure_pendant|allure pendant]]), otherwise he ignores you. After some small talk a new
+        location, [[l_lab|Morden's Lab]], is unlocked; go there and he will give you the key item
+        [[i_stoneslab|Stone Slab]]."
+      - "From **level 8**, any day after meeting Morden, you can find a black cat holding a shoe here. You
+        need to give the cat a [[i_bluefish|fish]] to get the [[i_funnyshoe|Funny Shoe]]. If you don't have
+        the fish yet, try to get her attention and she runs away; she comes back later. (The fish comes from
+        the fisherman at the [[l_fishermandock|Fisherman's Dock]] in exchange for the Stone Slab, see the
+        [[l_toystore|Magic Toy Wonderland]].)"
+      - "The tailor will appear here; he will comment about your clothes and, if you choose to help him,
+        the [[l_tailorshop|Tailor Shop]] will be unlocked. This happens as early as you have explored the
+        Deepwood forest, Galiene gifted you the first potion and you started mastering your equipment
+        (once 4 stats are shown in your status)."
+      - text: "The day after the guild event that opens the Palmtree Spot, once you have visited the
+          [[l_palmtree|Palmtree Spot]], you will meet the fortune teller here. Her house,
+          [[l_fortuneteller|the Fortuneteller's House]], becomes available."
+        since: "0.77"

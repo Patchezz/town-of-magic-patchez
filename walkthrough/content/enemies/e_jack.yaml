@@ -1,0 +1,17 @@
+id: e_jack
+chapter: enemies
+order: 850
+group: Bosses
+title: Jack
+image: char:jack
+blocks:
+  - auto: enemy
+    of: [e_jack]
+  - heading: When
+    text: |
+      Silver Jack. You meet him in the story at the Sundry Celestian Ruins ([[q_main_4]]), where he reveals who he
+      really is, and again in the Mirage Marauders' story ([[e_slimegirl|Violet]]). You never fight him: in the fight
+      against [[e_saya|Saya]] he is one of your allies at level 90, and his only attack is a plain one.
+  - heading: Status ailments
+    text: |
+      Nothing.

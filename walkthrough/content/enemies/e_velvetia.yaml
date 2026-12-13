@@ -1,0 +1,23 @@
+id: e_velvetia
+chapter: enemies
+order: 720
+group: Bosses
+title: Velvetia
+image: char:velvetia
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_velvetia]
+  - heading: When
+    text: |
+      In the [[l_cursedcitadel|Cursed Citadel]] in the Dark World, together with the other residents (see [[q_velvetia]] for the whole story). A fight there has up to four residents at once, each at level 90 or your level if that is higher. You cannot run away and cursed items are switched off, but you can surrender.
+      She only joins a fight after her story has started (you have lost to the residents once) and while you are
+      not already wearing her. When she wins she sits on Celica's head and possesses her. Afterwards you can wear
+      her as a hat: talk to her.
+  - heading: Status ailments
+    text: |
+      Nothing.
+  - heading: Notes
+    text: |
+      Her Darkbomb is a normal Dark spell. Everything else she does is lewd: Stick Head puts her on your head,
+      and then she fondles herself and masturbates. She is a living object with no elemental weakness.

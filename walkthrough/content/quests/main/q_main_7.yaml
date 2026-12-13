@@ -1,0 +1,102 @@
+# Main story part 7. From shadow's pages p59-60, p89-90 and checked against 0.77.5:
+# renpy_events_bert.rpy (events_bert_asks_celica_masquerade, events_bert_and_celica_find_archway,
+# bert_talk), renpy_events_mansion.rpy, renpy_events_edgar.rpy, renpy_events_darkworld.rpy,
+# renpy_events_lucina.rpy, renpy_events_guild.rpy (events_guild_noctyra_visit), renpy_events_noctyra.rpy,
+# renpy_events_cursedcitadel.rpy, renpy_events_velvetia.rpy, renpy_events_xantherus.rpy,
+# scheduler.rpy lines 286-339, bondlinks_relationships.rpy (Bert as ally).
+id: q_main_7
+chapter: quests
+order: 8
+title: "Main story 7: The Demon King's identity and the Void Vale"
+subtitle: (Marlene, the Inferno Archway, Lucina, the Shattered Keep and Xantherus)
+image: char:lucina
+blocks:
+  - text: |
+      A woman called [[e_marlene|Marlene]] claims to know something about the Demon King. At the
+      Count's masquerade you learn who he is, and Bert takes you to a mysterious stone archway in
+      Furnace Fields that leads to another world, the Void Vale. There you meet the shopkeeper
+      [[e_lucina|Lucina]] and hear of the Sovereign Soul Shards, and the Wolfbourne
+      [[e_noctyra|Noctyra]] takes you to their Shattered Keep.
+
+  - heading: Before you start
+    list:
+      - text: "Recommended: be level 90 or close to it, upgrade your equipment as much as possible, and
+          have water and dark spells. Shadow also recommended the steampunk set or [[e_slimegirl|Violet]]
+          as a latex suit for the health recovery."
+        since: "0.77"
+      - text: "Bert's request needs: Edgar's mission (part 6), the Count met (part 3), Avalloc's hot
+          springs scene (part 6), Bert's first beer (part 2), Furnace Fields unlocked and the first
+          masquerade with Edgar (part 5). The Celestian form isn't needed yet, but it is needed before
+          the Cursed Citadel's second visit below."
+        since: "0.77"
+
+  - heading: Steps
+    steps:
+      - text: "Go to the guild during the day. Marlene is trying to get to Captain Edgar, and
+          says she will only talk at Count Cornelius' masquerade party tonight. [[e_bert|Bert]] asks you
+          to attend the party and find out whether Marlene knows something about the Demon King."
+        since: "0.77"
+      - "Go to the new masquerade: talk to the [[e_maid|maid]] at [[l_mansion|Gergant's Mansion]] as in
+        part 5. At the party you learn the Demon King's identity. (What you tell Marlene about Edgar
+        there matters a little at the second masquerade of part 9.)"
+      - text: Report to the Phoenix guild. After the cutscene, Captain Edgar and Avalloc know who the
+          Demon King is.
+        since: "0.77"
+      - "A new option appears with Bert: \"Let's go find the Inferno Archway at the Furnace Fields.\"
+        Answer \"Yes…\" and Bert joins you as a teammate. Bert is a buff type of ally."
+      - "With Bert in your party, go to the [[l_magmamounds|Magma Mounds]]. You fight two
+        [[e_fireray_A|Fire Rays]] (level 80 or more) and then, in the [[l_firecave|Lava Lair]], a
+        [[e_firewyvern_A|Fire Wyvern]] (level 85 or more). If you are under-leveled the wyvern will wipe
+        you easily, so you better be level 90 to win the fight. After defeating the wyvern a new
+        cutscene plays (Noctyra appears) and the [[l_fireportal|Inferno Archway]] location becomes
+        available. It also becomes a teleportation location for the magic mirror."
+      - "Now come back to the Inferno Archway. A cutscene plays where you get the
+        [[i_dark_bell|Bell of Twilight]] and are transported to the Void Vale through the
+        [[l_abyssportal|Abyssal Archway]]. In the Void Vale you have a separate inventory and
+        equipment: you don't have any of your items there, so it's best to have mastered all the
+        equipment so far so you can equip more abilities."
+      - "Go to [[l_lucinahut|Lucina's Hut]]; a cutscene introduces Lucina. [[l_lucinashop|Lucina's shop]]
+        and the [[l_graveyard|Cryptic Chasm Cemetery]] are unlocked. The only money here is the
+        [[i_soul_gem|Crystalized Soul Gem]], dropped by the enemies in the cemetery (they drop 5 each,
+        so it's best to defeat them rather than wait for the treasure chest)."
+      - After you explore the Cryptic Chasm Cemetery at least once, go to Lucina's shop. She tells you of
+        a way to return to your home world, and the [[i_light_bell|Bell of Dawn]] is added to the shop.
+        Buy it and use the Abyssal Archway to go home.
+      - text: "Let a day pass after your first trip, then go to the Inferno Archway again: you learn about
+          the Sovereign Soul Shards. Then cross over and go to Lucina's shop. She asks you to retrieve a
+          spell book from a citadel north of her shop, and gives you an
+          [[i_invisibilityvial|Invisibility Vial]]."
+        since: "0.77"
+      - text: "Go to the Red Phoenix guild. Noctyra visits the captain, and Edgar learns about the Demon
+          King's immortality. Noctyra then waits for you at the [[l_eastgate|Main Eastern Gate]]."
+        since: "0.77"
+      - text: "In the Void Vale, the door of the [[l_cursedcitadeldoor|Cursed Citadel]] shuts as soon as it
+          sees you. Use the Invisibility Vial and go in: you find the
+          [[i_grimoire|Abyssal Grimoire]]. Bring it to Lucina (\"I've retrieved the book, as you
+          asked.\")."
+        since: "0.77"
+      - text: "Talk to Noctyra at the Main Eastern Gate and tell her you are ready: she takes you to the
+          Shattered Keep, home of the Wolfbourne. Then talk to her in the
+          [[l_snowcastlebedroom|Shattered Keep Chamber]]: she lets you use the room for the night, which
+          enables the \"set home\" button (you can make the keep your home)."
+        since: "0.77"
+      - text: "Go to Lucina's shop again: Lucina has lost the book, but makes new potions from memory and
+          adds them to her shop."
+        since: "0.77"
+      - text: "Once Celica is a Celestian (part 6), go back into the Cursed Citadel (invisible again) and
+          talk to its strange residents, then choose to fight them. The story only moves on when they
+          **beat** you, so don't worry about losing this battle."
+        since: "0.77"
+      - text: "Go to the Cryptic Chasm Cemetery. An event with [[e_velvetia|Velvetia]] plays, with
+          battles you don't control, and it ends in the [[l_mushroomforest|Mushroom Forest]]. The
+          Mushroom Forest and its [[l_mushroomportal|Fungal Archway]] are unlocked; the archway connects
+          to the Shattered Keep. (Velvetia's own story continues from here.)"
+        since: "0.77"
+      - text: "At least two days after your first visit to the Shattered Keep, with the set-home button
+          enabled, the Fungal Archway found and Celica a Celestian, go to the
+          [[l_snowcastlehall|Shattered Keep Main Hall]] during the day. You meet
+          [[e_xantherus|Xantherus]], who tells you about the archways and the shards of the Dark World.
+          Avalloc will ask the wizard council about it, and Edgar waits for news."
+        since: "0.77"
+      - text: Go on to [[q_main_8|part 8]].
+        since: "0.77"

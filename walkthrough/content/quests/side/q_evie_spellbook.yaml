@@ -1,0 +1,38 @@
+# Evie's Cleanse spellbook, stolen by the thieves at the eastern gate.
+# Written for 0.77.5 from renpy_events_eastgate.rpy (events_eastgate_thief_firstmeet),
+# renpy_events_evie.rpy (evie_talk), scheduler.rpy and screens_quests.rpy.
+id: q_evie_spellbook
+chapter: quests
+order: 68
+title: Evie's stolen spellbook
+subtitle: (Book of Cleanse)
+since: "0.77"
+blocks:
+  - text: |
+      Thieves from the Order of Mages steal a spellbook from [[e_evie|Evie]]. Get it back and Evie gives
+      you the [[i_spellbook_cleanse|Book of Cleanse]], a spell that clears status ailments. How long this
+      takes depends on one choice.
+
+  - heading: Prerequisites
+    list:
+      - "You have dealt with the ghost of the [[l_abandonedhouse|Abandoned House]]: [[e_ghost|Nel]] has
+        met Bert and Evie and promised to train Celica (see [[e_ghost]])."
+      - You have met the fisherman, so the [[l_fishermandock|Fisherman's Dock]] is on the map (see
+        [[q_fetch_quest]]).
+
+  - heading: Steps
+    steps:
+      - "Go to the [[l_eastgate|Main Eastern Gate]]. An event plays where the thieves, led by
+        [[e_jack|Jack]], steal Evie's spellbook. You and Evie corner them and Jack hands a book back."
+      - "Now you get a choice. Pick **This book looks suspicious…**: Celica notices it's the wrong book and
+        Jack hands over the real one. Evie takes it home to study it (her bond goes up). Visit her at her
+        home later and pick *About that magic spellbook…*: she has made a copy and gives you the book."
+      - "If you picked **Let them go…** instead, the book Jack gave you has blank pages and the real one is
+        gone. The thieves sold it to the [[l_pawnshop|Pawn Shop]]: buy the Book of Cleanse there (it is
+        Evie's book, so you can't learn it yet). Take it to Evie and pick *About that magic spellbook…*.
+        She gives you her copy in exchange."
+
+  - heading: Rewards
+    items:
+      - {item: i_spellbook_cleanse, text: "Normal spell, 10 MP. Clears status ailments."}
+  - text: Getting the book also advances Evie's storyline and strengthens Celica's bond link with Evie.

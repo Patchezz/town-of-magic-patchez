@@ -1,0 +1,14 @@
+id: bosses
+chapter: enemies
+order: 500
+group: Bosses
+title: Bosses
+blocks:
+  - text: |
+      The following fights happen during story events rather than while exploring. You can't run away
+      from them, and for several of them your cursed items are switched off. The level given is the
+      boss's minimum; most bosses are raised to your own level if you are higher.
+
+      For the fights against relationship characters (the [[e_demoness|Demoness]],
+      [[e_elith|Elith]], [[e_pirate|Capt. Ceres]], [[e_noctriel|Noctriel]] and others) see
+      [[boss_characters|Fighting the characters]] at the end of this chapter.

@@ -1,0 +1,27 @@
+# Giltlock's Auction House - new section for 0.77.
+id: l_auction
+chapter: places
+order: 245
+title: Giltlock's Auction House
+image: map:l_auction
+since: "0.77"
+blocks:
+  - text: |
+      An auction house in the noble district, run by Everard. Open from 10:00 to 00:00.
+
+  - heading: How to unlock
+    text: |
+      It is part of [[e_slimegirl|Violet]]'s story with the Mirage Marauders: once Violet has her latex
+      disguise and her bar is full at 7.9, go to the [[l_deserttowncenter|Mirage Marauders' hideout]] (any
+      day after the disguise, wearing Violet) to plan the heist. The auction house opens for the
+      reconnaissance; the heist itself follows in Violet's story.
+
+  - heading: What you can do
+    list:
+      - "**Attend the Auction** (talk to Everard): once Kimiko has shown you the
+        [[l_onsenshrine|Mystic Fox Shrine]], [[i_spirittalisman_inc|Spirit Amplification Talismans]] and
+        [[i_spirittalisman_dec|Spirit Sealing Talismans]] are auctioned here, up to 3 of each. Each item
+        starts at its base price; the fisherman, the toymaker, the pawn shop owner and a masked dwarf bid
+        against you. You need coins on you to take part, and you pay only if you win."
+      - "Later in Fargrim's storyline you can give Everard [[i_forklockpick|Fargrim's Special Lockpick]]
+        (a bent fork that belongs to the baron); you get an [[i_rockcandy|Unusual Rock]] for returning it."

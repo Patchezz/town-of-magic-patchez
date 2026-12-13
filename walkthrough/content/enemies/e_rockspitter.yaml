@@ -1,0 +1,19 @@
+id: e_rockspitter_A
+aliases: [e_rockspitter_B, e_rockspitter_C]
+chapter: enemies
+order: 40
+group: Regular enemies
+title: Rock Spitter
+image: pdf:p156_1
+blocks:
+  - auto: enemy
+    of: [e_rockspitter_A, e_rockspitter_B, e_rockspitter_C]
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    since: "0.77"
+    text: |
+      You can meet up to three of them at once. [[i_spellbook_maelstorm|Maelstorm]] looks tempting
+      because of its Wind half, but its Electric half is weak against Earth, so it ends up below
+      normal damage. Use [[i_spellbook_tornado|Tornado]] on each one, or
+      [[i_spellbook_darknova|Darknova]] to hit them all.

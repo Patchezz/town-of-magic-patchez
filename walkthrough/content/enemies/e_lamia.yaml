@@ -1,0 +1,19 @@
+id: e_lamia_A
+chapter: enemies
+order: 90
+group: Regular enemies
+title: Lamia
+image: pdf:p161_1
+blocks:
+  - auto: enemy
+    of: [e_lamia_A]
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    since: "0.77"
+    text: |
+      The Lamia has a hidden weakness to Ice. Ice is still bad against her Fire half, but this lifts
+      [[i_spellbook_icerain|Icerain]] to ×1.1 and [[i_spellbook_iceburst|Iceburst]] to ×0.75. The best
+      choices remain the dark spells (×1.56), [[i_spellbook_tornado|Tornado]] and
+      [[i_spellbook_bubbleblast|Bubbleblast]] (×1.5). She is a strong grabber, so it is harder to
+      struggle free once she has caught you.

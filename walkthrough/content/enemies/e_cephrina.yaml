@@ -1,0 +1,26 @@
+id: e_cephrina
+chapter: enemies
+order: 190
+group: Regular enemies
+title: Cephrina
+image: pdf:p168_1
+blocks:
+  - auto: enemy
+    of: [e_cephrina]
+  - heading: Location
+    since: "0.77"
+    text: |
+      Any place you call her: use [[i_cephrinaeye]] to summon her, talk to her and choose to fight.
+      You get the eye the first time you defeat [[e_elith|Elith]] in a fight.
+  - heading: Status ailments
+    text: This enemy can put you to sleep.
+  - since: "0.77"
+    text: |
+      Her Superstare puts the whole party to sleep, and when she sits on Celica's head she can take
+      over her mind, which also lowers your Willpower.
+  - heading: Notes
+    since: "0.77"
+    text: |
+      She is immune to confusion and sleep and regenerates some Health every turn. Light spells
+      ([[i_spellbook_lightbeam|Lightbeam]], [[i_spellbook_holyrain|Holy Rain]]) deal ×2.5 damage.
+      The [[i_bansheeblindfold]] protects you against sleep.

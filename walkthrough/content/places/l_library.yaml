@@ -1,0 +1,19 @@
+# Library - new section for 0.77.
+id: l_library
+chapter: places
+order: 15
+title: Library
+image: map:l_library
+blocks:
+  - text: |
+      The town library in the Western District, open from 06:30 to 00:00. It opens when you first meet
+      [[e_selena|Selena]] in the [[l_plaza|central plaza]] and she thinks she left her key here.
+
+  - heading: Events
+    list:
+      - "Selena's first events take place around the library and her house ([[l_witchhome|Selena's
+        home]]); see [[e_selena]]."
+      - "Once Morden's Fusemaster works, you have given Selena her key and Godrin has let you see the
+        puppet, you meet Silgri here. She asks you to find a book (the fusion book, which you get through
+        Godrin). After you return it, you meet her again at the desert ruins (see
+        [[l_deserttowncenter]])."

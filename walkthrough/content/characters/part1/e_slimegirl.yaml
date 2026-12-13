@@ -1,0 +1,243 @@
+# Violet - the mimic slime sealed in Morden's cursed box.
+# Text kept from shadow's 0.67 guide (p107-111), checked against the 0.77.5 code and
+# continued from 8.9 up to the current cap (9.9, the bar has 10 hearts).
+id: e_slimegirl
+aliases: [e_violet]
+chapter: characters
+order: 20
+title: Violet
+subtitle: (Slime girl)
+image: pdf:p107_1
+blocks:
+  - heading: Meeting conditions
+    text: |
+      For Violet you need to have finished getting rid of the ghost in the
+      [[l_abandonedhouse|Abandoned House]] (Nel relationship level 1 or more, specifically the
+      moment when [[e_ghost|Nel]] promises to keep a low profile and Evie promises to train you).
+
+      - explore the [[l_palmtree|Palmtree Spot]] until you meet the fisherman (win 3 battles there)
+      - return to the [[l_eastgate|Main Eastern Gate]] to trigger the event where Evie's spellbook is
+        stolen, and then go to her house to get it
+      - go to [[l_lab|Morden's Lab]] (after Morden has shown you how fusing works) to trigger the
+        event where the thieves steal Morden's cursed box
+      - go to the [[l_forest|Deepwood Forest]] to trigger an event that unlocks the
+        [[l_oldwell|Old Well]] location
+      - travel to this new location and you are done
+
+  - heading: Enemy drop
+    text: |
+      You don't get anything by defeating Violet (and beating her **lowers her bond by 0.7**). On the
+      other hand, the first 2 times she makes you climax she will leave behind a
+      [[i_darkorb|Dark Orb]].
+
+  - heading: Perks
+    text: |
+      By reaching level 3 in her relationship you get the slime suit
+      ([[i_slimesuit|Slime One-piece Suit]]): an armor for Celica with its own extra health and
+      magic bars. At level 5 you get the [[i_slimesuitfull|Slime Full-body Suit]], and from then on
+      Violet acts on her own in battle: she can cast one of Celica's spells as an extra attack, or
+      play with Celica, which restores a little health and magic. Later she can also turn into the
+      [[i_slimepanties|Slime Panties]] (level 6) and the [[i_slimesuitlatex|Slime Latex Suit]]
+      (level 7), whose head can take over Celica's body for a while (level 8).
+  - since: "0.77"
+    text: |
+      In the panties form she only plays with Celica (restoring 10% health and magic each time), and
+      how often she acts depends on your allure. In the latex form she casts Celica's spells, and once
+      she has seen Celica's Celestian form she can use the Celestian moves too.
+
+      Once she has moved into her lighthouse (level 9) she can also take a human form and join your
+      party as an ally, and [[l_lighthouseviolet|Violet's Lighthouse]] can be chosen as your home.
+
+  - heading: Events with other characters
+    list:
+      - "[[e_ghost|Nel]] has events with Violet once both have met (see Hidden events), and later
+        uses her with [[e_evie|Evie]]."
+      - The [[e_demoness|Demoness]] can steal Violet from you (she then wears her as panties) and has
+        an event where she uses Violet on Celica. You have to get Violet back from her before you can
+        continue Violet's relationship.
+      - text: "[[e_fargrim|Fargrim]] and the Mirage Marauders, [[e_mirania|Mirania]] (the lamia of
+          the Mirage Temple) and [[e_avalloc|Avalloc]] all take part in her later steps."
+        since: "0.77"
+
+  - heading: Increase relationship method
+    list:
+      - Let her win the fights against her (each loss gives about 0.5)
+      - When you have her as a slime suit, fight monsters while you are wearing her (0.1 per battle won)
+      - text: "Once Nel and Violet know each other, let Nel take over while you are wearing Violet:
+          both of their bonds go up"
+        since: "0.77"
+      - text: In the latex form, let Violet take over and play with Celica's body (0.1 each time),
+          or try to take her off, she sometimes kisses Celica instead (0.1)
+        since: "0.77"
+      - text: "From level 4 on, talk to her when she isn't on you: she shows you her \"new magic
+          spell\", charms Celica and puts herself back on her (0.2)"
+        since: "0.77"
+      - text: "After she has moved into her lighthouse: sleep there (with it set as your home), or
+          take her along as an ally"
+        since: "0.77"
+      - "Buy her relationship item ([[i_affection_slimegirl|Violet's Affection]]) from the
+        [[l_wagonshop|Wandering Wagon of Wonders]]. It appears once you have done the tour of the town
+        with her (level 2), fills her bar up to the next x.9 and costs 55 coins for every 0.1 it adds."
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.9"
+        text: let her win 2 battles against her
+      - range: "0.9 – 1"
+        text: let her win a 3rd time and an event will trigger where the guards come to investigate
+          and Violet hides you in the well while playing with you
+      - range: "1 – 1.9"
+        text: let her win the fights against you, 2 fights needed (talk to her at the Old Well and
+          choose to fight her)
+      - range: "1.9 – 2"
+        text: fight against her in the morning (between 7:00 and 15:30) and lose. This time when the
+          animation ends you will still be wearing her, and you will take her on a tour of town, this
+          takes all day (if your relationship with Nel is high enough she will appear briefly when you
+          leave Celica's house in the cutscene)
+      - range: "2 – 2.1"
+        text: talk to her, a different conversation will ensue where she tells you about her past
+      - range: "2.1 – 2.9"
+        text: let her win the fights against you
+      - range: "2.9 – 3"
+        text: go to the Old Well and an event will trigger where she can do magic, now she will force
+          you to wear her, gaining the slime suit
+      - range: "3 – 3.9"
+        text: either remove her and let her win again, rinse and repeat, or fight monsters while
+          wearing Violet. From now on, every time she wins a fight she puts herself back on you
+      - range: "3.9 – 4"
+        text: for this you need to complete [[e_selena|Selena]]'s event, get her memento back, she will
+          reward you with the [[i_spellbook_charm|Book of Charm Spell]], learn it. If you have Violet
+          equipped remove her, then travel the map until her icon is displayed again at the Old Well
+          and visit her with at least half of your magic, she will charm you and use you for magic,
+          and that's the event
+      - range: "4 – 4.9"
+        text: either remove her and let her win again, rinse and repeat, or fight monsters while
+          wearing Violet
+      - range: "4.9 – 5"
+        text: go to the Old Well (it works whether she is waiting there or you are wearing her), now
+          you got the full body slime suit, and Violet can execute an attack when you battle enemies
+      - range: "5 – 5.9"
+        text: either remove her and let her win again, rinse and repeat, or fight monsters while
+          wearing Violet
+      - range: "5.9 – 6"
+        text: again, remove her (it can take several tries to tear her off), travel the map until her
+          icon appears at the Old Well, and visit her while wearing the [[i_miniskirt|Mini Skirt]]
+          from your starting clothes. A new option "…" appears when talking to her, select it and an
+          event will take place where Morden chases you to the docks, where Violet takes the form of
+          panties, now you have obtained the slime panties
+        since: "0.77"
+      - range: "6 – 6.9"
+        text: either remove her and let her win again, rinse and repeat, or fight monsters while
+          wearing Violet
+      - range: "6.9 – 7"
+        text: |
+          for this part you need to continue the story first, to the point where you gain entry to
+          the desert town (unlock the [[l_pyramid|Ancient Pyramid]] and then go back to the ruins to
+          trigger the event where Jack reveals who he is). You also need to have found the
+          [[l_tailorshop|Tailor Shop]] (the tailor shows up in the [[l_plaza|Central Plaza]] once you
+          have mastered 4 skills).
+
+          Now with that done, while carrying Violet (any form will do), go to the
+          [[l_eastgate|Main Eastern Gate]] of Agranor. After the event where Violet wants to join the
+          thieves, go to the [[l_deserttownpalace|Asayuh Palace]], talk to Joanna about joining the
+          Mirage Marauders (you meet [[e_fargrim|Fargrim]]).
+
+          Finally just visit the tailor while carrying Violet to trigger the final cutscene and reach
+          bond level 7, you will get the latex slime suit
+      - range: "7 – 7.9"
+        text: either remove her and let her win, or while wearing her go monster hunting
+      - range: "7.9 – 8"
+        text: |
+          the day after the tailor event, go to the [[l_deserttownhideout|Mirage Marauders' Hideout]]
+          in the desert town with Violet for the new event to take place (a scouting trip to
+          [[l_auction|Giltlock's Auction House]]). From this point on, when you use Violet in the latex
+          suit mode and her head emerges from Celica's shoulder, she will be able to take over, having a
+          function like Nel: she explores, plays with Celica's body or goes home, and after some time she
+          releases the control to Celica
+      - range: "Note"
+        text: from now on, you can ask Violet to release you and also move around even if she binds
+          your arms
+      - range: "8 – 8.5"
+        text: besides the previous forms of gaining affection points, you can also let her take over
+          Celica and when she masturbates her affection will go up
+      - range: "8.5"
+        text: once her bond is at least 8.5, go to the Mirage Marauders' Hideout with Violet at night
+          (between 20:00 and 4:00), talk to Fargrim and choose "Mirage Marauders business…", then
+          "I'm ready…" to do the heist at the auction house
+        since: "0.77"
+      - range: "8.5 – 8.9"
+        text: |
+          the treasure hunt in the desert (the bond keeps rising with the usual methods along the way):
+
+          1. Visit the Mirage Marauders' Hideout in the morning (between 6:00 and 12:00) with Violet:
+             Fargrim has found the Mirage Temple.
+          2. Go to the [[l_miragetempleentrance|Mirage Temple Entrance]], talk to Fargrim and say you
+             are ready for treasure hunting. You meet [[e_mirania|Mirania]], the lamia of the temple.
+          3. This next step waits for Nel's story: Celica must have lost her body to
+             [[e_icearmor|Glace]], you must have watched Nel's past in
+             [[l_dwarflabtank|Galgatin's Time-Machine]], and then talked to Nel at home until she tells
+             you about her past. Wait 3 days after that talk and at least 2 days after meeting Mirania.
+          4. With Violet, go to the [[l_miragetemple_inscribedwall|Mirage Temple Inscribed Wall]]:
+             Mirania wants something sweet she has never tasted.
+          5. Get a [[i_honeyjar|Honey Jar]] (you get it the first time you beat
+             [[e_bellona|Bellona]]), then talk to Mirania in the [[l_miragetemple|Mirage Temple]] with
+             Violet, ask about the sweet thing and give her the jar. She reveals the wall.
+          6. Talk to Fargrim at the hideout as Celica, "About the Mirage Temple's inscription…": he
+             lends you [[i_forklockpick|Fargrim's Special Lockpick]].
+          7. Wait 2 days, then visit the hideout during the day with Violet: Fargrim asks you to find
+             the Marauders a new hideout.
+        since: "0.77"
+      - range: "8.9 – 9"
+        text: |
+          fill her bar to 8.9. You also need to have advanced the Celestian form story to the point
+          where Avalloc suggests the hot springs. Then visit the [[l_mystictower|Mystic Tower]] with
+          Violet before evening: Violet gets a lighthouse and shows you her human form.
+
+          The next day, go to the [[l_lighthouse|Lighthouse]] and Violet will redecorate it with her own
+          slime bed. You reach level 9 and [[l_lighthouseviolet|Violet's Lighthouse]] becomes her home
+          (you can also set it as your home)
+        since: "0.77"
+      - range: "9 – 9.9"
+        text: |
+          wear her in battle, take her along as an ally, or sleep at Violet's Lighthouse with it set as
+          your home: there is a good chance she visits Celica in bed during the night, which raises her
+          bond a lot. From now on you can talk to her to switch between her slime and human forms, or
+          ask her to become your outfit again
+        since: "0.77"
+
+  - heading: Hidden events
+    list:
+      - text: |
+          **Nel meets Violet.** Nel and Violet must first notice each other: Nel must see Violet at your
+          home (she sees her during the town tour if your Nel relationship is high enough, or later
+          whenever you wear Violet once Nel's relationship is at level 5), and Violet must see Nel
+          possess Celica (let Nel take over while you are wearing Violet). Then, with Nel's relationship
+          at level 5 or more and the slime suit obtained, remove Violet before going to bed: Nel will
+          take control and go get Violet for an event at the well, you wake up the next day with Violet
+          already equipped. This event is hidden because you don't need it to continue with Violet's
+          or Nel's relationship, but it is needed for the next one, and Nel can only take over while
+          you wear Violet once they know each other.
+        since: "0.77"
+      - |
+        **Nel, Evie and Violet.** For this event you need to have already watched the previous hidden
+        event and also have Evie as your girlfriend (have watched her last event where Nel goes and has
+        sex with Evie), and Violet must be at least at the slime panties stage. Carry Violet, have no
+        allies with you and be somewhere quiet between 7:00 and 23:00: Nel will possess you and go have
+        sex with Evie using Violet as a dildo. If that doesn't happen then ask Nel to take over and she
+        will go to Evie's house with Violet. (The Demoness event with Violet is optional, it only
+        changes the scene a little.)
+      - text: |
+          **Violet visits Evie.** After the auction heist, and once the previous event has happened,
+          roam around alone while carrying Violet (no allies, nobody else around, Evie at her usual place): Violet
+          will take over and pay Evie a visit herself. This can repeat (at most once every 2 days) and
+          raises both Evie's and Violet's bonds.
+        since: "0.77"
+      - text: |
+          **Violet's Celestian form.** Transform into your Celestian form in battle while wearing
+          Violet in her latex form. Violet learns to trigger the transformation herself, and from then
+          on she can use it when she takes over.
+        since: "0.77"
+
+  - text: As of version 0.77.5 this is as far as her relationship goes (max bond 9.9, the bar
+      has 10 hearts).
+    since: "0.77"

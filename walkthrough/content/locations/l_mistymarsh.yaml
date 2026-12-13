@@ -1,0 +1,50 @@
+# Misty Marsh (PDF p51).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_mistymarsh
+chapter: locations
+order: 100
+title: Misty Marsh
+image: pdf:p051_1
+blocks:
+  - heading: How to unlock
+    text: |
+      As a requirement to enter this location, you first need to have explored the
+      [[l_spidercave|Spider Cave]] at least once and to have found Liam at the
+      [[l_desertruins|Sundry Celestian Ruins]] (or let a day pass after Liam met Avalloc at the Inn). Go
+      to the [[l_guild|guild]], where a cutscene with the elves (the King of the Elves) will take place.
+      After that talk with [[e_bert|Bert]], ask "Are there any new assignments?" and this location will be
+      unlocked. Bert suggests you don't go alone.
+    since: "0.77"
+
+  - text: |
+      The enemies here can confuse you, so bring [[i_anticonfusion_potion_1|Anti-Confusion potions]].
+      The [[i_spirellflower|Spirell flower]] they need drops here.
+    since: "0.77"
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      Groups of three [[e_cyclopus_A|Cyclopus]], level 45 in the morning up to 49 before dawn.
+
+  - heading: Events
+    list:
+      - text: "Your first visit has a short scene (Evie and Galiene comment if they are with you)."
+        since: "0.77"
+      - text: "After you have won **5 battles** here, exploring you will be able to reach the
+          [[l_eleth|Eleth elven enclave]], hidden behind a large tree."
+        since: "0.77"
+      - text: "Once [[e_avalloc|Avalloc]] has given you the light spellbook at the
+          [[l_mystictower|Mystic Tower]] and you have won at least one battle here, going to the guild
+          triggers a meeting with the leader of the Order of Mages. It is needed for Liam's story to
+          continue (see [[l_oasis|Sundry Oasis]])."
+        since: "0.77"
+      - text: "When you do the quests to obtain the Dark Nova spellbook: after you have met
+          [[e_miriam|Miriam]] at [[l_waterway|Fairlily Lake]] (at least a day earlier) and talked with
+          [[e_selena|Selena]] in her demon form, exploring here **alone** you will find Miriam again. You
+          will have multiple fights ahead of you (the cyclopes are level 70 here). It's recommended that
+          you are level 80, have the arcane ring fully upgraded and wear Violet in the full body suit for
+          the chance of a second attack."
+        since: "0.77"

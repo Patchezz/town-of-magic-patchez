@@ -1,0 +1,93 @@
+# Main story part 5. From shadow's pages p54-57, p85, p88 and checked against 0.77.5:
+# renpy_events_silgri.rpy, renpy_events_godrin.rpy, renpy_events_liam.rpy (Graham), renpy_events.rpy
+# (dwarf gate), renpy_events_cornel.rpy, renpy_events_maid.rpy, renpy_events_mansion.rpy,
+# pass_time.rpy (which masquerade can happen when), renpy_events_dwarfwarrior.rpy,
+# renpy_events_margarilda.rpy, renpy_events_galgatin.rpy, renpy_events_timemachine.rpy,
+# scheduler.rpy lines 158-251.
+id: q_main_5
+chapter: quests
+order: 6
+title: "Main story 5: The masquerades and the dwarves"
+subtitle: (Emerline Falls, Fairlily Lake, the Count's parties, Dirn Kibhar and the time machine)
+image: chibi:dwarfking
+blocks:
+  - text: |
+      A dwarf scholar sends you north to the waterfalls, where Liam meets a mysterious swordsman,
+      Graham, and you reach the gate of the dwarf city, Dirn Kibhar. The guard won't let you in, but
+      Count Cornelius' masquerade parties turn out to be the way in. In the dwarf city you meet the
+      inventor [[e_galgatin|Galgatin]] and his time machine.
+
+  - heading: Before you start
+    list:
+      - text: "This part needs [[e_silgri|Silgri]]'s little quest, which depends on two side stories.
+          Silgri shows up at the [[l_library|library]] once [[e_selena|Selena]] has her house key back,
+          Morden has shown you the Fusemaster, and [[e_godrin|Godrin]] has let you see the talking
+          mannequin. Godrin works at the [[l_toystore|toy store]] once you have seen the toymaker's
+          puppet ([[e_puppet|Candy]]) at night, which is the end of the toymaker's shoe quest (the
+          shoe comes from the black cat in the plaza). Ask Godrin \"What happened to that talking
+          mannequin?\"."
+        since: "0.77"
+
+  - heading: Steps
+    steps:
+      - text: "Talk to Silgri at the library. He asks you to find the Book of Illusions that the
+          toymaker borrowed. Ask Godrin at the toy store \"Do you know where the toymaker is…?\" and
+          you get the [[i_fusionbook|Book of Fusions]] instead. Give it to Silgri (\"I found the
+          borrowed book, kind of…\")."
+        since: "0.77"
+      - Now that the desert town is open (part 4), go to the [[l_desertruins|Sundry Celestian Ruins]]
+        where the dwarf is investigating. He tells you of the dwarf town, but you need to go to the
+        [[l_waterfall|Emerline Falls]] first; this unlocks it.
+      - "For the next event to trigger, you need to have talked with Avalloc in the Mystic Tower about
+        Celica's Celestian origins, and Liam must have his sword back. Now explore the Emerline Falls
+        **alone** (enemies level 60–64). After winning 3 battles there Liam \"joins\" your party, and
+        the [[l_waterway|Fairlily Lake]] is unlocked. Continuing with the event you meet
+        [[e_graham|Graham]]: Liam fights him alone for a few turns (you only watch)."
+      - "Explore the Fairlily Lake (enemies level 65–69). After winning 3 battles there you
+        finally reach the [[l_dwarfcitydoor|Dirn Kibhar entrance]], but the guard will not let you
+        pass. (Around the same time you meet [[e_miriam|Miriam]] here, the start of the
+        [[q_dark_nova|Darknova spellbook]] quest.)"
+      - text: "The Count's invitation: once you have seen the Graham scene, the lighthouse meeting and
+          the Order of Mages scene, and the maid has given you the Forsaken Keep key (part 3), go to the
+          guild. Count Cornelius invites you to his masquerade dinner parties."
+        since: "0.77"
+      - text: "To attend a party, go to [[l_mansion|Gergant's Mansion]] and talk to the
+          [[e_maid|maid]]: \"About the masquerade party…\", then \"I'm ready!\". She dresses you for the
+          party and it starts right away. There is at most one party a day, and the maid tells you when
+          none is planned. The first party is with [[e_edgar|Captain Edgar]], who talks to you about
+          your parents."
+        since: "0.77"
+      - text: "Go to another party on a later day (this one needs the Dirn Kibhar entrance found). A
+          very persistent dwarf in a mask chases you around until a masked swordsman sends him away. The
+          dwarf leaves you the [[i_dwarfcrest|Dwarven Royal Crest]]."
+        since: "0.77"
+      - text: "Go back to the Dirn Kibhar entrance and talk to the [[e_dwarfwarrior|Dwarf Guard]]: show
+          him the crest. The [[l_dwarfcitycenter|Dirn Kibhar Center]] and the
+          [[l_mine|Dirn Kibhar Mine]] are unlocked. Just entering the new place and opening the map
+          shows them."
+        since: "0.77"
+      - Explore the Mine at least once (enemies level 70–74), then come back to the Dirn Kibhar Center
+        for an event where you meet [[e_margarilda|Margarilda]], the dwarf that makes pastries, and the
+        [[l_bakery|Sweetway Bakery]] is unlocked.
+      - While exploring the Mine (after 3 wins there) you find a robot boy, [[e_rusty|Rusty]], in trouble.
+        A fight takes place and you meet Galgatin; [[l_dwarflab|Galgatin's lab]] becomes available.
+      - text: "Let a day pass and visit Galgatin's lab (this needs Avalloc to know you are a Celestian,
+          from part 4). Rusty and Galgatin attempt to time travel. Then talk to Galgatin: \"Can't we use
+          the time machine to get Rusty back?\" and say yes three times for your first trip in the time
+          machine."
+        since: "0.77"
+      - text: "Let a day pass and go to Galgatin's lab again for a second trip, about Celica's past.
+          This second trip is **required** for the end of the main story (part 9) and for
+          [[e_elith|Elith]]'s relationship."
+        since: "0.77"
+      - Go on to [[q_main_6|part 6]].
+
+  - heading: Optional
+    list:
+      - text: "A third masquerade, where you meet Domenea, becomes available only far into the
+          [[e_demoness|Demoness]]'s relationship. Later the masquerades are used again by the main story
+          (parts 7 and 9)."
+        since: "0.77"
+      - text: Galgatin's time machine has more trips later, about [[e_ghost|Nel]]'s past and others.
+          See the [[l_dwarflab|lab]] page.
+        since: "0.77"

@@ -1,0 +1,19 @@
+id: e_darkfairy_A
+aliases: [e_darkfairy_B]
+chapter: enemies
+order: 50
+group: Regular enemies
+title: Dark Fairy
+image: char:darkfairy
+blocks:
+  - auto: enemy
+    of: [e_darkfairy_A, e_darkfairy_B]
+  - heading: Status ailments
+    text: This enemy can put you to sleep.
+  - heading: Notes
+    text: This enemy can heal themselves, and also has a wind based attack (Tornado).
+  - since: "0.77"
+    text: |
+      Each fairy can cast her sleep spell only once per battle. Getting hit wakes a sleeping
+      character up, and an [[i_antisleep_potion_1]] cures it. When two fairies come together, finish
+      one before she can heal the other.

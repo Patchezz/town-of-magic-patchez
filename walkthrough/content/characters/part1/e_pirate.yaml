@@ -1,0 +1,218 @@
+# Capt. Ceres - the ghost pirate captain of the Emerald Galleon.
+# Text kept from shadow's 0.67 guide (p123-127), checked against the 0.77.5 code and
+# continued from 4.9 up to the current cap (5.9, the bar has 6 hearts).
+id: e_pirate
+chapter: characters
+order: 60
+title: Capt. Ceres
+subtitle: (Ghost pirate)
+image: pdf:p123_1
+blocks:
+  - heading: Meeting conditions
+    text: |
+      First of all, you need to have unlocked the [[l_pyramid|Ancient Pyramid]]. After that, if you
+      just unlocked it, travel to another location and then back to the
+      [[l_desertruins|Sundry Celestian Ruins]] to trigger an event where you meet a woman from the
+      desert town. You will go to the [[l_deserttowngate|Asayuh Main Gate]], be able to pass the
+      gate and meet the prince of the town, who will ask you to get rid of the ghost ship that
+      appears in the port after midnight. The [[l_deserttownport|Asayuh Port]] is unlocked.
+
+      Equip the [[i_spirit_stone|Spirit Stone]] (you need it to see the ghost), have
+      [[i_energy_potion_1|energy potions]] and use the [[i_wait_hourglass|Magic Hourglass]] to pass
+      the time, then go to the port **between 0:00 and 3:30** (use your potions to stay awake).
+
+      You will see the ghost ship and a ghost pirate. Talk with her: she will ask for help and tell
+      you about a magic mirror that can take you to the ship. It is hidden in a cave north from
+      there, the [[l_deserttowncave|Blacksand Cave]], which is sealed. Reciting the secret phrase
+      yourself does nothing: you need a swordswoman, [[e_galiene|Galiene]], to open it.
+      (Asking [[e_faylen|Faylen]] about it only gives you that hint.)
+
+      Go back to Galiene's place and ask her to go monster hunting, then return to the Blacksand
+      Cave **with Galiene in your party** and the event will trigger: Galiene opens the
+      [[l_deserttowntreasurecave|Treasure Cave]], Ceres tries to take her body, and then drags you
+      to her ship, where you fight Capt. Ceres right away.
+  - since: "0.77"
+    note: |
+      The fight starts immediately after the cave opens, so save and prepare before you bring
+      Galiene there. Ceres is at least level 45 (or your level, if you are higher). The
+      [[i_magicmirror|Magic Mirror]] itself is found the next time you enter the Treasure Cave.
+      Before Ceres' bond reaches 3, the ship can only be reached with the mirror between 0:00 and
+      4:00, and not on a day you already fought her.
+
+  - heading: Enemy drop
+    text: |
+      Defeating her the first time will give you the [[i_iceflake|Ice Flake]].
+      Don't keep beating her later on, though: once Galiene's "returns" event has happened
+      (see below), every win against Ceres lowers her bond by 0.1.
+
+  - heading: Perks
+    list:
+      - "This character will possess [[e_galiene|Galiene]] and you can have her as a teammate. It
+        adds to Galiene's moveset the ability to summon a ghost sword, the sword filling the third
+        party slot as long as it stays alive."
+      - Also, unlike Galiene, she will not try to free Celica if she is bound by an enemy.
+      - text: "After the 5.9 events (Galiene learns the \"shark\" move), Ceres-in-Galiene also gets
+          **Shark Strike**, an attack that hits all enemies."
+        since: "0.77"
+      - text: "The ship, the [[l_ghostship|Emerald Galleon]], becomes a place you can visit with the
+          [[i_magicmirror|Magic Mirror]], with the [[l_captaincabin|Captain's Cabin]],
+          [[l_sleepquarters|Sleeping Quarters]], [[l_galley|Galley]] and
+          [[l_quarterdeck|Quarterdeck]]. Later Ceres' crew can borrow bodies (yours included)."
+        since: "0.77"
+
+  - heading: Events with other characters
+    text: |
+      Besides Galiene, her events are tied to [[e_ghost|Nel]]'s relationship. Also, while you
+      progress her story she will ask you to bring more people for her ghost crew to possess; you
+      bring [[e_faylen|Faylen]] (for Cindy).
+  - since: "0.77"
+    list:
+      - "Her crew: Penelope (the ghost pirate from the port), Cindy (takes Faylen's body), Valen
+        (gets mixed up with Liam's body), Elize and Clara (who end up borrowing Celica's body), and
+        Tessa (Drylia's body). Most of their scenes are side stories, see Hidden events."
+      - "[[e_drylia|Drylia]], the spirit medium, can be recruited into the crew later."
+      - "Lucan (Galiene's brother, [[l_groceryshop|Grocery Shop]]) worries about his missing sister."
+
+  - heading: Increase relationship method
+    list:
+      - Let her possess Galiene and have her as a teammate fighting monsters (each won battle gives
+        +0.1). Until her 5 – 5.9 events she charges you 100 coins every time she joins.
+      - text: "Some scenes raise her bond: Ceres kissing Celica when she wins a fight against you
+          (after Galiene's \"returns\" event), and, once Nel and Galiene are close, the scenes Nel
+          starts when she takes over Celica's body (she sometimes takes you to Galiene)."
+        since: "0.77"
+      - "Buy her relationship item, [[i_affection_pirate|Capt. Ceres' Affection]], from the
+        [[l_wagonshop|Wandering Wagon of Wonders]]. It is offered once Ceres has played with
+        Galiene's body on the ship (after Lucan's visit to the guild), and costs 55 coins for every
+        0.1 it fills (up to x.9)."
+
+  - heading: Relationship levels
+    text: |
+      For her you need to first trigger certain events before you can start her relationship
+      (gain levels).
+  - steps:
+      - First you have to let her possess Galiene. For that, bring Galiene to fight Ceres (the
+        fight when you open the cave, or later use the mirror after midnight with Galiene in your
+        party and talk to Ceres) and lose or use the give up command.
+      - The next night visit the ship again and the possessed Galiene will meet you.
+      - text: Now let her keep Galiene for some days. She must have had Galiene for **3 days** in
+          total.
+        since: "0.77"
+      - Now visit the [[l_guild|guild HQ]]: Lucan comes to ask about his missing sister.
+      - After the event, visit the pirate ship again (after midnight).
+      - text: Now go to Galiene's place, the [[l_gardencafe|Garden Cafe]], where Ceres pretends to
+          be Galiene. (When you visit Lucan's store, another event will occur; it's not necessary
+          for the progress, but nice to have.)
+        since: "0.77"
+      - Now you can start improving your relationship with Ceres.
+  - levels:
+      - range: "0 – 0.9"
+        text: Have Ceres (possessing Galiene) as a teammate and fight monsters (you need to give
+          her 100 coins).
+      - range: "0.9 – 1"
+        text: |
+          Visit the pirate ship after midnight with Ceres-Galiene, talk with the ghost pirate on the
+          deck and the [[l_captaincabin|Captain's Cabin]] will become available (if Galiene is in
+          your party, leave her first). Talk with Ceres (in Galiene's body), asking for Galiene
+          back: she will ask you to return her from time to time, accept the deal.
+      - range: "1 – 1.9"
+        text: Have Ceres possess Galiene again (lose a fight against her with Galiene in your party)
+          and go fight monsters (she will ask you again for 100 coins).
+      - range: "1.9 – 2.8"
+        since: "0.77"
+        text: |
+          First you have to improve your relationship with Nel (relationship level 9, the event
+          where she meets the spirit medium and returns your body), and **Galiene's own bar must
+          also be at 1.9** (bring her, unpossessed, along to fight monsters). Then, with Ceres
+          inside Galiene's body, visit her cabin: she will ask you to trick people into the pirate
+          ship so her people can possess them. Celica will refuse, and instead will ask to bring
+          Nel to the ship.
+
+          Talk with Nel about the **Emerald Galleon Pirates** (it's a new option, you can't miss
+          it; you have to be alone with her). After that you will get a new cutscene and her
+          relationship will jump to about 2.8 instead of the normal 2 (Galiene's too).
+      - range: "2.8 – 2.9"
+        text: Have Ceres possess Galiene and go fight monsters.
+      - range: "2.9 – 3"
+        text: |
+          You first need to improve Nel's relationship until she has given you your first spirit
+          training lesson (around her level 9.x). If you ask Nel to take over, she will take you
+          (and Galiene) to Ceres' ship, where Ceres will ask you to bring more people for her crew
+          and will move the ship inside the cave.
+
+          The ship moves into the [[l_deserttowntreasurecave|Treasure Cave]] (later it sails out
+          to sea some days), and from now on you can use the mirror to reach it at any time of day.
+          Cindy and Valen wait in the Treasure Cave.
+      - range: "3 – 3.9"
+        text: Have Ceres possess Galiene and go fight monsters.
+      - range: "3.x"
+        since: "0.77"
+        text: |
+          By the requirements of the spirit training you should have Nel's relationship at level
+          10. Once Ceres' bar is above 3.0 (one won battle is enough), call Nel and ask her to take
+          control: she will take you to the ghost ship where Ceres and Galiene are waiting.
+          From now on Nel sometimes brings Celica to Galiene on her own when she takes over.
+      - range: "3.9 – 4"
+        text: |
+          For this you now need Faylen's relationship started (be able to possess her) and at level
+          1, and of course Ceres must be possessing Galiene. Go to the Treasure Cave **as Faylen**,
+          talk to Cindy (one of Ceres' crew) and offer her the body ("Do you want to have this
+          body?" → Yes). Now return to your body and ask Nel to take control.
+
+          Instead of Nel going to explore she will tell you to continue with the spirit training and
+          get yourself ejected. Galiene/Ceres will choose this moment to enter Celica's house; at the
+          end of the event you will meet Valen.
+
+          By this point the quest of getting rid of the ghost ship is almost done: visit the
+          [[l_deserttownpalace|Asayuh Palace]] for a new event to take place, and then the
+          Treasure Cave. The palace event also needs the masquerade where you meet the
+          [[e_demoness|Demoness]], and Cindy must still be in Faylen's body.
+      - range: "4 – 4.9"
+        text: Have Ceres possess Galiene and go fight monsters.
+      - range: "4.9 – 5"
+        since: "0.77"
+        text: |
+          Make sure Ceres is in Galiene's body and **not** in your party. Then use the mirror and
+          visit her in the [[l_captaincabin|Captain's Cabin]] **during the day (7:00 – 17:00)**.
+          She isn't there: look for her around the ship, the [[l_galley|Galley]] and the
+          [[l_quarterdeck|Quarterdeck]] open up, and you find her sunbathing.
+
+          From now on, during the day (6:00 – 19:55), when the ship is out at sea and Galiene is
+          not with you, Ceres sunbathes on the Quarterdeck in Galiene's body.
+      - range: "5 – 5.9"
+        since: "0.77"
+        text: |
+          Have Ceres possess Galiene and go fight monsters. There are three more events here:
+
+          1. Galiene's bar must be at 2.9. At least one day after the 4.9 – 5 event, visit the
+             [[l_quarterdeck|Quarterdeck]] while Ceres is sunbathing. Galiene (as a spirit) admires
+             what Ceres does with her body, and Ceres agrees to visit Lucan. (Galiene goes to 3.)
+          2. At least one day later, visit the [[l_gardencafe|Garden Cafe]] alone. Ceres learns a
+             shark move with Galiene's body, and [[l_galienehome|Galiene's home]] is unlocked.
+          3. With Ceres in Galiene's body (lose a fight against her if needed), call Nel so she is
+             with you, then go to Galiene's home and talk to Galiene ("Talk"). If Nel isn't there,
+             Ceres just tells you to call her.
+  - text: |
+      As of version 0.77.5 this is as far as her relationship goes (5.9, the bar has 6 hearts).
+
+  - heading: Hidden events
+    since: "0.77"
+    list:
+      - "From the 1.9 – 2.8 event on, talking to Ceres' spirit on the ship with Galiene in your
+        party gives an \"About Galiene…\" option: Ceres simply takes Galiene's body again, no
+        fight needed."
+      - "Late at night, Ceres-in-Galiene can be found playing with Galiene's body; talking to her
+        then gives a short scene."
+      - "Ceres' past: after her 5 event and Valen's hero event, and once you have seen Nel's second
+        memory in [[l_dwarflabtank|Galgatin's Time-Machine]], the time machine can show how Ceres
+        and her crew were cursed."
+      - "The spirit medium: once Drylia has given back the Spirit Stone (Nel's story), Nel is level
+        10, Penelope has already borrowed your sleeping body (see below) and Ceres is in Galiene's
+        body, visiting the ship has Ceres ask you to recruit
+        [[e_drylia|Drylia]] into the crew. Tessa later takes her body."
+      - "Penelope and Elize: after you meet Elize, visit the [[l_galley|Galley]]; Penelope's
+        bedroom opens and you get the [[i_corsairpanties|Corsair Panties]]. Later Penelope offers
+        you her bed, takes your sleeping body, and Elize and Clara get involved; getting Celica's
+        body back from Elize can give you the [[i_twintails|Twintails]] hairstyle."
+      - "Valen and Liam: after the palace event, Valen becomes a hero with Liam's body; two days
+        later Liam asks you, in the Galley, to help him get his body back."

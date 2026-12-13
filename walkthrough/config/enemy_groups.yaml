@@ -1,0 +1,20 @@
+# Which entries of data/generated/enemies.yaml count as fought or allied enemies.
+#
+# The game uses one `Enemy` class for everything that can appear in a battle OR a
+# conversation, so the data has ~240 entries. `tom-build --check` counts every one of them
+# as an enemy (and tells how many have a section of their own) except:
+#
+#   1. the entries below (`exclude`), each with its reason;
+#   2. any entry that has no attacks, no drops and is not a companion: story characters
+#      and shop keepers, their outfit / mask / child / spirit forms, and unused objects.
+#      They are never fought. (Rule: `exclusion_reason` in src/townofmagic/walkthrough/enemies.py)
+#
+# Grouping (no configuration needed): enemies that appear while exploring go under the map
+# area of their first location; bosses, story fights and anything not met while exploring
+# go under "Bosses and story fights"; allies go under "Companions and allies".
+#
+# `tom-build --check` reports any entry of the data that is neither classified nor
+# excluded, or an id below that does not exist.
+exclude:
+  e_celica: the player character
+  e_celicaspirit: Celica's spirit form (the player, not an enemy)

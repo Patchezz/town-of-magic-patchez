@@ -1,0 +1,19 @@
+# One place for host-specific settings and the list of releasable components.
+# To publish on GitLab or Codeberg, change `release_base_url` only.
+[project]
+name = "TownOfMagic"
+game = "Town of Magic"
+release_base_url = "https://github.com/Patchezz/town-of-magic-patchez/releases/tag"
+
+# component id = tag prefix. `version_file` holds game_version + revision.
+[components.walkthrough]
+title = "Walkthrough"
+package_name = "Walkthrough"
+version_file = "walkthrough/version.toml"
+description = "The illustrated guide (this website, also as a downloadable offline copy)."
+
+[components.mclg]
+title = "MCLG mod"
+package_name = "MCLG"
+version_file = "mods/mclg/mod.toml"
+description = "MCLG mod as a patch file. Drop it into the game's game/ folder."

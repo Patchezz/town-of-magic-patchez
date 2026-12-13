@@ -1,0 +1,50 @@
+name: tests
+# Called by publish.yml: nothing is deployed or released unless this passes.
+# The `game` tier needs the game's files and is local only (pytest skips it by default).
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Install the project and its dev tools
+        run: uv sync --locked
+      - name: Cache the Playwright browsers
+        id: browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+      - name: Install Chromium with its system libraries
+        run: uv run playwright install --with-deps chromium
+      - name: ruff check
+        run: uv run ruff check
+      - name: ruff format --check
+        run: uv run ruff format --check
+      - name: mypy --strict
+        run: uv run mypy
+      - name: pyrefly (strict)
+        run: uv run pyrefly check
+      - name: pytest (default tier)
+        run: uv run pytest
+      - name: pytest -m site (pages in a browser)
+        run: uv run pytest -m site
+      - name: pytest -m pdf (the A4 PDF)
+        run: uv run pytest -m pdf --basetemp=pytest-tmp
+      - name: Keep the built PDF when its test fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: built-pdf
+          path: pytest-tmp/**/*.pdf
+          if-no-files-found: warn

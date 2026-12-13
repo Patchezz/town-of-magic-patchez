@@ -1,0 +1,23 @@
+id: e_booty
+chapter: enemies
+order: 760
+group: Bosses
+title: Booty
+image: char:booty
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_booty]
+  - heading: When
+    text: |
+      Trapped in a glowing [[e_cellshroom_A|Cellshroom]] in the [[l_mushroomforest|Mushroom Forest]], after you have
+      freed [[e_busty|Busty]] and are wearing her. Defeat that Cellshroom in your Celestian form to free her (see
+      [[q_velvetia]]). Afterwards she can join the fights in the [[l_cursedcitadel|Cursed Citadel]] at level 90 or
+      your level if higher, as long as you are not wearing her.
+  - heading: Status ailments
+    text: |
+      Nothing.
+  - heading: Notes
+    text: |
+      Busty's counterpart, living underwear. All of her attacks are lewd: she grabs Celica's bottom, takes it
+      off and molests her. Once freed you can wear her as Celica's bottom.

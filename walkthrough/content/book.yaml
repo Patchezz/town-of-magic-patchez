@@ -1,0 +1,47 @@
+title: Town of Magic guide
+byline: Created by shadow · updated by Patchez for 0.77.5
+game_version: 0.77.5
+game_series: "0.77"          # sections/blocks with `since: "0.77"` get a "new" badge
+cover_image: pdf:p001_1
+intro: |
+  This guide has been created to help you guys with quests, item locations, fuse items,
+  and the relationship guide.
+
+  It started as shadow's PDF guide (last edition: version 0.67.009). This edition keeps
+  that guide's structure and text, checks it against version **0.77.5**, and
+  adds everything that came after. Choose a version in the top bar (**Highlight changes
+  since**) and everything that is new or changed after it is marked
+  <span class="since on">not in the 0.67 guide</span>.
+
+  Underlined names are links: click an item, place or character to jump to it.
+footer: |
+  Town of Magic guide · original guide by [shadow](https://attachments.f95zone.to/2023/12/3222779_Town_of_magic_guide_Ver_67_1_1.pdf) (last edition 0.67.009) · MCLG mod by [Fantasmic](https://f95zone.to/threads/town-of-magic-more-celica-less-grinding-mod-0-77-002b-deimus.139846/) · updated for 0.77.5 by Patchez ·
+  game by Deimus · see [Credits](index.html#credits).
+
+chapters:
+  - id: introduction
+    title: Introduction
+    blurb: important points, what's new, FAQ, tips, easter eggs
+  - id: items
+    title: Items
+    blurb: item lists, drop locations, clothes, spellbooks, spells, quest items, equipment
+  - id: locations
+    title: Locations
+    blurb: exploration zones, how to unlock them, drop lists and events
+  - id: places
+    title: Town, shops and other places
+    blurb: shops with prices, and places where events happen
+  - id: quests
+    title: Special quests
+    blurb: long quests for special items, spells and story
+  - id: characters
+    title: Character relationships
+    blurb: how to meet each character and raise the relationship, step by step
+  - id: story_characters
+    title: Story and side characters
+  - id: enemies
+    title: Enemies
+    blurb: elements, best and worst spells, locations
+  - id: achievements
+    title: Achievements
+    blurb: every achievement, with its icon, description and how to unlock it

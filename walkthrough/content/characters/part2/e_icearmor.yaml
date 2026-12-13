@@ -1,0 +1,192 @@
+# Glace - the living ice armor that steals Celica's body.
+# Text kept from shadow's 0.67 guide (p136-141), checked against the 0.77.5 code,
+# and continued up to the current end of her bar (5.9).
+id: e_icearmor
+chapter: characters
+order: 90
+title: Glace
+image: pdf:p136_1
+blocks:
+  - heading: Meeting conditions
+    text: |
+      For this character you first need to have Nel's relationship high enough that Celica has
+      learned to possess the puppet (around level 10), have started [[e_faylen|Faylen]]'s
+      relationship (the puppet has met Faylen in the forest), and you need to have been invited to and
+      attended the first masquerade party at the [[l_mansion|Count's mansion]] with Edgar. Evie must be
+      able to join your party (and not be possessed). If Evie's relationship is far enough along, some
+      interactions will play differently.
+
+      The quest will become available at the [[l_guild|guild]]: just go there and the maid from the
+      Count's mansion will ask you to retrieve an item from the [[l_keep|Forsaken Keep]].
+
+      Going there (with Evie) you will have a scripted battle where you will lose and Glace will take
+      your body. A couple of days will pass and you will be ejected from it, with no way to enter your
+      body. Go home and talk with [[e_ghost|Nel]]: she will eject Glace from Celica's body and Glace
+      will disappear for the moment.
+
+      Note: at this point her relationship bar will appear but you can't do anything for the moment.
+  - since: "0.77"
+    text: |
+      **Meeting for the second time**: you need to reach the [[l_icecave|Glacial Grotto]] in the snowy
+      valley. The first part is the same as in the [[q_celestian_form|Celestian form quest]]: once you
+      have gained access to the dwarf kingdom, a new event will be available at the
+      [[l_mystictower|Mystic Tower]], where you will learn about the springs in the Snowy Haven, and
+      the [[l_dwarfcitysnowdoor|Dirn Kibhar Northern Gate]] will become available. Go there and you
+      will find a frozen door; now the [[l_dwarfthroneroom|Throne Room]] will become available, go
+      there next. Now the [[l_liontemple|Lion's Temple]] will become available. It's in the Furnace
+      Fields map, look at the next image.
+  - image: pdf:p138_1
+    since: "0.77"
+    text: |
+      Go there and fight the guardian, a [[e_firegolem_A|fire golem]]; by this point you shouldn't have
+      any problem dealing with it. Its weaknesses are water and dark magic attacks. You will get the
+      [[i_inferno_globe|Inferno Globe]]. Now go again to the Dirn Kibhar Northern Gate and use the
+      Inferno Globe.
+
+      Now you need to go to the [[l_icecavedoor|Glacial Grotto Entrance]], where you will need a second
+      Inferno Globe. In 0.77.5 the second globe only appears in the Lion's Temple after:
+
+      - you have seen Glace's memory in [[l_dwarflab|Galgatin's]] time machine. Ask Galgatin "Can we
+        use time machine…?" once Nel's own time-machine memories have played (the second one is Leraie
+        visiting Nel again); the memory of Glace and Nel's past comes after them, one trip per day.
+      - the [[l_magmamounds|Magma Mounds]] are open in the Furnace Fields.
+
+      Then go back to the Lion's Temple and fight another fire golem (level 80 this time). Return to
+      the Glacial Grotto Entrance and use the second Inferno Globe.
+
+      You will fight Glace for a second time; now it is not a scripted battle. If you use Violet as a
+      full bodysuit, make sure that you don't lose her, because Glace will instantly possess you.
+      Either have her in panty mode with any outfit you like, or, if you go full bodysuit, make sure
+      to have potions available to restore Violet's health. Defeating her will give you the
+      [[i_icearmorfull|Ice Armor]].
+
+  - heading: Enemy drop
+    text: Every time you defeat her you will get/reclaim the [[i_icearmorfull|Ice Armor]].
+
+  - heading: Perks
+    text: |
+      You will get her armor once you defeat her. While you wear it, Glace slowly gains control
+      (it builds up over time, in and out of battle), and when she takes over she will level up for you if
+      you are not at max level. The downside is that she will change your equipment and spend your
+      money and items.
+  - since: "0.77"
+    list:
+      - "From 2 on, while Glace is in Celica's body and you are the [[e_puppet|puppet]], you can ask
+        her \"Let's go fight some monsters…\" (only the two of you). Battles you win together raise her
+        bond."
+      - "Her affection item, [[i_affection_icearmor|Glace's Affection]], can show up at the
+        [[l_wagonshop|Wandering Wagon of Wonders]] once she has taken over your body at least twice
+        and you have fought her at least once. It fills her bar up to the next x.9 and costs 55 coins
+        for every 0.1 it adds."
+      - "Where to find her while she has your body: during the day she walks around town (the
+        [[l_plaza|Central Plaza]], the [[l_eastgate|Main Eastern Gate]] or the [[l_dock|Old Harbor
+        Dock]], a different one each day); at night, once she lives with Vivi, at the
+        [[l_puppetshack|Puppet Shack]]."
+
+  - heading: Events with other characters
+    list:
+      - "She has an event with [[e_vivi|Vivi]] where she then moves to the puppet shack. From then on
+        Glace's and Vivi's stories go together, and several of Glace's steps need a certain bond with
+        Vivi (see [[e_vivi]])."
+      - text: "[[e_evie|Evie]]: Glace may use Celica's body to kiss Evie, which raises Evie's bond."
+        since: "0.77"
+      - text: "[[e_ghost|Nel]]: Glace's memory in the time machine and the 4.9 – 5 step need Nel's
+          story to have moved forward."
+        since: "0.77"
+
+  - heading: Increase relationship method
+    text: |
+      Let her take over, get your body back, repeat. Or, once you have raised her relationship beyond
+      0, you can buy her item to increase her relationship (see Perks).
+  - since: "0.77"
+    list:
+      - Wear her armor for a long time and let her take control. When she uses Celica's body for her
+        own fun, her bond goes up.
+      - From 2 on, go monster hunting with her as the puppet.
+      - Once Vivi works at the mansion, equip Glace's armor and talk to Vivi at the mansion.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.9"
+        text: Let her take over and get your body back, repeat it until you fill this bar.
+      - range: "0.9 – 1"
+        text: |
+          You need to have the [[i_dildo|Dildo]] (Nel's purple toy) in your items. Let her take over
+          your body, but now go talk to her as a spirit and select "Can't we find a way to work
+          together?", after that select "I suppose I can try to accept it…".
+
+          Now go possess the [[e_puppet|puppet]] and go back home: a new cutscene will play where you
+          get to meet [[e_vivi|Vivi]] (the maid from the Count's mansion) and she is a demon. Glace
+          moves to the [[l_puppetshack|Puppet Shack]] with her, and Vivi casts a spell on both Celica
+          and Glace. From now on, the longer Glace keeps your body and the more she uses it, the
+          stronger Celica's body gets, making it harder and harder for you to defeat her and get your
+          body back; you can go to Nel and ask her to help you get your body back.
+
+          Also, every time Glace gets ejected from Celica's body she now goes to the Puppet Shack
+          instead of the Glacial Grotto. The Puppet Shack is in the same map area as the Mystic Tower
+          and Galiene's home.
+      - range: "1 – 1.9"
+        text: |
+          Let her take over and get your body back, repeat it until you fill this bar, or you can buy
+          her item to instantly fill her bar.
+      - range: "1.9 – 2"
+        text: |
+          Once again let her take your body and go talk to her as the puppet in the Puppet Shack (at
+          1.9 she stays there). A new cutscene will play where Celica is being controlled with puppet
+          strings by Vivi and Glace.
+
+          From this point onwards, as long as Glace is possessing Celica's body and you are the puppet,
+          you can ask her to go monster hunting.
+      - range: "2 – 2.9"
+        text: |
+          Let her take over and get your body back, or buy her item to instantly fill her bar.
+        since: "0.77"
+      - range: "2.9 – 3"
+        since: "0.77"
+        text: |
+          [[e_vivi|Vivi]]'s relationship needs to be at 1 or more first (Glace has taken Celica's body
+          to bed with Vivi; see Vivi). Then, while Glace has your body, become the puppet and walk
+          around town during the day (07:00 – 17:00). Vivi and Glace take the puppet to the Count's
+          mansion to work as a maid, and Glace's bar goes to 3.
+      - range: "3 – 3.9"
+        since: "0.77"
+        text: |
+          Same as before. You can also equip Glace's armor and talk to Vivi at the mansion while she
+          works there.
+      - range: "3.9 – 4"
+        since: "0.77"
+        text: |
+          With Vivi at 2.1 or more, while Glace has your body, walk around town as the puppet during
+          the day again: you work at the mansion and meet Eeris, another maid. Raise Vivi to 2.9 and
+          Glace to 3.9, wait at least two days after meeting Eeris, then do the same once more. Eeris
+          takes a liking to Celica and Glace's bar goes to 4.
+      - range: "4 – 4.9"
+        since: "0.77"
+        text: Same methods as before.
+      - range: "4.9 – 5"
+        since: "0.77"
+        text: |
+          You first need to improve your connection with [[e_ghost|Nel]] until Celica's spirit has
+          learned the anchor skills (Nel's anchor training).
+
+          Then let Glace take your body, and as a spirit talk to her and choose "Can't we find a way
+          to coexist?" (not while Vivi is with her). She tells you to come back tonight. At night,
+          find Glace while she is alone with Vivi and talk to her as a spirit: choose "Glace, I want to
+          understand your perspective…". Celica's spirit becomes Glace's new panties for a while and
+          Glace's bar goes to 5.
+      - range: "5 – 5.9"
+        since: "0.77"
+        text: |
+          Same methods as before. When Glace beats you now, you can also choose to become her panties
+          instead of staying a spirit, and as a spirit you can ask her "Glace, give me my body back!".
+
+  - heading: Hidden events
+    list:
+      - Glace has a "memory event" in the time machine of the dwarves; going there you will see what
+        happened to her. In 0.77.5 this memory is required for the second Inferno Globe.
+      - You can use the Celestian form while wearing Glace. The armor will still be on, and if she
+        takes over while in Celestian form, she will discover this form and will be able to use it.
+        You can also use the Celestian form when fighting her from this point on.
+
+  - text: |
+      As of version 0.77.5 this is as far as her relationship goes (5.9).

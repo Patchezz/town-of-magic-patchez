@@ -1,0 +1,19 @@
+id: e_grimmerock_A
+chapter: enemies
+order: 250
+group: Regular enemies
+title: Grimmerock
+image: char:grimmerock
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_grimmerock_A]
+  - heading: Location
+    text: |
+      [[l_greenthornfields|Greenthorn Fields]] in the Netherworld, sometimes together with the Pride
+      [[e_skullimpwrath_A|Skull Imp]]. It matches your level until you are above level 90, then it is
+      level 90 to 94.
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: It has about three times the Health of a normal enemy. Light deals ×2.5 damage.

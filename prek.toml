@@ -1,0 +1,19 @@
+# Lint and format on every commit: `prek install` (or pre-commit) once after cloning.
+[[repos]]
+repo = "local"
+
+  [[repos.hooks]]
+  id = "ruff-check"
+  name = "ruff check"
+  language = "system"
+  entry = "uvx ruff check --fix"
+  types = ["python"]
+  stages = ["pre-commit"]
+
+  [[repos.hooks]]
+  id = "ruff-format"
+  name = "ruff format"
+  language = "system"
+  entry = "uvx ruff format"
+  types = ["python"]
+  stages = ["pre-commit"]

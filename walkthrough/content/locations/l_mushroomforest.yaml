@@ -1,0 +1,51 @@
+# Mushroom Forest - new since the 0.67 guide, Dark World zone reached through the Shattered Keep Archway.
+id: l_mushroomforest
+chapter: locations
+order: 190
+title: Mushroom Forest
+image: map:l_mushroomforest
+since: "0.77"
+blocks:
+  - heading: How to unlock
+    text: |
+      This forest is in the Dark World, on the Mushroom Isle. There are three ways to get here:
+
+      * **Through the Shattered Keep Archway.** During the Shattered Keep introduction (talk to
+        [[e_noctyra|Noctyra]] at the [[l_eastgate|Main Eastern Gate]] after Lucina told you about the
+        Sovereign Soul Shards) Noctyra shows you the [[l_snowcastleportal|Shattered Keep Archway]] and the
+        forest appears on the map. Use the [[i_dark_bell|Bell of Twilight]] at the Archway ("Check" →
+        "Use the Bell of Twilight…") and you come out at the [[l_mushroomportal|Fungal Archway]], right next
+        to the forest. To go back, use the [[i_light_bell|Bell of Dawn]] at the Fungal Archway.
+      * **With Velvetia.** The [[e_velvetia|Velvetia]] scene in the [[l_graveyard|Cryptic Chasm Cemetary]]
+        ends here and unlocks the forest and the Fungal Archway.
+      * **With Lucina's teleport.** Once [[e_lucina|Lucina]] offers more teleport destinations (after you
+        have defeated the Wrath Demon) and you own at least one Sovereign Soul Shard, she can send you
+        here: 20 Crystalized Soul Gems the first time, 5 after that.
+
+      As everywhere in the Dark World, you have only your Dark World items and coins here, and only Celica
+      can go through the portals (allies stay behind).
+
+  - heading: Drop list
+    items:
+      - item: i_soul_gem
+        text: "the chests here only contain soul gems."
+
+  - heading: Enemies
+    text: |
+      Only [[e_cellshroom_A|Cellshrooms]]. Below level 85 they have your level; from level 85 on they are
+      level 85–89. A Cellshroom gives 10 Crystalized Soul Gems, twice as much as the other Dark World
+      enemies, which makes this a good place to farm gems.
+
+  - heading: Events
+    list:
+      - "Rescuing [[e_busty|Busty]]: after the Velvetia scene in the cemetery, a Cellshroom will sometimes
+        be glowing (about one fight in two). Defeat a glowing one while you are in your Celestian form and
+        you free Busty, one of Velvetia's friends."
+      - "Rescuing [[e_booty|Booty]]: after that, wear Busty and keep fighting Cellshrooms here. Again one of
+        them will glow; defeat it in your Celestian form to free Booty."
+      - "Once Busty and Booty are both free, wear Velvetia (the talking hat) and transform into your
+        Celestian form during any battle: Velvetia sees the Celestian for the first time and a scene plays."
+      - "[[e_kael|Kael]]: after that Velvetia scene, and once you own at least three Sovereign Soul Shards,
+        wear Velvetia again and transform into your Celestian form during a battle here in the Mushroom
+        Forest. Kael appears and fights you, and The Grand Cap at the top of the forest is unlocked. The
+        fortune teller hints at this one too."

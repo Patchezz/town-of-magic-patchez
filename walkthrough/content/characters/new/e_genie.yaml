@@ -1,0 +1,72 @@
+# Genie - the wish-granting genie of the Magic Lamp (new character, not in the 0.67 guide).
+id: e_genie
+chapter: characters
+order: 150
+title: Genie
+image: chibi:genie
+since: "0.77"
+blocks:
+  - heading: Meeting conditions
+    text: |
+      The Genie lives in the [[i_magiclamp|Magic Lamp]], which you find in the
+      [[l_miragetemple|Mirage Temple]] during Mirania's story:
+
+      - Once Mirania has shown you the [[l_miragetemple_inscribedwall|inscribed wall]], you need the
+        [[i_stoneslab|Stone Slab]] back from the fisherman. He only trades it for the
+        [[i_indestructiblebread|Indestructible Bread]].
+      - Go to the inscribed wall, choose "Check the inscribed wall…" and insert the slab. You find
+        the Magic Lamp and meet the Genie, whose powers are sealed by a curse.
+      - Once [[e_ghost|Nel]] has taught Celica how to possess others (the fortune teller then says "speak to
+        Nel when she's by herself… inform her about the Genie…"), talk to Nel when nobody else is
+        around and pick "Talk to her about the Genie." Nel meets the Genie and the Genie's
+        relationship bar appears.
+
+  - heading: Enemy drop
+    text: You can't fight this character.
+
+  - heading: Perks
+    text: |
+      She is a summon: use the Magic Lamp from your items (not in battle) to call her. She is shy and
+      won't come out if people she doesn't know are watching, or if three or more people are around.
+      Using the lamp again sends her back.
+
+      - Her first wishes give you a full genie outfit: [[i_miragetop|Genie Top]],
+        [[i_miragebottom|Genie Leggings]] and [[i_mirageshoes|Genie Shoes]].
+      - After Celica has become a genie, whenever the Genie is using your body you can, as the little
+        genie, ask for your body back. She grants **one wish** first: either 500 coins or the
+        [[i_blondegenie|Blonde Genie]] hairstyle.
+      - Her affection item, [[i_affection_genie|Genie's Affection]], is sold in
+        [[l_wagonshop|Lena's wagon]] once Celica has become a genie.
+
+  - heading: Events with other characters
+    list:
+      - "[[e_ghost|Nel]]: she has to meet the Genie before the Genie's story can go on, and later she
+        rides the time machine with you to see the Genie's past."
+      - "[[e_galgatin|Galgatin]]: his time machine shows the Genie's origin."
+
+  - heading: Increase relationship method
+    text: |
+      Summon the Genie, pick "I want to make a wish." and let her into your body. While she controls
+      Celica she admires herself, tries on outfits and plays with your body; every time she makes Celica
+      climax her bond goes up by 0.1.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.9"
+        text: |
+          After Nel has met her, summon the Genie when you are alone and somewhere open, away from
+          home (in a small room she says it's too stuffy), choose "I want to make a wish." and agree
+          to let her in. She uses her first wishes on an outfit and on her own freedom, and you get the
+          genie outfit. Then ride [[e_galgatin|Galgatin]]'s time machine in
+          [[l_dwarflab|Galgatin's Lab]] while Nel can possess you: you see the Genie's past and learn
+          that she was once called Lyra. Keep summoning her and letting her into your body until her
+          bond reaches 0.9.
+      - range: "0.9 – 1"
+        text: |
+          Once you have seen her past and her bond is at 0.9, let her into your body again and
+          make sure Celica ends up **naked** while she controls you. Celica's spirit is turned into a
+          little genie and the Genie's bond becomes 1.
+      - range: "1 – 1.9"
+        text: Keep letting her use your body, or buy her affection item.
+
+  - text: As of version 0.77.5 this is as far as her relationship goes (bond 1.9).

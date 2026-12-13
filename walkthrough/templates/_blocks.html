@@ -1,0 +1,205 @@
+{# One macro per block type. A block is a dict from a section's `blocks:` list. #}
+
+{# `since:` marks content that is not in the old guide. It is only highlighted when the reader picks a version in the top bar. #}
+{% macro sa(x) %}{% if x.since %} data-since="{{ x.since }}"{% endif %}{% endmacro %}
+{% macro badge(x) %}{% if x.since %} <span class="since" data-since="{{ x.since }}">not in the 0.67 guide</span>{% endif %}{% endmacro %}
+
+{% macro block(b, s, idx=0) %}
+<div class="blk{% if b.style %} {{ b.style }}{% endif %}"{{ sa(b) }}>
+{% if b.heading %}<h3 class="lbl">{{ b.heading }}{{ badge(b) }}</h3>{% endif %}
+{% if b.image or b.images %}<div class="pics small">{% for p in (b.images or [b.image]) %}{% set u = img(p) %}{% if u %}<img src="{{ u }}" alt="">{% endif %}{% endfor %}</div>{% endif %}
+{% if b.text %}{{ md(b.text) }}{% endif %}
+{% if b.list %}<ul class="dash">{% for x in b.list %}{% if x is mapping %}<li{{ sa(x) }}>{{ md(x.text, true) }}{{ badge(x) }}</li>{% else %}<li>{{ md(x, true) }}</li>{% endif %}{% endfor %}</ul>{% endif %}
+{% if b.levels %}{{ levels(b.levels) }}{% endif %}
+{% if b.steps %}<ol class="steps">{% for x in b.steps %}{% if x is mapping %}<li{{ sa(x) }}>{% if x.image %}{% set u = img(x.image) %}{% if u %}<img class="stepimg" src="{{ u }}" alt="">{% endif %}{% endif %}{{ md(x.text) }}</li>{% else %}<li>{{ md(x) }}</li>{% endif %}{% endfor %}</ol>{% endif %}
+{% if b.qa %}{% for x in b.qa %}<div class="qa"{{ sa(x) }}><p class="q">{{ md(x.q)|striptags }}</p>{{ md(x.a) }}</div>{% endfor %}{% endif %}
+{% if b.get('items') and not b.auto %}{{ item_rows(b.get('items'), s.id, idx) }}{% endif %}
+{% if b.table %}{{ table(b.table) }}{% endif %}
+{% if b.note %}<div class="note">{{ md(b.note) }}</div>{% endif %}
+{% if b.auto %}{{ auto(b, s, idx) }}{% endif %}
+</div>
+{% endmacro %}
+
+{% macro levels(lst) %}
+<div class="levels">
+{% for l in lst %}<div class="lv"{{ sa(l) }}><span class="rng">{{ l.range }}:</span> {{ md(l.text, true) }}{{ badge(l) }}</div>{% endfor %}
+</div>
+{% endmacro %}
+
+{# Rows of icon + text. An item row also lists every source of the item (shops, chests, drops, recipes, events). #}
+{% macro item_rows(lst, sec_id, idx) %}
+<table class="itemrows">
+{% for x in lst %}{% set u = img(x.icon) if x.icon else (icon(x.item) if x.item else None) %}
+<tr{% if x.item and B.is_item_home(x.item, sec_id, idx, loop.index0) %} id="{{ x.item }}" data-ent="items:{{ x.item }}"{% endif %}{{ sa(x) }}><td class="ic">{% if u %}<img src="{{ u }}" alt=""{% if x.icon and x.icon.startswith('game:GUI/ach_') %} class="ach"{% endif %}>{% endif %}</td>
+<td{% if x.item %} data-f="name type description cost stats rarity"{% endif %}>{% if x.item or x.name %}<b>{% if x.item %}{{ link(x.item, x.name) }}{% else %}{{ x.name }}{% endif %}</b>{% if x.text %}: {% endif %}{% endif %}{{ md(x.text, true) }}{{ badge(x) }}{% if x.item %}{{ source_list(x.item) }}{% endif %}</td></tr>
+{% endfor %}
+</table>
+{% endmacro %}
+
+{# All the sources of one item, small, under its description. #}
+{% macro source_list(item_id) %}
+{% set src = B.source_lines(item_id) %}{% if src %}<div class="srcs tiny"><b>Sources:</b> {% for x in src %}{{ x }}{% if not loop.last %}; {% endif %}{% endfor %}</div>{% endif %}
+{% endmacro %}
+
+{% macro table(t) %}
+<table class="plain">{% if t.columns %}<tr>{% for c in t.columns %}<th>{{ c }}</th>{% endfor %}</tr>{% endif %}
+{% for r in t.rows %}<tr>{% for c in r %}<td>{{ md(c|string, true) }}</td>{% endfor %}</tr>{% endfor %}</table>
+{% endmacro %}
+
+{# ---------------------------------------------------------------- auto blocks (from game data) #}
+{% macro auto(b, s, idx=0) %}
+{% set kind = b.auto %}
+{% if kind == 'drops' %}{{ drops(b.of or s.id, b) }}
+{% elif kind == 'shop' %}{{ shop(b.shop, b) }}
+{% elif kind == 'enemy' %}{{ enemy(b.of or s.id, b) }}
+{% elif kind == 'item_grid' %}{{ item_grid(b) }}
+{% elif kind == 'recipes' %}{{ recipes() }}
+{% elif kind == 'fusions' %}{{ fusions(b) }}
+{% elif kind == 'element_chart' %}{{ element_chart() }}
+{% elif kind == 'spells' %}{{ spells() }}
+{% elif kind == 'drop_index' %}{{ drop_index(b, s, idx) }}
+{% elif kind == 'item_catalog' %}{{ item_catalog() }}
+{% elif kind == 'sources' %}{{ sources(b.of or s.id) }}
+{% elif kind == 'achievements' %}{{ achievements() }}
+{% elif kind == 'availability' %}{{ availability() }}
+{% endif %}
+{% endmacro %}
+
+{% macro drops(loc_id, b) %}
+{% set loc = data.locations.get(loc_id, {}) %}
+{% set tr = loc.treasures or {} %}
+{% if tr %}
+<table class="drops" data-f="treasures name enemies"><tr>{% for t in ['common','rare','legendary'] %}<th><img src="@ROOT@assets/{{ TIER_ICONS[t] }}" alt="{{ TIER_NAMES[t] }}" title="{{ TIER_NAMES[t] }}"></th>{% endfor %}</tr>
+{% set rows = [tr.get('common', [])|length, tr.get('rare', [])|length, tr.get('legendary', [])|length]|max %}
+{% for i in range(rows) %}<tr>{% for t in ['common','rare','legendary'] %}{% set lst = tr.get(t, []) %}<td>{% if i < lst|length %}{% set x = lst[i] %}{{ link(x.item) }}{% if x.max %} x{{ x.max }}{% endif %}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</table>
+<p class="tiny">Items marked "x N" can only be found N times; the rest keep dropping.</p>
+{% else %}<p class="muted">No treasure chests here.</p>{% endif %}
+{% endmacro %}
+
+{% macro shop(shop_id, b) %}
+{% set sh = data.shops.get(shop_id, {}) %}
+<table class="itemrows shop" data-f="stock">
+{% for st in sh.stock or [] %}{% set it = data['items'].get(st.item, {}) %}{% if not b.only or st.item in b.only %}{% if st.item not in (b.hide or []) %}
+<tr data-ent="shops:{{ shop_id }} items:{{ st.item }}"><td class="ic">{% set u = icon(st.item) %}{% if u %}<img src="{{ u }}" alt="">{% endif %}</td>
+<td data-f="stock name type description stats rarity"><b>{{ link(st.item) }}</b>: <span data-f="cost">{% if shop_id == 'lucina_shop' %}{{ it.cost }} Crystalized soul gems{% else %}{{ it.cost }} coins{% endif %}</span>{% for m in it.craft_materials or [] %}, {{ m.qty }} {{ link(m.item) }}{% endfor %}{% if b.notes and b.notes[st.item] %}, {{ md(b.notes[st.item], true) }}{% endif %}</td></tr>
+{% endif %}{% endif %}{% endfor %}
+</table>
+{% endmacro %}
+
+{% macro enemy(ids, b) %}
+{% set ids = [ids] if ids is string else ids %}
+{% set e = data.enemies.get(ids[0], {}) %}
+{% set mu = B.spell_matchup(e) %}
+<div class="enemyfacts" data-f="name speed">
+<p class="lbl">Type</p><p data-f="elements">{% for el in e.elements or ['Normal'] %}{{ el }}{% if not loop.last %} and {% endif %}{% endfor %}</p>
+<p class="lbl">Best spells to use against</p>
+<p>{% if mu[0] %}{% for m, sid in mu[0] %}{{ link(sid, data['items'][sid].spell.name) }} (×{{ m|round(2) }}){% if not loop.last %}, {% endif %}{% endfor %}{% else %}No elemental weakness. All spells deal normal damage.{% endif %}</p>
+<p class="lbl">Worst spells to use against</p>
+<p>{% if mu[1] %}{% for m, sid in mu[1] %}{{ link(sid, data['items'][sid].spell.name) }} (×{{ m|round(2) }}){% if not loop.last %}, {% endif %}{% endfor %}{% else %}None. This enemy doesn't resist any element.{% endif %}</p>
+{% set locs = [] %}{% for i in ids %}{% for l in data.enemies.get(i, {}).found_at or [] %}{% if l not in locs %}{% do locs.append(l) %}{% endif %}{% endfor %}{% endfor %}
+{% if locs %}<p class="lbl">Location</p><p data-f="found_at">{% for l in locs %}{{ link(l) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+{% if e.reward %}<p class="lbl">Drops</p><p data-f="reward">{{ B.reward_text(e) }}</p>{% endif %}
+{% if e.attacks %}<p class="lbl">Attacks</p>{{ attacks(e) }}{% endif %}
+</div>
+{% endmacro %}
+
+{# Attacks of one enemy: type, damage, status ailments, and the lewd marker (sexual attacks are not scenes). #}
+{% macro attacks(e) %}
+<table class="plain attacks" data-f="attacks">
+<tr><th>Attack</th><th>Type</th><th>Damage or effect</th><th>Status inflicted</th></tr>
+{% for a in e.attacks %}
+<tr{% if a.lewd %} class="lewd"{% endif %}><td>{{ a.name }}{% if a.lewd %} <a class="lewdtag" href="#lewd_attacks" title="Sexual attack: raises Lust. Click to see what that does.">lewd attack</a>{% endif %}</td>
+<td>{{ a.elements|join(' + ') }}</td>
+<td>{{ B.attack_effect(a) }}</td>
+<td>{% for s in a.status %}{{ B.status_name(s) }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+{% endfor %}
+</table>
+{% endmacro %}
+
+{% macro avail_badge(status) %}<span class="availtag" title="See Missable &amp; exclusive content">{{ {'always': 'Always obtainable', 'missable': 'Missable', 'exclusive': 'Exclusive', 'unverified': 'Unverified'}[status] }}</span>{% endmacro %}
+
+{% macro availability() %}
+{% set rows = B.availability_rows() %}
+<table class="plain availtable">
+<tr><th>Entry</th><th>Status</th><th>Why</th></tr>
+{% for st in ['missable', 'exclusive', 'unverified', 'always'] %}{% for r in rows if r.status == st %}
+<tr class="avail-{{ st }}"><td>{{ r.kind }}: {% if r.link and B.targets.get(r.link) %}{{ link(r.link, r.title) }}{% else %}{{ r.title }}{% endif %}</td><td>{{ avail_badge(st) }}</td><td>{{ r.why }}</td></tr>
+{% endfor %}{% endfor %}
+</table>
+{% endmacro %}
+
+{% macro achievements() %}
+<div class="achlist">
+{% for a in data.achievements.values() %}
+<div class="ach" id="{{ a.id }}" data-ent="achievements:{{ a.id }}">
+{% set u = img('game:' ~ a.icon) %}{% if u %}<img class="ach" src="{{ u }}" alt="">{% endif %}
+<div class="achbody">
+<div class="achhead" data-f="name hidden"><b class="achname">{{ a.name }}</b>{% if a.hidden %} <span class="hiddentag" title="Listed as ??? in the game until it is revealed">hidden</span>{% endif %}</div>
+{% set av = B.availability_of(a.id) %}{% if av %}<p class="avail avail-{{ av.status }}">{{ avail_badge(av.status) }} <span class="availwhy">{{ av.why }}</span></p>{% endif %}
+<p class="achdesc" data-f="description">{{ a.description }}</p>
+<p class="achhow"><span class="achlabel">How to unlock:</span> {% if a.unlock_condition and a.unlock_condition != 'False' %}{{ B.condition_text(a.unlock_condition) }}{% else %}<span class="muted">granted by a story event, not by a condition</span>{% endif %}{% if a.hidden and a.reveal_condition %}<br><span class="achlabel">Revealed when:</span> {{ B.condition_text(a.reveal_condition) }}{% endif %}</p>
+</div></div>
+{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro item_grid(b) %}
+<div class="grid">
+{% for id, it in data['items'].items() if (not b.types or it.type in b.types) and (not b.get('items') or id in b.get('items')) and id not in HIDDEN_ITEMS and not it.hidden %}
+<a class="cell" href="{{ B.targets[id][0] and '@ROOT@' ~ B.targets[id][0] }}" title="{{ it.description or '' }}">{% set u = icon(id) %}{% if u %}<img src="{{ u }}" alt="">{% endif %}<span>{{ it.name }}</span></a>
+{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro recipes() %}
+<table class="plain"><tr><th>Potion</th><th>Ingredients</th><th>Alchemy level needed</th></tr>
+{% for f in data.formulas.values()|sort(attribute='alchemy_level') %}<tr data-ent="formulas:{{ f.id }}"><td data-f="result">{% set u = icon(f.result) %}{% if u %}<img class="ic" src="{{ u }}" alt="">{% endif %} {{ link(f.result) }}</td><td data-f="ingredients">{% for i in f.ingredients %}{{ link(i['item']) }}{% if i.qty != 1 %} ×{{ i.qty }}{% endif %}{% if not loop.last %} + {% endif %}{% endfor %}</td><td data-f="alchemy_level">{{ f.alchemy_level }}</td></tr>{% endfor %}
+</table>
+{% endmacro %}
+
+{% macro fusions(b) %}
+<div class="itemrows">
+{% for f in data.fusions %}<p class="fusion">{% set u = icon(f.result) %}{% if u %}<img class="ic" src="{{ u }}" alt="">{% endif %}<b>{{ link(f.result) }}</b>: {{ link(f.inputs[0]) }} + {{ link(f.inputs[1]) }}</p>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro element_chart() %}
+{% set t = data.elements %}
+<table class="plain dmg"><tr><th>Spell ↓ &nbsp; Enemy →</th>{% for d in t %}<th>{{ d }}</th>{% endfor %}</tr>
+{% for a, row in t.items() %}<tr><th>{{ a }}</th>{% for d, v in row.items() %}<td class="{{ 'good' if v > 1 else ('bad' if v < 1 else '') }}">{{ v }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+{% endmacro %}
+
+{% macro spells() %}
+<table class="plain"><tr><th>Spell</th><th>Element</th><th>Power</th><th>MP</th></tr>
+{% for id, it in B.spells() %}<tr><td>{% set u = icon(id) %}{% if u %}<img class="ic" src="{{ u }}" alt="">{% endif %} {{ link(id, it.spell.name) }}</td><td>{{ it.spell.elements|join(' + ') }}</td><td>{{ it.spell.power }}</td><td>{{ it.spell.mp_cost }}</td></tr>{% endfor %}
+</table>
+{% endmacro %}
+
+{% macro drop_index(b, s, idx) %}
+{% for id in B.drop_index_items(b) %}
+<p class="dropidx" data-f="name type description cost stats rarity"{% if B.is_item_home(id, s.id, idx) %} id="{{ id }}" data-ent="items:{{ id }}"{% endif %}>{% set u = icon(id) %}{% if u %}<img class="ic" src="{{ u }}" alt="">{% endif %}<b>{{ link(id) }}</b>: {% for x in B.source_lines(id) %}{{ x }}{% if not loop.last %}; {% endif %}{% endfor %}{% if b.notes and b.notes[id] %}. {{ md(b.notes[id], true) }}{% endif %}</p>
+{% endfor %}
+{% endmacro %}
+
+{# The items no other section describes: one card each, grouped by main source. #}
+{% macro item_catalog() %}
+{% for title, ids in B.catalog_groups() %}
+<h3 class="lbl" id="catalog-{{ B.slug(title) }}">{{ title }} <span class="muted tiny">({{ ids|length }})</span></h3>
+{% for id in ids %}{% set it = data['items'][id] %}
+<div class="idxrow" id="{{ id }}" data-ent="items:{{ id }}">{% set u = icon(id) %}{% if u %}<img class="ic" src="{{ u }}" alt="">{% endif %}
+<div class="rowbody"><b data-f="name">{{ it.name }}</b>{% if it.type %} <span class="tag" data-f="type">{{ it.type }}</span>{% endif %}
+{% if it.description %}<div class="desc" data-f="description">{{ it.description }}</div>{% endif %}
+{% if it.cost %}<div class="tiny" data-f="cost rarity">Price: {{ it.cost }}</div>{% endif %}
+{% if it.stats %}<div class="tiny" data-f="stats">{% for k, v in it.stats.items() %}{{ k|replace('a_','')|replace('_',' ')|title }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+{% set src = B.source_lines(id) %}{% if src %}<ul class="srclist">{% for x in src %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<div class="tiny muted">No source found in the game's code.</div>{% endif %}
+</div></div>
+{% endfor %}
+{% endfor %}
+{% endmacro %}
+
+{% macro sources(id) %}
+{% set src = B.item_sources(id) %}
+{% if src %}<ul class="dash">{% for x in src %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+{% endmacro %}

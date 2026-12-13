@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · {{ book.title }} {{ book.game_version }}</title>
+<link rel="stylesheet" href="@ROOT@static/style.css">
+<noscript><style>nav.side .secs { display: block; }</style></noscript>
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<header class="top">
+  <button class="navtoggle" type="button" aria-label="Show or hide the menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="#top">{{ book.title }} <span class="ver">for v{{ book.game_version }}</span></a>
+  <div class="vswitch">
+    <label class="vlabel" for="vsel">Highlight changes since:</label>
+    <select id="vsel">
+      <option value="">off</option>
+      {% for v in versions %}<option value="{{ v.id }}">{{ v.id }}{% if v.dev %} (DEV build){% elif v.label %} ({{ v.label }}){% endif %}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="Search the guide (press /)" autocomplete="off"><div id="qr"></div></div>
+</header>
+<script>document.documentElement.style.setProperty("--hdr",document.querySelector("header.top").offsetHeight+"px");</script>
+<div class="layout">
+{% block nav %}<nav class="side" id="sidenav" aria-label="Guide contents">
+  {% for c in chapters %}
+  <div class="chblock" data-ch="{{ c.id }}">
+  <a class="ch" href="#{{ c.id }}">{{ c.title }}</a>
+  <div class="secs">{% set ns = namespace(group=None) %}{% for anchor, title, group, since in B.toc(c) %}{% if group and group != ns.group %}<span class="grp">{{ group }}</span>{% set ns.group = group %}{% endif %}<a href="#{{ anchor }}">{{ title }}{% if since %} <i class="newdot" data-since="{{ since }}" title="not in the 0.67 guide">●</i>{% endif %}</a>{% endfor %}</div>
+  </div>
+  {% endfor %}
+  {% if downloads is defined %}<div class="chblock" data-ch="downloads"><a class="ch" href="#downloads">Downloads (guide, mods)</a></div>{% endif %}
+  {% if pdf_name %}<a class="ch ext" href="@ROOT@{{ pdf_name }}">PDF edition (A4, with links)</a>{% endif %}
+</nav>{% endblock %}
+<main>
+{% block body %}{% endblock %}
+</main>
+</div>
+<footer>{{ md(book.footer) }}</footer>
+<script>window.ROOT="@ROOT@";</script>
+<script src="@ROOT@static/search_index.js"></script>
+<script src="@ROOT@static/changes.js"></script>
+<script src="@ROOT@static/site.js"></script>
+</body>
+</html>

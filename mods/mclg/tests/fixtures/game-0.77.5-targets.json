@@ -1,0 +1,1328 @@
+{
+ "game_version": "0.77.5",
+ "targets": [
+  {
+   "kind": "reward",
+   "object": "e_slime_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 8), (i_xp, 60), (i_sp, 30)]",
+   "expected": "[(i_coin, 12.0), (i_xp, 90.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_giantslime",
+   "attribute": "reward",
+   "original": "[(i_coin, 75), (i_xp, 500), (i_sp, 100)]",
+   "expected": "[(i_coin, 112.5), (i_xp, 750.0), (i_sp, 150.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_hugeslime_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 90), (i_xp, 2250), (i_sp, 30)]",
+   "expected": "[(i_coin, 135.0), (i_xp, 3375.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_hornet_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 20), (i_xp, 210), (i_sp, 30)]",
+   "expected": "[(i_coin, 30.0), (i_xp, 315.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_jellyfish_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 30), (i_xp, 300), (i_sp, 30)]",
+   "expected": "[(i_coin, 45.0), (i_xp, 450.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_rockspitter_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 25), (i_xp, 150), (i_sp, 30)]",
+   "expected": "[(i_coin, 37.5), (i_xp, 225.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_fireray_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 30), (i_xp, 300), (i_sp, 30)]",
+   "expected": "[(i_coin, 45.0), (i_xp, 450.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_darkfairy_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 30), (i_xp, 375), (i_sp, 30)]",
+   "expected": "[(i_coin, 45.0), (i_xp, 562.5), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_spider_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 65), (i_xp, 900), (i_sp, 30)]",
+   "expected": "[(i_coin, 97.5), (i_xp, 1350.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_darkknight_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 70), (i_xp, 1050), (i_sp, 30)]",
+   "expected": "[(i_coin, 105.0), (i_xp, 1575.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_lamia_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 70), (i_xp, 1200), (i_sp, 30)]",
+   "expected": "[(i_coin, 105.0), (i_xp, 1800.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_cyclopus_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 30), (i_xp, 450), (i_sp, 30)]",
+   "expected": "[(i_coin, 45.0), (i_xp, 675.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_mastercyclopus",
+   "attribute": "reward",
+   "original": "[(i_coin, 150), (i_xp, 2000), (i_sp, 30)]",
+   "expected": "[(i_coin, 225.0), (i_xp, 3000.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_mindflayer",
+   "attribute": "reward",
+   "original": "[(i_xp, 1000), (i_sp, 100)]",
+   "expected": "[(i_xp, 1500.0), (i_sp, 150.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_icearmor",
+   "attribute": "reward",
+   "original": "[(i_coin, 100), (i_xp, 1375), (i_sp, 30)]",
+   "expected": "[(i_coin, 150.0), (i_xp, 2062.5), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_icearmorglace",
+   "attribute": "reward",
+   "original": "[(i_coin, 100), (i_xp, 1375), (i_sp, 30)]",
+   "expected": "[(i_coin, 150.0), (i_xp, 2062.5), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_alraune_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 100), (i_xp, 1500), (i_sp, 30)]",
+   "expected": "[(i_coin, 150.0), (i_xp, 2250.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_anubis_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 105), (i_xp, 1650), (i_sp, 30)]",
+   "expected": "[(i_coin, 157.5), (i_xp, 2475.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_mimicchest",
+   "attribute": "reward",
+   "original": "[(i_coin, 777), (i_xp, 777), (i_sp, 777)]",
+   "expected": "[(i_coin, 1165.5), (i_xp, 1165.5), (i_sp, 1165.5)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_manastalker_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 100), (i_xp, 900), (i_sp, 30)]",
+   "expected": "[(i_coin, 150.0), (i_xp, 1350.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_beegirl_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 80), (i_xp, 1950), (i_sp, 30)]",
+   "expected": "[(i_coin, 120.0), (i_xp, 2925.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_golem_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 120), (i_xp, 2100), (i_sp, 30)]",
+   "expected": "[(i_coin, 180.0), (i_xp, 3150.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_firegolem_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 120), (i_xp, 2250), (i_sp, 30)]",
+   "expected": "[(i_coin, 180.0), (i_xp, 3375.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_icegolem_A",
+   "attribute": "reward",
+   "original": "[(i_coin, 120), (i_xp, 2700), (i_sp, 30)]",
+   "expected": "[(i_coin, 180.0), (i_xp, 4050.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_undead_A",
+   "attribute": "reward",
+   "original": "[(i_xp, 2400), (i_sp, 30), (i_soul_gem, 5)]",
+   "expected": "[(i_xp, 3600.0), (i_sp, 45.0), (i_soul_gem, 8)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_cellshroom_A",
+   "attribute": "reward",
+   "original": "[(i_xp, 2550), (i_sp, 30), (i_soul_gem, 10)]",
+   "expected": "[(i_xp, 3825.0), (i_sp, 45.0), (i_soul_gem, 15)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_darkcape_A",
+   "attribute": "reward",
+   "original": "[(i_xp, 2550), (i_sp, 30), (i_soul_gem, 5)]",
+   "expected": "[(i_xp, 3825.0), (i_sp, 45.0), (i_soul_gem, 8)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_noxtar_A",
+   "attribute": "reward",
+   "original": "[(i_xp, 850), (i_sp, 30), (i_soul_gem, 5)]",
+   "expected": "[(i_xp, 1275.0), (i_sp, 45.0), (i_soul_gem, 8)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_voidgazer_A",
+   "attribute": "reward",
+   "original": "[(i_xp, 2700), (i_sp, 30), (i_soul_gem, 5)]",
+   "expected": "[(i_xp, 4050.0), (i_sp, 45.0), (i_soul_gem, 8)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_grimmerock_A",
+   "attribute": "reward",
+   "original": "[(i_xp, 2700), (i_sp, 30), (i_soul_gem, 5)]",
+   "expected": "[(i_xp, 4050.0), (i_sp, 45.0), (i_soul_gem, 8)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_blightbloom_A",
+   "attribute": "reward",
+   "original": "[(i_xp, 2700), (i_sp, 30), (i_soul_gem, 5)]",
+   "expected": "[(i_xp, 4050.0), (i_sp, 45.0), (i_soul_gem, 8)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_tentaknight_A",
+   "attribute": "reward",
+   "original": "[(i_xp, 2700), (i_sp, 30), (i_soul_gem, 5)]",
+   "expected": "[(i_xp, 4050.0), (i_sp, 45.0), (i_soul_gem, 8)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_umbralgroper_A",
+   "attribute": "reward",
+   "original": "[(i_xp, 2700), (i_sp, 30), (i_soul_gem, 5)]",
+   "expected": "[(i_xp, 4050.0), (i_sp, 45.0), (i_soul_gem, 8)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_firewyvern_A",
+   "attribute": "reward",
+   "original": "[(i_xp, 10000), (i_sp, 300)]",
+   "expected": "[(i_xp, 15000.0), (i_sp, 450.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_cephrina",
+   "attribute": "reward",
+   "original": "[(i_coin, 150), (i_xp, 2000), (i_sp, 30)]",
+   "expected": "[(i_coin, 225.0), (i_xp, 3000.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_bellona",
+   "attribute": "reward",
+   "original": "[(i_sp, 100)]",
+   "expected": "[(i_sp, 150.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward",
+   "object": "e_vorath",
+   "attribute": "reward",
+   "original": "[(i_xp, 1000), (i_sp, 100)]",
+   "expected": "[(i_xp, 1500.0), (i_sp, 150.0)]",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_hackbra",
+   "attribute": "name",
+   "original": "<undefined>",
+   "expected": "'Bra (only)'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_hackbra",
+   "attribute": "type",
+   "original": "<undefined>",
+   "expected": "'Equipment'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_hackbra",
+   "attribute": "image",
+   "original": "<undefined>",
+   "expected": "Image('ICON/attire_bra.png', bilinear=False)",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_hackbra",
+   "attribute": "order",
+   "original": "<undefined>",
+   "expected": "3500",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_hackbra",
+   "attribute": "properties",
+   "original": "<undefined>",
+   "expected": "['equipable', 'haswideshadow', 'unique']",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_hackbra",
+   "attribute": "rarity",
+   "original": "<undefined>",
+   "expected": "6",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_hackbra",
+   "attribute": "cost",
+   "original": "<undefined>",
+   "expected": "25",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_hackbra",
+   "attribute": "equip_extra",
+   "original": "<undefined>",
+   "expected": "{'name': 'hackbra', 'equip_area': ['top|1', 'top|0'], 'stripable': True, 'molestable': True}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_hackbra",
+   "attribute": "desc",
+   "original": "<undefined>",
+   "expected": "'A normal bra, now outerwear.'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicbraonly",
+   "attribute": "name",
+   "original": "<undefined>",
+   "expected": "'Demonic Bra (only)'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicbraonly",
+   "attribute": "type",
+   "original": "<undefined>",
+   "expected": "'Equipment'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicbraonly",
+   "attribute": "image",
+   "original": "<undefined>",
+   "expected": "Image('ICON/attire_demonicbra.png', bilinear=False)",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicbraonly",
+   "attribute": "order",
+   "original": "<undefined>",
+   "expected": "3501",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicbraonly",
+   "attribute": "properties",
+   "original": "<undefined>",
+   "expected": "['equipable', 'haswideshadow', 'unique']",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicbraonly",
+   "attribute": "rarity",
+   "original": "<undefined>",
+   "expected": "6",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicbraonly",
+   "attribute": "cost",
+   "original": "<undefined>",
+   "expected": "250",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicbraonly",
+   "attribute": "extra",
+   "original": "<undefined>",
+   "expected": "{'extra_cost': [(i_darkorb, 1), (i_alchemite_2, 5)]}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicbraonly",
+   "attribute": "equip_extra",
+   "original": "<undefined>",
+   "expected": "{'name': 'demonicbraonly', 'equip_area': ['top|1', 'top|0'], 'stripable': True, 'molestable': True}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicbraonly",
+   "attribute": "equip_attribure_dict",
+   "original": "<undefined>",
+   "expected": "{a_allure: 10, a_willpower: -15, a_luck: 10}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicbraonly",
+   "attribute": "desc",
+   "original": "<undefined>",
+   "expected": "'A bra shown to be worn by a demoness.'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_topless",
+   "attribute": "name",
+   "original": "<undefined>",
+   "expected": "'Topless'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_topless",
+   "attribute": "type",
+   "original": "<undefined>",
+   "expected": "'Equipment'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_topless",
+   "attribute": "image",
+   "original": "<undefined>",
+   "expected": "Image('ICON/magic_charm.png', bilinear=False)",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_topless",
+   "attribute": "order",
+   "original": "<undefined>",
+   "expected": "3507",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_topless",
+   "attribute": "properties",
+   "original": "<undefined>",
+   "expected": "['equipable', 'haswideshadow', 'unique']",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_topless",
+   "attribute": "rarity",
+   "original": "<undefined>",
+   "expected": "6",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_topless",
+   "attribute": "cost",
+   "original": "<undefined>",
+   "expected": "25",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_topless",
+   "attribute": "equip_extra",
+   "original": "<undefined>",
+   "expected": "{'name': 'topless', 'equip_area': ['top|1', 'top|0'], 'stripable': True, 'molestable': True}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_topless",
+   "attribute": "equip_attribure_dict",
+   "original": "<undefined>",
+   "expected": "{a_willpower: 10}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_topless",
+   "attribute": "desc",
+   "original": "<undefined>",
+   "expected": "\"You don't need proud clothes when you have a proud body underneath.\"",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_braless",
+   "attribute": "name",
+   "original": "<undefined>",
+   "expected": "'Braless'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_braless",
+   "attribute": "type",
+   "original": "<undefined>",
+   "expected": "'Equipment'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_braless",
+   "attribute": "image",
+   "original": "<undefined>",
+   "expected": "Image('ICON/magic_bubbleblast.png', bilinear=False)",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_braless",
+   "attribute": "order",
+   "original": "<undefined>",
+   "expected": "3502",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_braless",
+   "attribute": "properties",
+   "original": "<undefined>",
+   "expected": "['equipable', 'haswideshadow', 'unique']",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_braless",
+   "attribute": "rarity",
+   "original": "<undefined>",
+   "expected": "1",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_braless",
+   "attribute": "equip_extra",
+   "original": "<undefined>",
+   "expected": "{'name': 'braless', 'equip_area': ['top|0'], 'stripable': True, 'molestable': False}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_braless",
+   "attribute": "equip_attribure_dict",
+   "original": "<undefined>",
+   "expected": "{a_cooldown: 20, a_allure: 5, a_speed: -10}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_braless",
+   "attribute": "desc",
+   "original": "<undefined>",
+   "expected": "'Feels quite liberating'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_pantiesonly",
+   "attribute": "name",
+   "original": "<undefined>",
+   "expected": "'Panties (only)'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_pantiesonly",
+   "attribute": "type",
+   "original": "<undefined>",
+   "expected": "'Equipment'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_pantiesonly",
+   "attribute": "image",
+   "original": "<undefined>",
+   "expected": "Image('ICON/attire_panties.png', bilinear=False)",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_pantiesonly",
+   "attribute": "order",
+   "original": "<undefined>",
+   "expected": "3550",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_pantiesonly",
+   "attribute": "properties",
+   "original": "<undefined>",
+   "expected": "['equipable', 'haswideshadow', 'unique', 'pantypull']",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_pantiesonly",
+   "attribute": "rarity",
+   "original": "<undefined>",
+   "expected": "1",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_pantiesonly",
+   "attribute": "equip_extra",
+   "original": "<undefined>",
+   "expected": "{'name': 'pantiesonly', 'equip_area': ['bottom|1', 'bottom|0'], 'stripable': True, 'molestable': True}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_pantiesonly",
+   "attribute": "desc",
+   "original": "<undefined>",
+   "expected": "'A normal pair of panties, now outerwear.'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicpantiesonly",
+   "attribute": "name",
+   "original": "<undefined>",
+   "expected": "'Demonic Panties'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicpantiesonly",
+   "attribute": "type",
+   "original": "<undefined>",
+   "expected": "'Equipment'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicpantiesonly",
+   "attribute": "image",
+   "original": "<undefined>",
+   "expected": "Image('ICON/attire_demonicpanties.png', bilinear=False)",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicpantiesonly",
+   "attribute": "order",
+   "original": "<undefined>",
+   "expected": "3551",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicpantiesonly",
+   "attribute": "properties",
+   "original": "<undefined>",
+   "expected": "['equipable', 'haswideshadow', 'unique', 'pantypull']",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicpantiesonly",
+   "attribute": "rarity",
+   "original": "<undefined>",
+   "expected": "6",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicpantiesonly",
+   "attribute": "cost",
+   "original": "<undefined>",
+   "expected": "250",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicpantiesonly",
+   "attribute": "extra",
+   "original": "<undefined>",
+   "expected": "{'extra_cost': [(i_darkorb, 1), (i_alchemite_2, 5)]}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicpantiesonly",
+   "attribute": "equip_extra",
+   "original": "<undefined>",
+   "expected": "{'name': 'demonicpantiesonly', 'equip_area': ['bottom|1', 'bottom|0'], 'stripable': True, 'molestable': True}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicpantiesonly",
+   "attribute": "equip_attribure_dict",
+   "original": "<undefined>",
+   "expected": "{a_allure: 10, a_willpower: -15, a_speed: 10}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_demonicpantiesonly",
+   "attribute": "desc",
+   "original": "<undefined>",
+   "expected": "'A pair of panties shown to be worn by a demoness.'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_commando",
+   "attribute": "name",
+   "original": "<undefined>",
+   "expected": "'Commando'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_commando",
+   "attribute": "type",
+   "original": "<undefined>",
+   "expected": "'Equipment'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_commando",
+   "attribute": "image",
+   "original": "<undefined>",
+   "expected": "Image('ICON/magic_icerain.png', bilinear=False)",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_commando",
+   "attribute": "order",
+   "original": "<undefined>",
+   "expected": "3552",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_commando",
+   "attribute": "properties",
+   "original": "<undefined>",
+   "expected": "['equipable', 'haswideshadow', 'unique', 'pantypull']",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_commando",
+   "attribute": "rarity",
+   "original": "<undefined>",
+   "expected": "6",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_commando",
+   "attribute": "cost",
+   "original": "<undefined>",
+   "expected": "250",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_commando",
+   "attribute": "equip_extra",
+   "original": "<undefined>",
+   "expected": "{'name': 'commando', 'equip_area': ['bottom|0'], 'stripable': True, 'molestable': False}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_commando",
+   "attribute": "equip_attribure_dict",
+   "original": "<undefined>",
+   "expected": "{a_arcane: 20, a_willpower: 15}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_commando",
+   "attribute": "desc",
+   "original": "<undefined>",
+   "expected": "\"I'm ready to opperate in a small team behind enemy lines\"",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_bottomless",
+   "attribute": "name",
+   "original": "<undefined>",
+   "expected": "'Bottomless'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_bottomless",
+   "attribute": "type",
+   "original": "<undefined>",
+   "expected": "'Equipment'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_bottomless",
+   "attribute": "image",
+   "original": "<undefined>",
+   "expected": "Image('ICON/magic_charm.png', bilinear=False)",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_bottomless",
+   "attribute": "order",
+   "original": "<undefined>",
+   "expected": "3557",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_bottomless",
+   "attribute": "properties",
+   "original": "<undefined>",
+   "expected": "['equipable', 'haswideshadow', 'unique', 'pantypull']",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_bottomless",
+   "attribute": "rarity",
+   "original": "<undefined>",
+   "expected": "1",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_bottomless",
+   "attribute": "equip_extra",
+   "original": "<undefined>",
+   "expected": "{'name': 'bottomless', 'equip_area': ['bottom|1', 'bottom|0'], 'stripable': True, 'molestable': True}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_bottomless",
+   "attribute": "equip_attribure_dict",
+   "original": "<undefined>",
+   "expected": "{a_speed: 20}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_bottomless",
+   "attribute": "desc",
+   "original": "<undefined>",
+   "expected": "'Such freedom.'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_nude",
+   "attribute": "name",
+   "original": "<undefined>",
+   "expected": "'Nude'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_nude",
+   "attribute": "type",
+   "original": "<undefined>",
+   "expected": "'Equipment'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_nude",
+   "attribute": "image",
+   "original": "<undefined>",
+   "expected": "Image('ICON/magic_charm.png', bilinear=False)",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_nude",
+   "attribute": "order",
+   "original": "<undefined>",
+   "expected": "3955",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_nude",
+   "attribute": "properties",
+   "original": "<undefined>",
+   "expected": "['equipable', 'hasshadow', 'unique']",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_nude",
+   "attribute": "rarity",
+   "original": "<undefined>",
+   "expected": "1",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_nude",
+   "attribute": "equip_extra",
+   "original": "<undefined>",
+   "expected": "{'name': 'nude', 'equip_area': ['bottom|0', 'bottom|1', 'top|0', 'top|1', 'sleeves|1', 'feet|1'], 'stripable': True, 'molestable': True}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_nude",
+   "attribute": "equip_attribure_dict",
+   "original": "<undefined>",
+   "expected": "{a_speed: 20}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_nude",
+   "attribute": "desc",
+   "original": "<undefined>",
+   "expected": "\"You don't need proud clothes when you have a proud body underneath.\"",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_barefoot",
+   "attribute": "name",
+   "original": "<undefined>",
+   "expected": "'Barefoot'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_barefoot",
+   "attribute": "type",
+   "original": "<undefined>",
+   "expected": "'Equipment'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_barefoot",
+   "attribute": "image",
+   "original": "<undefined>",
+   "expected": "Image('ICON/magic_charm.png', bilinear=False)",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_barefoot",
+   "attribute": "order",
+   "original": "<undefined>",
+   "expected": "3709",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_barefoot",
+   "attribute": "properties",
+   "original": "<undefined>",
+   "expected": "['equipable', 'haswideshadow', 'unique']",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_barefoot",
+   "attribute": "rarity",
+   "original": "<undefined>",
+   "expected": "1",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_barefoot",
+   "attribute": "equip_extra",
+   "original": "<undefined>",
+   "expected": "{'name': 'barefoot', 'equip_area': ['feet|1'], 'stripable': True, 'molestable': True}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_barefoot",
+   "attribute": "equip_attribure_dict",
+   "original": "<undefined>",
+   "expected": "{a_cooldown: 10}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_barefoot",
+   "attribute": "desc",
+   "original": "<undefined>",
+   "expected": "'Watch out for rocks.'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_speedster",
+   "attribute": "name",
+   "original": "<undefined>",
+   "expected": "\"Speedster's Blessing\"",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_speedster",
+   "attribute": "type",
+   "original": "<undefined>",
+   "expected": "'Equipment'",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_speedster",
+   "attribute": "image",
+   "original": "<undefined>",
+   "expected": "Image('ICON/attire_steampunkgoggles.png', bilinear=False)",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_speedster",
+   "attribute": "order",
+   "original": "<undefined>",
+   "expected": "3753",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_speedster",
+   "attribute": "properties",
+   "original": "<undefined>",
+   "expected": "['equipable', 'hasshadow', 'unique', 'toggleattire']",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_speedster",
+   "attribute": "rarity",
+   "original": "<undefined>",
+   "expected": "6",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_speedster",
+   "attribute": "equip_extra",
+   "original": "<undefined>",
+   "expected": "{'name': 'speed', 'equip_area': ['head|1'], 'stripable': True, 'molestable': True}",
+   "game": true
+  },
+  {
+   "kind": "new_item",
+   "object": "i_speedster",
+   "attribute": "equip_attribure_dict",
+   "original": "<undefined>",
+   "expected": "{a_arcane: 100, a_speed: 100, a_luck: 100, a_cooldown: 100, a_willpower: 100, 'mp_regen10': 'MP Regen', 'hp_regen10': '{color='+ColorHealth+'}HP{/color} {color='+ColorOK+'}Regen{/color}'}",
+   "game": false
+  },
+  {
+   "kind": "new_item",
+   "object": "i_speedster",
+   "attribute": "desc",
+   "original": "<undefined>",
+   "expected": "'I just want to reach new content'",
+   "game": false
+  },
+  {
+   "kind": "const",
+   "object": "explore_vars",
+   "attribute": "int_constant",
+   "original": "10000",
+   "expected": "4000",
+   "count": 1,
+   "game": true
+  },
+  {
+   "kind": "const",
+   "object": "location_get_treasure_tuple",
+   "attribute": "int_constant",
+   "original": "10000",
+   "expected": "4000",
+   "count": 1,
+   "game": true
+  },
+  {
+   "kind": "about",
+   "object": "gui.about",
+   "attribute": "credit_line",
+   "anchor": "{b}French Translations by{/b}",
+   "expected": "{b}MCLG Mod by {/b} {color=#d800ff}Fantasmic{/color}",
+   "original": "<undefined>",
+   "game": true
+  },
+  {
+   "kind": "reset_day_guard",
+   "object": "i_bra",
+   "attribute": "item_exists",
+   "original": "",
+   "expected": "",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_hackbra",
+   "attribute": "i_bra",
+   "original": "",
+   "expected": "add",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_hackbra",
+   "attribute": "i_bra",
+   "original": "",
+   "expected": "rem",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_topless",
+   "attribute": "i_bra",
+   "original": "",
+   "expected": "add",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_bottomless",
+   "attribute": "i_bra",
+   "original": "",
+   "expected": "add",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_nude",
+   "attribute": "i_bra",
+   "original": "",
+   "expected": "add",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_nude",
+   "attribute": "i_bra",
+   "original": "",
+   "expected": "rem",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_barefoot",
+   "attribute": "i_bra",
+   "original": "",
+   "expected": "add",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_braless",
+   "attribute": "i_bra",
+   "original": "",
+   "expected": "add",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_commando",
+   "attribute": "i_bra",
+   "original": "",
+   "expected": "add",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_speedster",
+   "attribute": "i_bra",
+   "original": "",
+   "expected": "add",
+   "game": false
+  },
+  {
+   "kind": "reset_day_guard",
+   "object": "i_demonicbra",
+   "attribute": "item_exists",
+   "original": "",
+   "expected": "",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_demonicbraonly",
+   "attribute": "i_demonicbra",
+   "original": "",
+   "expected": "add",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_demonicbraonly",
+   "attribute": "i_demonicbra",
+   "original": "",
+   "expected": "rem",
+   "game": false
+  },
+  {
+   "kind": "reset_day_guard",
+   "object": "i_panties",
+   "attribute": "item_exists",
+   "original": "",
+   "expected": "",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_pantiesonly",
+   "attribute": "i_panties",
+   "original": "",
+   "expected": "add",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_pantiesonly",
+   "attribute": "i_panties",
+   "original": "",
+   "expected": "rem",
+   "game": false
+  },
+  {
+   "kind": "reset_day_guard",
+   "object": "i_demonicpanties",
+   "attribute": "item_exists",
+   "original": "",
+   "expected": "",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_demonicpantiesonly",
+   "attribute": "i_demonicpanties",
+   "original": "",
+   "expected": "add",
+   "game": false
+  },
+  {
+   "kind": "reset_day_op",
+   "object": "i_demonicpantiesonly",
+   "attribute": "i_demonicpanties",
+   "original": "",
+   "expected": "rem",
+   "game": false
+  },
+  {
+   "kind": "skipped",
+   "object": "location_get_treasure_tuple",
+   "attribute": "easy_treasures_multiplier",
+   "original": "",
+   "expected": "no-op in 0.77.5: flag_chlist_has() always returns False",
+   "game": false
+  }
+ ]
+}

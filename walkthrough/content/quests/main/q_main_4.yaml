@@ -1,0 +1,85 @@
+# Main story part 4. From shadow's pages p41, p49, p51-53, p83 and checked against 0.77.5:
+# renpy_events_liam.rpy, renpy_events_guild.rpy (elf king, Order of Mages), renpy_events_galiene.rpy,
+# renpy_events_avalloc.rpy, renpy_events.rpy (Misty Marsh, enclave), renpy_events_forest.rpy (Faylen),
+# bert_talk / renpy_events_edgar.rpy (lighthouse), renpy_events_elandorr.rpy, renpy_events_faylen.rpy,
+# renpy_events_zaid.rpy, renpy_events_jack.rpy, renpy_battle.rpy (Celestian Key), scheduler.rpy 126-185.
+id: q_main_4
+chapter: quests
+order: 5
+title: "Main story 4: Liam, the desert and the elves"
+subtitle: (Avalloc, the Celestian ruins, the elven enclave and Asayuh)
+image: char:liam
+blocks:
+  - text: |
+      [[e_liam|Liam]] can't remember who he is, and his sword is a Celestian relic. The guild sends you
+      to [[e_avalloc|Magistrate Avalloc]], an authority in Celestian magic, and from there to the
+      desert, to the elves of Eleth and to the desert town of Asayuh. Along the way you find out that
+      Celica herself is a Celestian.
+
+  - heading: Steps
+    steps:
+      - text: "When the [[l_spidercave|Spider Cave]], the [[l_keep|Forsaken Keep]] and the
+          [[l_magmamounds|Magma Mounds]] are all unlocked (parts 2 and 3), go to the [[l_inn|Inn]] above
+          the tavern during the day. Captain Edgar tells you to take Liam to the magistrate of Agranor at
+          the [[l_mystictower|Mystic Tower]] (now on the map). Avalloc tells Liam to take his sword to
+          the Celestian ruins in the Sundry Desert, and the [[l_sands|Scorching Sands]] are unlocked.
+          The Mystic Tower stays available."
+        since: "0.77"
+      - Once you have met Liam and talked with him, he goes to the desert and you must follow him.
+        Explore the Scorching Sands **alone** (enemies level 40–44). After winning 5 battles there you
+        catch up with Liam, who stumbled into the [[l_desertruins|Sundry Celestian Ruins]] and is trying
+        to unleash his sword's full power.
+      - text: "After finding Liam (or a day after the scene at the Inn), go to the guild. Taenaran, the
+          King of the Elves, visits Captain Edgar, and Avalloc asks you to come to the Mystic Tower
+          because he has something important to give you."
+        since: "0.77"
+      - text: "Go to the Mystic Tower: Avalloc gives you the [[i_spellbook_lightbeam|Book of
+          Lightbeam]], your first light spell."
+        since: "0.77"
+      - text: "Go to [[e_galiene|Galiene]]'s [[l_gardencafe|Garden Cafe]]: she reveals that she is an
+          elf. You need this scene for the story. If you don't have the cafe yet, spend 200 coins at
+          the [[l_groceryshop|grocery shop]] (see part 1)."
+        since: "0.77"
+      - "If you have not been to the Spider Cave yet, go there once. Then ask [[e_bert|Bert]] \"Are
+        there any new assignments?\". He tells you about demonic monsters the Elf King saw at the
+        [[l_mistymarsh|Misty Marsh]] (Silent Wetlands, east of Dred Valley) and the marsh is unlocked.
+        He suggests you don't go alone; [[e_evie|Evie]] or Galiene may come with you here."
+      - text: Explore the Misty Marsh (enemies level 45–49). After your first win there, go back to the
+          guild for a scene with the Order of Mages. Then win 5 battles in the marsh in total and Celica
+          finds a hidden path to the [[l_eleth|Eleth Elven Enclave]], but the elves don't let you in
+          yet.
+        since: "0.77"
+      - "Once you have found the enclave, found Liam at the ruins and seen the Order of Mages scene, go
+        to the guild. Celica, Evie and Galiene go to the ruins and find Liam defeated, and his sword is
+        stolen. You chase the thieves and the [[l_oasis|Sundry Oasis]] is unlocked."
+      - "Let a day pass after finding the enclave. Once Liam has lost his sword, Galiene has told you
+        she is an elf and Avalloc has given you the Lightbeam book, explore the
+        [[l_forest|Deepwood Forest]]. This triggers the event to \"meet\" [[e_faylen|Faylen]]. Galiene
+        takes her to the [[l_lighthouse|lighthouse]], where Avalloc will meet you."
+      - text: "Go to the guild **alone** and talk to Bert: \"I want to talk to our captain.\", then
+          \"Magistrate Avalloc has asked me to talk to him.\". Captain Edgar joins the discussion at the
+          lighthouse and you are delegated as the person to talk with the elves."
+        since: "0.77"
+      - Go to the Eleth Elven Enclave. You need to make the guard, [[e_elandorr|Elandorr]], let you pass.
+        Just keep choosing to talk with him; his dialogue changes every time (it takes 16 talks) until
+        Faylen comes for you. She uses her staff on you and discovers that you are a Celestian. After
+        that she gives you the [[i_celestianruinkey|Celestian Key]], and [[l_elethhouse|Eleth House]]
+        and the [[l_elethshop|Eleth General Store]] are unlocked.
+      - After the event just go to another place (for example the Eleth General Store) and then return
+        to Eleth House to trigger the next story event. Faylen tells you about the desert town of
+        Asayuh and the [[l_deserttowngate|Asayuh Main Gate]], east of the Sundry Desert, is added to the
+        map.
+      - text: Go to the Asayuh Main Gate. The guard, [[e_zaid|Zaid]], doesn't let you in.
+        since: "0.77"
+      - Go to the Sundry Celestian Ruins and use the Celestian Key there (use it from your items). The
+        [[l_pyramid|Ancient Pyramid]] rises out of the desert.
+      - text: "Once the guard has turned you away and the Pyramid is open, go to the Sundry Celestian
+          Ruins **alone** during the day. You meet a strange man, [[e_jack|Jack]], who reveals who he
+          really is. This unlocks the desert town fully (its Central Plaza, the palace and the port),
+          Liam gets his sword back, and [[e_rajoan|Joanna]] at the palace tells you about a ghost ship
+          (the start of [[e_pirate|Capt. Ceres]]' story, optional for the main story)."
+        since: "0.77"
+      - text: Once you have been to the lighthouse meeting, heard Faylen's story about Asayuh and seen
+          the Order of Mages scene, go to the Mystic Tower. Avalloc learns that Celica is a Celestian. This scene unlocks several things
+          in [[q_main_5|part 5]].
+        since: "0.77"

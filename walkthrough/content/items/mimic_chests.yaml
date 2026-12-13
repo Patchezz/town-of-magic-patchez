@@ -1,0 +1,65 @@
+# Mimic chests - shadow's PDF pages 98-99, checked against the 0.77.5 code
+# (procedures.rpy mimic_*, renpy_events_explore_find.rpy, initialize_variables_location_treasures.rpy,
+# cursed item effects in renpy_battle.rpy / enemy.rpy / location.rpy).
+id: mimic_chests
+chapter: items
+order: 80
+title: Mimic chests
+image: pdf:p098_1
+aliases: [e_mimicchest]
+blocks:
+  - text: |
+      The [[e_mimicchest|Mimic]] chests are special enemies. They are fought at your own level:
+      when one appears it takes the level of the body you are playing, and it has extra health.
+      Still, they give a lot of XP and SP: every Mimic you defeat gives **777 coins, 777 XP and
+      777 SP**, plus the item inside it.
+    since: "0.77"
+
+  - heading: Where do they appear
+    text: |
+      They don't have a specific location and can instead appear in all the exploration
+      locations, once the [[l_keep|Forsaken Keep]] is on your map and you are level 10 or
+      higher. When you explore and a battle would start, you may "find a chest" instead, and it
+      turns out to be a Mimic.
+
+      Celica's Luck and how many days have passed since your last encountered one affect how
+      likely it is for them to appear. The chance starts at about 1% and grows with every day and
+      every won battle since your last Mimic, and that growth is multiplied by your Luck, so high
+      Luck makes them much more common. A Mimic never appears twice on the same day.
+    since: "0.77"
+  - heading: When they never appear
+    list:
+      - While [[e_ghost|Nel]] is possessing Celica to explore different locations.
+      - {text: "In the Void Vale.", since: "0.77"}
+      - {text: "While Celica is in her fairy form (the [[i_mysticmallet|Mystic Morphing Mallet]]).", since: "0.77"}
+      - {text: "While you are playing as [[e_vivi|Vivi]]'s panties.", since: "0.77"}
+
+  - heading: Dropped items
+    text: |
+      The Mimic will drop cursed items, one of each, until you have all of them; after that it
+      drops [[i_lustian|Lustians]] instead (a Lustian can also show up, rarely, before that). If
+      you run away from the battle you get nothing. Cursed items are equipment. They have no good
+      effect, only make the game harder, and can be sold. Their effects don't work while you are
+      possessing someone or being possessed.
+    items:
+      - item: i_cursed_health_regenring
+        text: Regenerates 5–10% of the enemies' health every turn.
+      - item: i_cursed_magic_regenring
+        text: Regenerates 5–10% of the enemies' magic every turn.
+      - item: i_cursed_skullring
+        text: >-
+          Increases all enemies' levels to at least 7 levels above yours (up to each enemy's
+          maximum level), so they will always be stronger than you.
+      - item: i_cursed_talisman
+        text: The time it takes to go to different places doubles.
+      - item: i_cursed_watch
+        text: Doubles the enemies' speed.
+      - item: i_lust_ring
+        text: When aroused by the enemies the lust bar increases twice as fast.
+      - item: i_cursed_exhibitionism_seal
+        text: Celica starts every battle completely naked.
+        since: "0.77"
+      - item: i_lustian
+        text: >-
+          With this item you can create lust potions, which increase the lust levels of Celica
+          (see [[alchemy_recipes]]).

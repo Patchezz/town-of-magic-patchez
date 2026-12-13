@@ -1,0 +1,29 @@
+id: e_cyclopus_A
+aliases: [e_cyclopus_B, e_cyclopus_C, e_mastercyclopus]
+chapter: enemies
+order: 100
+group: Regular enemies
+title: Cyclopus
+image: pdf:p162_1
+blocks:
+  - auto: enemy
+    of: [e_cyclopus_A, e_cyclopus_B, e_cyclopus_C]
+  - heading: Status ailments
+    text: |
+      These enemies can cause confusion (their Stare), and in the case they attach themselves to
+      Celica's head they can cause confusion and sleep.
+  - heading: Notes
+    text: |
+      The white variant has the same attack patterns, this one being stronger, and having the
+      ability to take over the mind of Celica.
+  - since: "0.77"
+    text: |
+      While a Cyclopus sits on Celica's head it can also take control of one of your allies and
+      turn them against the party, so get it off quickly. An [[i_anticonfusion_potion_1]] or
+      [[i_antisleep_potion_1]] cures the statuses and gives a short immunity.
+
+      The white Cyclopus only shows up while you wear the [[i_mindflayer_ring]] (from the
+      [[e_mindflayer|Mindflayer]] fight): it may then replace one of the normal Cyclopus during a
+      battle in the [[l_mistymarsh|Misty Marsh]], more often the higher your Luck. It regenerates
+      Health every turn. If it takes over Celica's mind you lose the battle and are brought before
+      the Mindflayer (see [[e_mindflayer]]).

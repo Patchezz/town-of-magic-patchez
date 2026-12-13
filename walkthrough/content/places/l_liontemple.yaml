@@ -1,0 +1,24 @@
+# Lion's Temple - new section for 0.77.
+id: l_liontemple
+chapter: places
+order: 340
+title: Lion's Temple
+image: map:l_liontemple
+since: "0.77"
+blocks:
+  - text: |
+      A temple in the Furnace Fields, next to the [[l_magmamounds|Magma Mounds]].
+
+  - heading: How to unlock
+    text: |
+      After the Northern Gate of [[l_dwarfcitycenter|Dirn Kibhar]] has opened and you have met the dwarf
+      watchman at the frozen door, visit the Throne Room: the Dwarf King suggests the Lion's Temple, and it
+      appears on the map.
+
+  - heading: Events
+    list:
+      - "Your first visit: you get the [[i_inferno_globe|Inferno Globe]], needed to thaw the frozen gate of
+        Dirn Kibhar (which opens the way to the [[l_onsenentrance|hot springs]])."
+      - "After you have seen Glace's past with the time machine (see [[l_dwarflab]]), if you no longer have
+        an Inferno Globe and the Glacial Grotto is still closed, a new globe lies in the temple. You have to
+        beat a level 80 Fire Golem to take it; the game warns you first, so you can come back later."

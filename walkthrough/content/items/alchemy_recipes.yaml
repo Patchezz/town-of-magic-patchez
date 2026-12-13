@@ -1,0 +1,51 @@
+# Alchemy recipes - table generated from data/generated/formulas.yaml (0.77.5).
+# TODO: switch back to `auto: recipes` once the template can sort formulas without a level
+# (the 5 formula-book recipes have no alchemy level and currently crash the sort).
+id: alchemy_recipes
+chapter: items
+order: 90
+title: Alchemy recipes
+since: "0.77"
+blocks:
+  - text: |
+      Every potion you can craft with alchemy, with its ingredients and the alchemy level you
+      need. Alchemy is enabled by the [[i_book_alchemy|Book of Alchemy Basics]] from
+      [[l_alchemyshop|The alchemy and technique shop]]. The resist potions are learned from the
+      Alchemy Formula Books sold in the same shop, and the
+      [[i_book_autoalchemy|AutoCraft Alchemy]] book lets the game keep at least one of each chosen
+      potion crafted for you, as long as you have the ingredients. Every potion needs an
+      [[i_empty_potion_bottle|Empty Potion Bottle]]; where to find the ingredients is in
+      [[dropped_items]].
+  - since: "0.77"
+    text: |
+      Your alchemy level is capped at 15 at first. Once it reaches 10, the alchemy shop sells
+      [[i_book_intermediatealchemy|Intermediate Alchemy]], which raises the cap to 60. Once it
+      reaches 55, the [[l_elethshop|Eleth shop]] sells [[i_book_advancedalchemy|Advanced Alchemy]],
+      which raises it to 100.
+  - heading: Recipes
+    table:
+      columns: [Potion, Ingredients, Alchemy level needed]
+      rows:
+        - ["[[i_health_potion_1]]", "[[i_empty_potion_bottle]] + [[i_plumberry]] + [[i_alchemite_1]]", "0"]
+        - ["[[i_magic_potion_1]]", "[[i_empty_potion_bottle]] + [[i_blissherb]] + [[i_alchemite_1]]", "1"]
+        - ["[[i_energy_potion_1]]", "[[i_empty_potion_bottle]] + [[i_energy_mushroom]] + [[i_alchemite_1]]", "2"]
+        - ["[[i_health_potion_2]]", "[[i_empty_potion_bottle]] + [[i_plumberry]] + [[i_alchemite_2]]", "16"]
+        - ["[[i_magic_potion_2]]", "[[i_empty_potion_bottle]] + [[i_blissherb]] + [[i_alchemite_2]]", "17"]
+        - ["[[i_energy_potion_2]]", "[[i_empty_potion_bottle]] + [[i_energy_mushroom]] + [[i_alchemite_2]]", "18"]
+        - ["[[i_sedative_potion_1]]", "[[i_empty_potion_bottle]] + [[i_cactube]] + [[i_alchemite_1]]", "20"]
+        - ["[[i_revival_potion_1]]", "[[i_empty_potion_bottle]] + [[i_bumpricot]] + [[i_alchemite_1]]", "25"]
+        - ["[[i_lust_potion_1]]", "[[i_empty_potion_bottle]] + [[i_lustian]] + [[i_alchemite_1]]", "30"]
+        - ["[[i_sedative_potion_2]]", "[[i_empty_potion_bottle]] + [[i_cactube]] + [[i_alchemite_2]]", "40"]
+        - ["[[i_revival_potion_2]]", "[[i_empty_potion_bottle]] + [[i_bumpricot]] + [[i_alchemite_2]]", "50"]
+        - ["[[i_lust_potion_2]]", "[[i_empty_potion_bottle]] + [[i_lustian]] + [[i_alchemite_2]]", "60"]
+        - ["[[i_health_potion_3]]", "[[i_empty_potion_bottle]] + [[i_plumberry]] + [[i_alchemite_3]]", "61"]
+        - ["[[i_magic_potion_3]]", "[[i_empty_potion_bottle]] + [[i_blissherb]] + [[i_alchemite_3]]", "62"]
+        - ["[[i_energy_potion_3]]", "[[i_empty_potion_bottle]] + [[i_energy_mushroom]] + [[i_alchemite_3]]", "63"]
+        - ["[[i_lust_potion_3]]", "[[i_empty_potion_bottle]] + [[i_lustian]] + [[i_alchemite_3]]", "70"]
+        - ["[[i_sedative_potion_3]]", "[[i_empty_potion_bottle]] + [[i_cactube]] + [[i_alchemite_3]]", "90"]
+        - ["[[i_revival_potion_3]]", "[[i_empty_potion_bottle]] + [[i_bumpricot]] + [[i_alchemite_3]]", "100"]
+        - ["[[i_antipoison_potion_1]]", "[[i_empty_potion_bottle]] + [[i_lightbloom]] + [[i_alchemite_1]]", "learned from its Formula Book"]
+        - ["[[i_antiparalysis_potion_1]]", "[[i_empty_potion_bottle]] + [[i_banastar]] + [[i_alchemite_1]]", "learned from its Formula Book"]
+        - ["[[i_antisleep_potion_1]]", "[[i_empty_potion_bottle]] + [[i_sleeplessrose]] + [[i_alchemite_1]]", "learned from its Formula Book"]
+        - ["[[i_anticonfusion_potion_1]]", "[[i_empty_potion_bottle]] + [[i_spirellflower]] + [[i_alchemite_1]]", "learned from its Formula Book"]
+        - ["[[i_alchemite_2]]", "[[i_alchemite_1]] ×2", "learned from its Formula Book"]

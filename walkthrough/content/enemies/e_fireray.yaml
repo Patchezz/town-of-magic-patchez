@@ -1,0 +1,17 @@
+id: e_fireray_A
+aliases: [e_fireray_B]
+chapter: enemies
+order: 60
+group: Regular enemies
+title: Fire Ray
+image: pdf:p158_1
+blocks:
+  - auto: enemy
+    of: [e_fireray_A, e_fireray_B]
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    since: "0.77"
+    text: |
+      Later, during [[e_bert|Bert]]'s storyline, you fight a pair of Fire Rays of at least level 80
+      at the [[l_magmamounds|Magma Mounds]] together with Bert.

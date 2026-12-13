@@ -1,0 +1,106 @@
+# Item list - the icon grids of shadow's PDF pages 10-14, rebuilt from the 0.77.5 item table.
+id: item_list
+chapter: items
+order: 10
+title: Item list
+blocks:
+  - text: |
+      Every item in the game, grouped the way the old guide did it. Click an icon to jump to the
+      item. The sections after this one explain where to get each kind of item, and every item
+      shows all of its sources (shops, chests, drops, recipes, events). Items the other sections
+      do not describe are in [[more_items]], grouped by their main source. Use the search box in
+      the top bar to find any item by name.
+
+  - heading: Spell books
+    auto: item_grid
+    types: [Spell Book]
+
+  - heading: Alchemy and technique books
+    auto: item_grid
+    types: [Book, Recipe, Rare Book]
+
+  - heading: Drop items
+    text: Ingredients for alchemy and the metals and stones used at [[l_lab|Morden's Lab]].
+    auto: item_grid
+    types: [Ingredient, Fusion]
+
+  - heading: Crafting materials
+    since: "0.77"
+    text: Materials the [[l_tailorshop|Tailor Shop]], the [[l_elethshop|Eleth shop]] and [[l_lucinashop|Lucina]] ask for.
+    auto: item_grid
+    items: [i_firestone, i_iceflake, i_windcone, i_earthpine, i_electricshard, i_waterjewel,
+            i_darkorb, i_enchantedthread, i_elfsage, i_asayuhsilk, i_dwarvencogwheel,
+            i_winterfluff, i_soul_gem]
+
+  - heading: Potions and pastries
+    auto: item_grid
+    types: [Potion, Pastry]
+
+  - heading: Shop / equipment items
+    text: Accessories, their gold, mithril and solarite upgrades, and the cursed items from [[mimic_chests|Mimic chests]]. See [[equipment]].
+    auto: item_grid
+    items: [i_silver_will_bracelet, i_gold_will_bracelet, i_mithril_will_bracelet, i_solarite_will_bracelet,
+            i_silver_hourglass, i_gold_hourglass, i_mithril_hourglass, i_solarite_hourglass,
+            i_silver_arcane_ring, i_gold_arcane_ring, i_mithril_arcane_ring, i_solarite_arcane_ring,
+            i_silver_watch, i_gold_watch, i_mithril_watch, i_solarite_watch,
+            i_silver_dice, i_gold_dice, i_mithril_dice, i_solarite_dice,
+            i_silver_allure_pendant, i_gold_allure_pendant, i_mithril_allure_pendant, i_solarite_allure_pendant,
+            i_lucky_cat, i_fortunate_cat, i_spirit_stone,
+            i_treasure_finder, i_silver_treasure_finder, i_gold_treasure_finder, i_mithril_treasure_finder,
+            i_potion_timer, i_potion_timer_plus, i_magic_lens, i_battle_menu_lens, i_battle_zoom_lens,
+            i_silver_health_necklace, i_gold_health_necklace, i_silver_magic_necklace, i_gold_magic_necklace,
+            i_silver_health_bangle, i_gold_health_bangle, i_silver_magic_bangle, i_gold_magic_bangle,
+            i_flee_feather, i_freedom_brooch, i_lucky_freedom, i_focus_wristband, i_traveler_talisman,
+            i_sp_talisman, i_xp_talisman, i_lantern, i_succubus_ring, i_mindflayer_ring,
+            i_cursed_watch, i_lust_ring, i_cursed_talisman, i_cursed_skullring,
+            i_cursed_health_regenring, i_cursed_magic_regenring, i_cursed_exhibitionism_seal]
+
+  - heading: Wallets
+    auto: item_grid
+    types: [Wallet]
+
+  - heading: Clothes and hairstyles
+    text: See [[clothes]].
+    auto: item_grid
+    types: [Equipment, Hairstyle]
+    items: [i_blondepony, i_himecut, i_twintails, i_blondegenie, i_blondecascade,
+            i_bra, i_demonicbra, i_etherealbra, i_bansheebra, i_demonlustbra, i_panties, i_demonicpanties,
+            i_etherealpanties, i_corsairpanties, i_bansheepanties, i_demonlustpanties, i_tanktop, i_jammietop,
+            i_succubusbustier, i_witchtop, i_witchbustier, i_elftop, i_bellydancetop, i_steampunktop,
+            i_mysticbustier, i_corsairtop, i_frostguardtop, i_miragetop, i_miniskirt, i_pinkbriefs,
+            i_succubusleggings, i_witchbottom, i_witchpantyhose, i_elfbottom, i_bellydancebottom,
+            i_steampunkbottom, i_mystictights, i_corsairbottom, i_frostguardbottom, i_miragebottom,
+            i_topigloves, i_ankleboots, i_pompomslippers, i_succubusshoes, i_witchboots,
+            i_witchthighhighboots, i_elfboots, i_bellydanceshoes, i_steampunkboots, i_corsairboots,
+            i_frostguardboots, i_mirageshoes, i_bansheeshoes, i_topiboots, i_nightcap, i_witchhat,
+            i_bellydanceveil, i_steampunkgoggles, i_corsairhat, i_bansheeblindfold, i_masqueglacemask,
+            i_slimesuit, i_slimesuitfull, i_slimepanties, i_slimesuitlatex, i_icearmorfull,
+            i_icearmorpanties, i_masquerade, i_masquerademask, i_masqueglace, i_bansheedress,
+            i_sunfairy, i_bathtowel, i_onsenyukata]
+
+  - heading: Key items
+    text: See [[quest_items]].
+    auto: item_grid
+    items: [i_dildo, i_wait_hourglass, i_magicmirror, i_mysticmallet, i_cephrinaeye, i_topieye,
+            i_magiclamp, i_noxtaridol, i_talk_stone, i_housekey, i_selenamemento, i_cavekey, i_keepkey,
+            i_fairydust, i_cupbeer, i_cupempty, i_cupbeersleep, i_sleepvial, i_healthvial, i_magicvial,
+            i_invisibilityvial, i_allurevial, i_lightvial, i_warpvial, i_celestianruinkey,
+            i_demonegg_alpha, i_fusionbook, i_grimoire, i_dwarfcrest, i_spellbook_cleanse_dummy,
+            i_inferno_globe, i_mystery_box, i_light_bell, i_dark_bell, i_spirittalisman_dec,
+            i_spirittalisman_inc, i_spirittalisman_dec_bundle, i_spirittalisman_inc_bundle,
+            i_spiritvesselpaper, i_topiegg, i_luststrapon, i_demonwrathkey, i_demongluttonykey,
+            i_demonlustkey, i_demonpridekey, i_demongreedkey, i_demonslothkey, i_demonenvykey,
+            i_soulshardwrath, i_soulshardgluttony, i_soulshardlust, i_soulshardenvy, i_soulshardsloth,
+            i_soulshardpride, i_soulshardgreed, i_stoneslab, i_bluefish, i_funnyshoe, i_crystalball,
+            i_magicbeans, i_honeyjar, i_forklockpick, i_rockcandy, i_indestructiblebread]
+
+  - heading: Affection items
+    since: "0.77"
+    text: |
+      Each one fills one character's relationship bar up to the top of the current level (it
+      can't replace the story event that moves her to the next level). They are sold at the
+      [[l_wagonshop|Wandering Wagon of Wonders]] once that character's story is far enough
+      along. The price is 55 coins for every 0.1 missing from the bar, so it's cheapest when the
+      bar is almost full.
+    auto: item_grid
+    types: [Affinity]

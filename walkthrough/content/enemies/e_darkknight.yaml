@@ -1,0 +1,19 @@
+id: e_darkknight_A
+aliases: [e_darkknight_B]
+chapter: enemies
+order: 80
+group: Regular enemies
+title: Dark Knight
+image: pdf:p160_1
+blocks:
+  - auto: enemy
+    of: [e_darkknight_A, e_darkknight_B]
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    since: "0.77"
+    text: |
+      Besides Light, the Dark Knight has a hidden weakness to Electric, so
+      [[i_spellbook_thunderbolt|Thunderbolt]] deals ×1.2 damage instead of ×0.8. It is the only
+      non-Light spell that does more than normal damage against it; every other elemental spell,
+      the dark ones included, deals less.

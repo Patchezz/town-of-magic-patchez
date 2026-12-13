@@ -1,0 +1,22 @@
+id: e_blightbloom_A
+chapter: enemies
+order: 260
+group: Regular enemies
+title: Blightbloom
+image: char:blightbloom
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_blightbloom_A]
+  - heading: Location
+    text: |
+      [[l_goldveinwastes|Goldvein Wastes]] in the Netherworld, sometimes together with the Greed
+      [[e_skullimpwrath_A|Skull Imp]]. It matches your level until you are above level 90, then it is
+      level 90 to 94.
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      Its bite hits the whole party and drains Health. It has a hidden weakness to Fire, so
+      [[i_spellbook_fireball|Fireball]] deals ×1.2 like [[i_spellbook_iceburst|Iceburst]], instead of
+      the reduced damage its element alone would suggest. Light is still the best (×2.5).

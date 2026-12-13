@@ -1,0 +1,28 @@
+# Miriam - monster bounty hunter from Wolfbourne. New short entry for 0.77.5.
+id: e_miriam
+chapter: story_characters
+order: 50
+title: Miriam
+image: chibi:miriam
+blocks:
+  - heading: Who is she
+    text: |
+      "My name is Miriam. I'm a monster bounty hunter from Wolfbourne." You keep running into her
+      while she hunts big monsters, and in the end she can fight at your side.
+  - heading: Where to find her
+    text: |
+      Once you have met her again at Wolfbourne she is on the
+      [[l_snowcastleroof|Shattered Keep Rooftop]]. After the ice golem hunt she follows a
+      schedule: on the rooftop from 10:00 to 18:00; outside those hours on Monday and Tuesday at
+      [[l_willowsend|Willow's End]], on Wednesday and Thursday at [[l_prison|Darkgate Prison]]
+      (once that story has started), otherwise on the rooftop again.
+  - heading: What she does for you
+    list:
+      - First meeting at [[l_waterway|Fairlily Lake]] (3 wins there, after Liam has met Graham at the
+        falls). This unlocks the [[l_waterwayruins|Fairlily Ruins]].
+      - A day or more later, when [[e_selena|Selena]]'s story has reached the right point, you find her
+        fighting at the [[l_mistymarsh|Misty Marsh]]; this leads to the warden and unlocks Darkgate
+        Prison (the Mindflayer story).
+      - At Wolfbourne she meets you on the Shattered Keep Rooftop and takes you hunting ice golems,
+        which unlocks the [[l_snowrockplateau]] and introduces Rurik.
+      - After the ice golem hunt you can ask her to join your party.

@@ -1,0 +1,61 @@
+# Velvetia, the talking hat, and the living furniture of the Cursed Citadel.
+# Written for 0.77.5 from renpy_events_cursedcitadel.rpy, renpy_events_velvetia.rpy,
+# renpy_events_darkworld.rpy (cellshroom battles), renpy_events_kael.rpy, renpy_battle.rpy,
+# scheduler.rpy, shops.yaml (Lucina's shop) and the fortune teller's hints.
+id: q_velvetia
+chapter: quests
+order: 62
+title: The Cursed Citadel residents
+subtitle: (Velvetia)
+since: "0.77"
+blocks:
+  - text: |
+      In the Dark World, the [[l_cursedcitadel|Cursed Citadel]] is home to living objects that are tired
+      of being used by humans: Fortus (the wall), Grimm, the chair Cozzy, and [[e_velvetia|Velvetia]], a
+      talking hat who loves wearing people. Two of their friends, the living clothes
+      [[e_busty|Busty]] and [[e_booty|Booty]], are trapped in the mushroom forest. Let them catch you and
+      Velvetia will use Celica's body to free her friends. At the end she even learns to use Celica's
+      Celestian form.
+
+  - heading: Prerequisites
+    list:
+      - "You have reached the Dark World and Lucina has lost her spellbook (main story). Lucina's
+        shop now sells the [[i_invisibilityvial|Invisibility Vial]] and, a little later, the
+        [[i_allurevial|Allure Vial]]."
+      - For the second half you need the Celestian Form (see [[q_celestian_form]]).
+
+  - heading: Steps
+    steps:
+      - "Go to the [[l_cursedcitadeldoor|Cursed Citadel door]]. The door slams shut in your face. Use an
+        **Invisibility Vial** and enter while invisible. The fortune teller's hint: *the Invisibility Vial
+        helps you enter the citadel, the Allure Vial assists in meeting its residents.*"
+      - "Inside, use an **Allure Vial**. Celica falls into a trance and sits down on a comfy chair…
+        which is Cozzy. You meet the residents, Celica wakes up and you have to fight them."
+      - "**Lose** to them (the fortune teller says: *lose yourself to the Cursed Citadel*). If you win,
+        enter again and fight again. When you lose, Cozzy holds you down and Velvetia sits on your head:
+        she possesses Celica and leaves to free her friends. She throws away your Invisibility Vials."
+      - "While Velvetia controls Celica she takes her to the [[l_graveyard|Cryptic Chasm Cemetary]]. There
+        she finds a cellshroom, and the [[l_mushroomportal|Fungal Archway]] and the
+        [[l_mushroomforest|Mushroom Forest]] are added to the map."
+      - "Explore the Mushroom Forest. Sometimes a [[e_cellshroom_A|cellshroom]] glows: Busty is trapped
+        inside. Beat that cellshroom **in Celestian form** to rescue Busty, who becomes Celica's top."
+      - "Keep exploring while wearing Busty. Now a cellshroom can glow with Booty inside. Beat it in
+        Celestian form again to rescue Booty. Both clothes are free, and the residents now stay at the
+        Cursed Citadel."
+      - "*Show the Celestian to Velvetia:* wear Velvetia on Celica's head (talk to her and say *Yes* when
+        she offers to take you for a ride) and transform into the Celestian form in a battle. Velvetia
+        learns how the transformation works and can use it herself from now on."
+      - "Once you have at least 3 Sovereign Soul Shards (main story), do it again in the **Mushroom
+        Forest**: transform with Velvetia on your head. This starts a fight with
+        [[e_kael|Kael]], and after it Kael talks to the Celestian."
+
+  - heading: Rewards
+    list:
+      - The Mushroom Isle map with the Fungal Archway and the Mushroom Forest.
+      - Velvetia, Busty and Booty as living clothes. At the Cursed Citadel you can let Velvetia take
+        you for a ride whenever you like.
+      - Once she has learned the transformation, Velvetia can turn Celica into the Celestian form while
+        she is in control. Wearing her also refills the Celestian bar a little every battle turn (twice
+        as much if she is in control), and so do Busty and Booty.
+      - Like every spirit that has possessed Celica, Velvetia gets a place at the
+        [[l_onsenshrine|Mystic Fox Shrine]] (see [[q_kitsune_shrine]]).

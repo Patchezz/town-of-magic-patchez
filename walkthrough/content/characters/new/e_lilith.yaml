@@ -1,0 +1,85 @@
+# Lilith - imp-like girl from the Dark World who can carry things between worlds (new, not in the 0.67 guide).
+id: e_lilith
+aliases: [e_lilithhuge, e_lilithbig]
+chapter: characters
+order: 160
+title: Lilith
+image: chibi:lilith
+since: "0.77"
+blocks:
+  - heading: Meeting conditions
+    text: |
+      Lilith lives in the Dark World. Unlike Celica, she keeps her belongings when she goes through
+      a portal, so she offers to carry things from the Dark World into Granoria for you.
+
+      - Win **3 battles** at the [[l_forsakenrift|Forsaken Rift]]. Lilith appears for the first time
+        and warns you about [[e_noctriel|Noctriel]]'s slimes and the Spectral Sabre Sisters.
+      - Win 3 battles at the [[l_scarletmaw|Scarlet Maw]]. She appears again and makes you a deal: she
+        will look for a treasure to bring into your world as proof that she can carry things across.
+      - Defeat the Lust demon in the [[l_lusttower|Tower of Lust]] (see [[sin_demons]]), then go back
+        to the tower: Lilith finds her "treasure" there and tells you to meet her at the
+        [[l_abyssportal|Abyssal Archway]].
+      - Go through the Abyssal Archway portal with Lilith to the [[l_fireportal|Inferno Archway]]. She
+        enters Granoria with the treasure, the [[i_luststrapon|Lust's Strap-on]], leaves it with you to
+        keep safe and goes off to nap.
+
+  - heading: Enemy drop
+    text: You can't fight this character.
+
+  - heading: Perks
+    list:
+      - She becomes an **ally**. Once she lives in the fairy village you can ask her "Let's go fight
+        some monsters!" and she joins your party (Wind and Dark element; she casts Magic Drain, Death
+        Spell and a Charm Spell).
+      - She carries things from the Dark World into Granoria. In 0.77.5 there is only one such thing. Once
+        she can carry items and you have defeated the Envy demon, visit the
+        [[l_envytower|Tower of Envy]]. Lilith takes Envy's dagger and brings it through the portal; she
+        keeps it to mend Envy's broken soul.
+      - The trip to the fairy village gives you the Mystic Mallet ([[i_mysticmallet]]) and turns
+        Celica into a fairy for the first time.
+      - Her affection item, [[i_affection_lilith|Lilith's Affection]], is sold in
+        [[l_wagonshop|Lena's wagon]].
+
+  - heading: Events with other characters
+    list:
+      - "[[e_fairy|Lily]] and [[e_kitsune|Kimiko]]: Lilith wants to live somewhere she won't get stepped
+        on, so you take her to the fairy village. Lily's storyline must have reached the point where
+        the fairies helped restore Kimiko's face, and Kimiko must have taught Celica meditation."
+      - "Kimiko, Oberon, Pixella, Puck and Sylphie (the fairies) take part in the fairy village
+        events, which revolve around the Mystic Morphing Mallet."
+      - "[[e_lucina|Lucina]]: once Lilith can carry items for you, take her with you to Lucina's shop in
+        the Dark World. The two of them already know each other."
+
+  - heading: Increase relationship method
+    text: |
+      Take Lilith with you when fighting enemies. Every battle you win with her in the party (and not
+      knocked out) raises her bond by 0.1.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0"
+        text: |
+          After she has entered Granoria (and with Lily's and Kimiko's stories far enough, see above),
+          go to the [[l_fireportal|Inferno Archway]]. Lilith complains that Granoria is too big for her
+          and asks for a safe place to live, and she joins your party (if she isn't with you, talk to
+          her and pick "Come on, I'll take you to the fairy village."). Go to the
+          [[l_fairyvillage|fairy village]] with her for a long event. Then visit the
+          [[l_fairyplaza|Fairy Plaza]]: she shows you her new home and her own mallet, and her
+          relationship bar appears.
+      - range: "0 – 0.9"
+        text: |
+          Wait until the next day, then go to the fairy village: Lilith wants to test her mallet on you.
+          From now on she can join your party, and battles won with her raise her bond.
+      - range: "0.9 – 1"
+        text: |
+          With Lilith in your party, go somewhere private and talk to her: "About your mallet you want
+          to test…". The test doesn't go as planned, and her bond becomes 1 (you don't need to fill
+          the bar first).
+      - range: "1 – 1.9"
+        text: |
+          Keep taking her monster hunting. Once you have all seven Sovereign Soul Shards (see
+          [[sin_demons]]), wait a day after the mallet test and visit the fairy village: Lilith asks to
+          bring more things from the Dark World, and from then on she can carry items for you. Then
+          take her with you to [[e_lucina|Lucina]]'s shop in the Dark World so the two of them meet.
+
+  - text: As of version 0.77.5 this is as far as her relationship goes (bond 1.9).

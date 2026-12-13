@@ -1,0 +1,39 @@
+# Dirn Kibhar Mine (PDF p57).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_mine
+chapter: locations
+order: 150
+title: Dirn Kibhar Mine
+image: pdf:p057_1
+blocks:
+  - heading: How to unlock
+    text: |
+      For this place you need to have unlocked the dwarves' city by getting the
+      [[i_dwarfcrest|Dwarven Royal Crest]] at a masquerade. The dwarf-masked guest only shows up at the
+      masquerade after you have met Graham at [[l_waterfall|Emerline Falls]] and found the dwarves' gate
+      at [[l_waterway|Fairlily Lake]].
+
+      Then go to the gate ([[l_dwarfcitydoor|Dirn Kibhar Entrance]]), talk to the dwarf guard and show him
+      the crest. He lets you in: the mine and the [[l_dwarfcitycenter|Dirn Kibhar Center]] are unlocked
+      on the map.
+    since: "0.77"
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      [[e_golem_A|Golem]], level 70 in the morning up to 74 before dawn.
+
+  - heading: Events
+    list:
+      - text: "After you have won **3 battles** here, exploring **alone** between 07:00 and midnight
+          triggers an event where you find a robot boy ([[e_rusty|Rusty]]) in trouble. A fight against a
+          golem takes place, you meet his maker, the dwarf [[e_galgatin|Galgatin]], and his lab
+          ([[l_dwarflab|Galgatin's Lab]]) becomes available. This leads to the time machine events,
+          you can see the results in the game."
+        since: "0.77"
+      - text: "After your first visit to the mine, going to the [[l_dwarfcitycenter|Dirn Kibhar Center]]
+          triggers an event with [[e_margarilda|Margarilda]] and her bakery."
+        since: "0.77"

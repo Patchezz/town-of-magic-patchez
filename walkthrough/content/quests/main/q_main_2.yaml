@@ -1,0 +1,72 @@
+# Main story part 2. From shadow's pages p43-45, p65, p82 and checked against 0.77.5:
+# bert_talk (renpy_events_bert.rpy), renpy_events_abandonedhouse.rpy, renpy_events_evie.rpy (evie_talk),
+# renpy_events_ghost.rpy (events_ghost_possess, ghost_talk), events_guild_seaside_enable,
+# renpy_events_fisherman.rpy, renpy_events_cave.rpy, pass_time.rpy (time windows), scheduler.rpy.
+id: q_main_2
+chapter: quests
+order: 3
+title: "Main story 2: The ghost of the Abandoned House"
+subtitle: (Evie's assignment, Nel, the beach and Furnace Fields)
+image: char:ghost
+blocks:
+  - text: |
+      Bert's first real assignment sends you to help [[e_evie|Evie]] with a monster at the
+      [[l_abandonedhouse|Abandoned House]]. The "monster" is a ghost, [[e_ghost|Nel]], and this part
+      of the story is also the start of her relationship. Her own page explains everything about her;
+      here you only find what the main story needs.
+
+  - heading: Steps
+    steps:
+      - text: Once you are **level 8** (the old guide said 9) and at least a day has passed since the
+          slime boss, talk to [[e_bert|Bert]] at the guild and ask "Are there any new assignments?". He
+          sent Evie to fight a monster at the [[l_abandonedhouse|Abandoned House]], east of the
+          Deepwood Forest, and asks you to help her discreetly. If you ask late in the day (after
+          16:00), he tells you to come back tomorrow morning.
+        since: "0.77"
+      - text: Go to the Abandoned House between 7:00 and 17:00. Evie is there; she tells you the ghost
+          only shows up after midnight.
+        since: "0.77"
+      - text: "Come back to the Abandoned House between midnight and 3:30, without a Spirit Stone. You
+          'meet' the ghost but can't see her, and Celica runs away. Staying up that late costs
+          energy: Energy potions made from the [[i_energy_mushroom|Restless Mushroom]] of the Deepwood
+          Forest help (Evie tells you about them if you ask her)."
+        since: "0.77"
+      - Go back to the Abandoned House in the daytime (Evie is there from 6:30 to 17:00) and tell her
+        "I saw the ghost!". She tells you to get a [[i_spirit_stone|Spirit Stone]], and her house
+        ([[l_eviehome|Evie's home]]) becomes available. She tries to give you her own Spirit Stone,
+        but it has been stolen.
+      - text: The stolen Spirit Stone is now sold at the [[l_pawnshop|Pawn Shop]] in the southern
+          district, which is only open from 20:00 to 2:00. Buy it and **equip it**.
+        since: "0.77"
+      - text: "Go to the Abandoned House after midnight (0:00 to 3:30) with the Spirit Stone equipped
+          and you can fight the ghost, Nel. If you beat her she only runs away and comes back the next
+          night. For the story you need to **lose** to her: when you lose she takes over your body. This
+          has to happen 3 times. The first two times you lose the fight (after the first time, talk to
+          her and fight her again). After the second time she starts to appear in the daytime; talk to
+          her, then talk to her again and agree to trust her (you need at least 50 energy) for the
+          third time."
+        since: "0.77"
+      - text: "After the third takeover there is a scene with Bert and Evie at the guild, and Evie
+          promises to train you. Then go to the guild again with the Spirit Stone equipped (or after Nel
+          has visited your home): [[e_galiene|Galiene]] reports a new type of monster south of the
+          Deepwood Forest. The [[l_palmtree|Palmtree Spot]] (Sandine Bay) is unlocked, and Bert has a
+          new talk option about it."
+        since: "0.77"
+      - Explore the Palmtree Spot. After winning 3 battles there you meet the
+        [[e_fisherman|fisherman]] and the [[l_fishermandock|Fisherman's Dock]] is unlocked. You need
+        the dock for part 3.
+      - text: "The Palmtree Spot's legendary chest holds an [[i_lanternempty|Empty Lantern]]. Buy a
+          [[i_lightcrystal|Light Crystal]] at the [[l_alchemyshop|Alchemy and Technique Shop]] and fuse
+          the two at [[l_lab|Morden's Lab]] to get the [[i_lantern|Lantern]]."
+        since: "0.77"
+      - "Equip the Lantern and explore the [[l_cave|Dimore Cave]]. After winning 3 battles there you
+        find a stone door with an empty slot. Insert the [[i_cavekey|Stone Emblem]] from the toymaker
+        (part 1). If you don't have it yet, choose \"Give up\" and the door comes back later. This
+        unlocks the [[l_magmamounds|Magma Mounds]] in Furnace Fields."
+      - text: "Bert's first beer: once Nel has moved into your home (a step of her relationship, see
+          [[e_ghost]]) and you have met the fisherman, go to the guild carrying at least 5 coins. Bert
+          drinks his first beer with you. This small scene is **required** much later (part 7), so
+          don't skip Nel's early relationship."
+        since: "0.77"
+      - Go on to [[q_main_3|part 3]]. The thieves of part 3 only show up after Evie's promise to train
+        you (the guild scene after the third takeover) and after you have found the Fisherman's Dock.

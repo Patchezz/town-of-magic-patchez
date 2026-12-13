@@ -1,0 +1,33 @@
+# Willow Forest (PDF p58).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_willowforest
+chapter: locations
+order: 160
+title: Willow Forest
+image: pdf:p058_1
+blocks:
+  - heading: How to unlock
+    text: |
+      When you reach the [[l_onsenentrance|Snowy Haven Hot Springs]], you will meet
+      [[e_kitsune|Kimiko]]. She asks for help once Lily lets you rest at the [[l_fairytree|Fairy Tree]],
+      Edgar has told you his plan for the demon king, and you have asked [[e_ghost|Nel]] "Can you take
+      over?" in her story. Talk to her and agree to help her.
+
+      Then go to the Fairy Tree and talk to [[e_fairy|Lily]]. After the cutscene you will have this
+      location unlocked: you have to search for the fairy village here.
+    since: "0.77"
+
+  - heading: Drop list
+    auto: drops
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      [[e_hugeslime_A|Huge Slime]], level 75 in the morning up to 79 before dawn.
+
+  - heading: Events
+    list:
+      - text: "After you have won **3 battles** here, exploring with Lily in your party will trigger an
+          event where you reach the fairy town ([[l_fairyvillage|Glimmerleaf Glade]]). The fairies agree to
+          help Kimiko."
+        since: "0.77"

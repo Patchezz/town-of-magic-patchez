@@ -1,0 +1,22 @@
+# Nel's new home - new section for 0.77.
+id: l_nelhomenew
+chapter: places
+order: 450
+title: Nel's Home
+image: map:l_nelhomenew
+since: "0.77"
+aliases: [l_nelhomenew_bedroom, l_nelhomenew_bed]
+blocks:
+  - text: |
+      The dream home that Godrin builds for [[e_ghost|Nel]] in the forest, late in her story.
+
+  - heading: How to unlock
+    list:
+      - "When Nel's bond is above 10.9 and her story is far along (after the anchor training, with the
+        puppet's, Faylen's and Silgri's stories advanced), Nel tells you at the
+        [[l_abandonedhouse|Abandoned House]] that she wants a home of her own."
+      - "Godrin agrees to build it, but he is in debt: Celica has to pay it off. Two days after you have
+        repaid the debt, Godrin is still working on the house at the Abandoned House."
+      - "Nel then borrows Celica's body to finish the house herself. Once it is done, visiting Nel's Home
+        plays the completion event; Godrin goes back to [[l_godrinworkshop|his workshop]] in Dirn
+        Kibhar."

@@ -1,0 +1,42 @@
+# Edgar - Guild Master / captain of the Red Phoenix guild (shadow's p150, rewritten for 0.77.5).
+id: e_edgar
+aliases: [e_edgarmask]
+chapter: story_characters
+order: 20
+title: Edgar
+subtitle: (Guild Master)
+image: chibi:edgar
+blocks:
+  - text: |
+      He is the Guild Master, Captain Edgar of the Red Phoenix guild. His bond bar appears together
+      with Bert's after Evie shows you the magic shop, and it can now reach **3** (the bar has four
+      segments). All of his bond comes from the main story, except one choice at the second
+      masquerade party that decides whether his bond can go on at all.
+
+      Where to find him: in his office at the [[l_guild_office|guild]] once he has given you the
+      mission about the Demon King.
+
+  - heading: Relationship levels
+    since: "0.77"
+    levels:
+      - range: "0 – 0.9"
+        text: Story events give 0.1 each, for example when the guild opens the seaside to you, when
+          [[e_liam|Liam]] loses his sword, and when Jack reveals who he is in the desert ruins.
+      - range: "0.9 – 1"
+        text: Go to the first masquerade party at the [[l_mansion|Count's mansion]] with Edgar (he
+          talks about Celica's parents). His bond becomes 1 (and goes up another 0.1).
+      - range: "1 – 2"
+        text: Edgar learns the Demon King's identity from you (after the masquerade where you discover it).
+          His bond becomes 2, and so does [[e_bert|Bert]]'s.
+      - range: "2 – 3"
+        text: |
+          Once you have three Sovereign Soul Shards (see [[sin_demons]]) and the story is far enough,
+          Edgar asks you to a second masquerade party. There:
+          defending him when Marlene says you are only using him gives 0.3, and **accepting his
+          dance** gives 0.5 and leads to a kiss later that night, which sets his bond to 3.
+      - range: "3"
+        text: As of version 0.77.5 this is as far as his relationship goes.
+
+  - note: If you refuse Edgar's dance at the second masquerade party ("No…"), his relationship bar
+      is destroyed and can't be raised any more. Save before the party if you are unsure.
+    since: "0.77"

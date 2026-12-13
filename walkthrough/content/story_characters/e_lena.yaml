@@ -1,0 +1,28 @@
+# Lena, owner of the Wandering Wagon of Wonders. New short entry for 0.77.5.
+id: e_lena
+aliases: [e_lenashopkeeper]
+chapter: story_characters
+order: 120
+title: Lena
+subtitle: (the wagon shop)
+blocks:
+  - heading: Who is she
+    text: |
+      The cloaked merchant of the [[l_wagonshop|Wandering Wagon of Wonders]], a travelling shop whose
+      goods "only assist you in growing your relationships". This is the relationship shop of
+      shadow's guide.
+  - heading: Where to find her
+    text: |
+      The wagon first turns up at the [[l_ruins|Ancient Ruins]] a couple of days after you meet
+      [[e_liam|Liam]]. Once you have met [[e_miriam|Miriam]] it moves every day, switching between
+      the Ancient Ruins and the [[l_waterwayruins|Fairlily Ruins]].
+  - heading: What she does for you
+    list:
+      - She sells each character's **affection item**, which fills that character's bond bar up to the
+        next x.9 (55 coins for every 0.1 it adds). Which ones are on sale changes, and the wagon has
+        only a few slots.
+      - She also sells the mystery box (a random item; the price tells you how rare it is), wallet
+        stones, and special items that start side stories, such as the [[i_topiegg|Topi Egg]].
+      - After you have spent about 5000 coins at her wagon you catch her without her cloak and learn
+        her name.
+      - The item list and prices are in the shops chapter ([[l_wagonshop]]).

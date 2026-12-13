@@ -1,0 +1,107 @@
+# Get the Celestian Form. Shadow's PDF p93-95, checked against 0.77.5
+# (scheduler.rpy, renpy_events_liontemple.rpy, renpy_events_dwarfwatch.rpy, renpy_events_kitsune.rpy,
+# renpy_events_fairy.rpy, renpy_events_onsen.rpy, renpy_events_ghost.rpy, renpy_events_celica.rpy).
+id: q_celestian_form
+chapter: quests
+order: 51
+title: Get the Celestian Form
+blocks:
+  - heading: Introduction
+    text: |
+      For this one you will need to continue the story until you reach the dwarves' town,
+      [[l_dwarfcitycenter|Dirn Kibhar]]. Once you reach the town, go to the exploration point (the
+      [[l_mine|mine]]) and then return to the plaza to trigger an event where you meet the dwarf who
+      makes pastries, [[e_margarilda|Margarilda]] (you will need her bakery for the
+      [[q_fetch_quest|fetch quest]]). Then go to the celestian tower, the [[l_mystictower|Mystic Tower]].
+
+      The reward is Celica's **Celestian Form**, a transformation she can use in battle, and the
+      Celestian spell *Divine Retribution*.
+
+      These steps are also part of the main story, see [[q_main_6]].
+
+  - heading: Prerequisites
+    since: "0.77"
+    list:
+      - You have reached [[l_dwarfcitycenter|Dirn Kibhar]] in the story.
+      - You have been to the first masquerade party with [[e_edgar|Edgar]] and met the masked dwarf
+        there (the one who gives you the [[i_dwarfcrest|Dwarven Royal Crest]]).
+      - "[[e_avalloc|Avalloc]] has found out that Celica is a Celestian (main story, after Faylen's talk
+        about Asayuh and the Order of Mages' visit to the guild)."
+      - The Furnace Fields must be on your map for step 4. They open when you use the
+        [[i_cavekey|Stone Emblem]] on the door in the [[l_cave|Dimore Cave]] (see [[q_fetch_quest]]).
+      - For step 7 you need the fairy's rest spot at the [[l_fairytree|Fairy Tree]] (you gave
+        [[e_fairy|Lily]] a [[i_plumberry|Plumberry]] in the fetch quest) and [[e_ghost|Nel]]'s storyline must
+        be at the point where Celica admits that Nel is better with her body (Nel's story stage 5).
+
+  - heading: Steps
+    steps:
+      - text: "Once you go to the [[l_mystictower|Mystic Tower]] a cutscene will play where Avalloc talks
+          about the springs of transformation and tells you about the Snowy Haven hot springs. You can
+          check [[e_icearmor|Glace]]'s meeting conditions to reach the hot springs, but the steps are
+          here too."
+      - Now go to the new location, the [[l_dwarfcitysnowdoor|Dirn Kibhar Northern Gate]]. The gate is
+        frozen shut.
+      - Now go to the [[l_dwarfthroneroom|Dirn Kibhar Throne Room]] and talk with the dwarf king. He tells
+        you about the Lion's Temple.
+      - text: "Now go to the [[l_liontemple|Lion's Temple]] in the Furnace Fields and fight the
+          [[e_firegolem_A|fire golem]] (level 60, or your level if you are higher). You can say no and come
+          back later when you are ready."
+        image: pdf:p093_1
+        since: "0.77"
+      - text: "After defeating the golem you get the [[i_inferno_globe|Inferno Globe]]. Now go back to the
+          Northern Gate and talk to the dwarf guard there: the globe unfreezes and opens the gate. This
+          opens the snowy valley map with the [[l_onsenentrance|Snowy Haven Hot Springs]]."
+        since: "0.77"
+      - "In the new area go to the hot springs. You will not be allowed in. Then go to the
+        [[l_guild|Red Phoenix guild]]: you will see a cutscene where Celica wants to fight the demon king
+        and Edgar tells you to unlock your Celestian powers. (This guild scene can happen as soon as the
+        gate is open.)"
+      - text: "Return to the hot springs and talk to the woman, [[e_kitsune|Kimiko]]. A cutscene plays where
+          she tells you that she was pranked by some fairies. Now you need to go meet the fairy that gave
+          you the fairy dust: go to the [[l_fairytree|Fairy Tree]]. If Kimiko doesn't start this talk, check
+          the prerequisites (fairy rest spot, Nel's story)."
+        since: "0.77"
+      - "Just entering the area a new cutscene plays, and the fairy introduces herself as
+        [[e_fairy|Lily]] and tells you to go to the fairy village. But first you need to go through the
+        [[l_willowforest|Willow Forest]]. Its enemies are strong, so don't go under leveled. Win 3 battles
+        there to find the village."
+      - "Once you reach the fairy village, [[l_fairyvillage|Glimmerleaf Glade]], a cutscene plays. Now go
+        back to the hot springs."
+      - text: "Just entering the hot springs you will see a cutscene where the curse is removed from
+          Kimiko. Now talk to her and select the hot springs: a sub-map replaces the world map with all
+          the facilities of the hot springs. The routine is: **shower**, go to the hot springs,
+          **meditate**, **dine** and sleep. The meditation room is open from 8:00 to 20:00 and you must
+          have bathed that day before you can meditate. The first time, Kimiko has to teach you how to
+          meditate, so go see her at the reception. Rinse and repeat: every time Celica meditates your
+          lewdness goes down by 1."
+        since: "0.77"
+      - text: "After more than 3 meditations Celica worries that the meditation isn't working, and you get
+          the [[i_onsenyukata|Yukata]] and the [[i_bathtowel|Bath Towel]]. Keep going. After more than 6
+          meditations, [[e_ghost|Nel]] finds out that Celica is a Celestian."
+        since: "0.77"
+      - text: "Now keep meditating alone during the day. At some point Nel appears during the meditation
+          and starts teasing you. **Don't interrupt her**: answer *Yes…* both times. She takes over your
+          body and meditates in your place. The first time awakens the power: a new icon appears in
+          the spells section (Celestian form) with a bar under it. Every time Nel meditates in your body
+          the bar fills by a third. Rinse and repeat until the bar is full and the Celestian form is
+          unlocked."
+        since: "0.77"
+  - note: |
+      To call Nel to you anywhere in the world (not just your house), her story must have reached the
+      visit to the spirit medium [[e_drylia|Drylia]], the dark elf. That makes the routine easier, because
+      you can also ask Nel to possess you and meditate directly. Celica can also fill the bar by herself
+      once Nel has teased her: each meditation alone during the day fills a little (about a tenth).
+    since: "0.77"
+
+  - heading: Rewards
+    since: "0.77"
+    list:
+      - "**Celestian Form**: in battle, Celica can transform. It costs a full third of the Celestian bar,
+        and you can't do it while you are bound."
+      - "**Divine Retribution**: the ultimate Celestian spell. It stops time for all enemies and costs two
+        thirds of the bar."
+      - "The bar refills when Celica meditates at the hot springs (a third each time, a full bar if Nel
+        meditates in her body), with a [[i_lightvial|Light Vial]], and a little each battle turn."
+      - "[[i_onsenyukata|Yukata]] and [[i_bathtowel|Bath Towel]]."
+      - Once Celica has the form and has felt more than one other spirit in her body, Kimiko shows you the
+        Mystic Fox Shrine (see [[q_kitsune_shrine]]).

@@ -1,0 +1,45 @@
+# The three Sabre shades (Orchid, Amber, Jade) at the Spectral Sabre Bastions.
+# Written for 0.77.5 from renpy_events_shade.rpy, scheduler.rpy, pass_time.rpy and
+# npc_locations_locations.rpy.
+id: q_shade
+chapter: quests
+order: 61
+title: The Sabre shades
+subtitle: (Orchid, Amber and Jade)
+since: "0.77"
+blocks:
+  - text: |
+      In the Dark World, three shade spirits haunt the Spectral Sabre Bastions: [[e_shadeorchid|Orchid]],
+      [[e_shadeamber|Amber]] and [[e_shadejade|Jade]]. They have heard about the body that "brought the
+      Demon General to his knees" and each of them wants it. Lose to one of them and she possesses Celica
+      and eventually takes her home. This unlocks the three **chateaus** on the Spectral Sabre Bastions
+      map.
+
+  - heading: Prerequisites
+    list:
+      - You are in the Dark World and have defeated the demon of Gluttony (part of the main story's soul
+        shard hunt).
+      - "Either Celica is wearing Noxtar, the living clothes that [[e_noctriel|Noctriel]] gives her, or [[e_lilith|Lilith]]'s storyline
+        has reached the point where she enters Granoria (see [[e_lilith]])."
+
+  - heading: Steps
+    steps:
+      - "Go to the [[l_forsakenbridge|Forsaken Bridge]]. One of the three shades (picked at random from
+        those whose home you haven't seen yet) ambushes you. She is level 90, or your level if you are
+        higher. Orchid is Dark, Amber is Fire and Jade is Wind."
+      - "**If you win**, she flees, and a shade will be waiting again the next time you visit the bridge.
+        **If you lose** (or give up), the shade possesses Celica and takes over: she wanders around,
+        explores, and plays with her new body. You can use the struggle button to take your body back."
+      - "While she is in Celica's body her influence keeps growing. Once her share of the body is bigger
+        than Celica's, she takes Celica to her **chateau** and the place is added to the map:
+        [[l_chateauorchid|Orchid's Chateau]], [[l_chateauamber|Amber's Chateau]] or
+        [[l_chateaujade|Jade's Chateau]]."
+      - Repeat until you have seen all three chateaus. After that the ambushes at the bridge stop.
+
+  - heading: Rewards
+    list:
+      - The three chateaus. The shades live there from now on, and you can talk to them or fight them
+        again.
+      - "Like every spirit that has possessed Celica, the shades get a place at the
+        [[l_onsenshrine|Mystic Fox Shrine]], where you can seal or amplify their influence (see
+        [[q_kitsune_shrine]])."

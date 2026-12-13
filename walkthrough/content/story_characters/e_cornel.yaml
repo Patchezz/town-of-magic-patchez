@@ -1,0 +1,26 @@
+# The Count, Cornelius "Cornel" Gergant. New short entry for 0.77.5.
+id: e_cornel
+aliases: [e_cornelmask]
+chapter: story_characters
+order: 130
+title: The Count
+subtitle: (Cornel)
+image: map:l_mansion
+blocks:
+  - heading: Who is he
+    text: |
+      Count Cornelius ("please, call me Cornel"), the noble who throws masquerade parties at his
+      mansion. The main story reveals that he is the **Demon King**.
+  - heading: Where to find him
+    text: At [[l_mansion|Gergant's Mansion]], mostly during the masquerade parties.
+  - heading: What he does for you
+    list:
+      - He visits the guild after the thieves have struck at Morden's Lab (and you have done the
+        toymaker's first job), which unlocks the mansion and the north-east part of town.
+      - Later the guild receives his invitation to a masquerade party. To attend, talk to the maid at
+        the mansion and pick "About the masquerade party…" (only when there is a new party event).
+        The parties are where several stories move on, for example meeting the masked dwarf (who gives
+        you the [[i_dwarfcrest|Dwarf Crest]]), meeting [[e_demoness|Domenea]], and finding out who the
+        Demon King is.
+      - "The masquerades with [[e_edgar|Edgar]] are the big steps of Edgar's bond (see his section).
+        [[e_vivi|Vivi]], his maid, has her own relationship."

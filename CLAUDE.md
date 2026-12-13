@@ -1,0 +1,79 @@
+<!-- public contributor guide: safe to publish -->
+# Town of Magic guide and mods: guide for contributors and AI agents
+
+An illustrated walkthrough for the Ren'Py game *Town of Magic* (by Deimus), published as a
+one-page website and an A4 PDF, plus the MCLG mod ("More Celica, Less Grinding"). Read this
+first instead of exploring the repo. Personal notes go in `CLAUDE.local.md` (gitignored).
+
+Credits are part of the project: the original PDF guide is by **shadow** (last edition
+0.67.009), the MCLG mod by **Fantasmic**, the game by **Deimus**. Keep them in `CREDITS.md`,
+the README header, the site footer and every release note.
+
+## Setup
+- Python 3.15 via [uv](https://docs.astral.sh/uv/): `uv sync`, then
+  `uv run playwright install chromium` once (PDF and browser tests).
+- Optional: `prek install` (or pre-commit) runs ruff on each commit.
+- The game is never in this repo. For extraction and game tests point at your own copy:
+  env `TOM_GAME_DIR`, or `mods/mclg/tests/local.toml` (gitignored) with `game_dir = "..."`.
+
+## Commands
+- `uv run tom-verify --quick`: ruff, format, mypy, pyrefly, default tests, build check (~7 s).
+- `uv run tom-verify`: everything, incl. the site, pdf and game tiers (~50 s). Run it once
+  before you call a change done, and report its summary block as printed.
+- `uv run tom-build [--no-pdf] [--check]`: site into `public/index.html` (+ PDF, ~15 s).
+- Targeted tests: `uv run pytest -q -m site -k <name>`. Plain `pytest` skips the
+  site/pdf/game markers.
+- `uv run tom-update --game <dir>` / `tom-extract`: re-read game data into
+  `walkthrough/data/generated/` (refuses a modded game folder unless `--allow-modded`).
+
+## Where things are
+| Change | Edit |
+|---|---|
+| Guide text | `walkthrough/content/<chapter>/*.yaml` (format: `walkthrough/docs/SCHEMA.md`, voice: `STYLE.md`) |
+| Front matter, FAQ, missable list | `walkthrough/content/front/` |
+| Enemies, lewd-attack explainer | `walkthrough/content/enemies/` (`e_*.yaml`, `b_*.yaml`, `lewd_attacks.yaml`) |
+| Grouping, item sources, humanized conditions, minors, versions, missables | `walkthrough/config/*.yaml` |
+| Page layout | `walkthrough/templates/` (`base.html` top bar/sidebar, `index.html` body, `_blocks.html` macros, `print.html` PDF) |
+| Browser behaviour (search, version switch, scroll-spy) | `walkthrough/static/site.js`, `style.css`; fonts in `static/fonts/` (Carlito, OFL) |
+| Build pipeline | `src/townofmagic/walkthrough/build.py` (+ `book.py`, `sources.py`, `enemies.py`, `attacks.py`, `achievements.py`, `changes.py`, `humanize.py`, `minors.py`) |
+| YAML reading/writing | `src/townofmagic/walkthrough/yamlio.py` only (yamlrocks; never import it elsewhere) |
+| Images, downloads section | `src/townofmagic/site/` (`images.py`, `downloads.py`, `build_site.py`) |
+| PDF | `src/townofmagic/walkthrough/pdf.py` |
+| Game extraction | `src/townofmagic/walkthrough/` (`extract.py`, `extract_images.py`, `rpa.py`, `gamedata.py`) |
+| Releases, host settings | `src/townofmagic/release/`, `project.toml` (only `release_base_url` is host-specific) |
+| MCLG mod | `mods/mclg/game/zz_mclg_patch.rpy`, `mod.toml`, `UNPATCHED.md`, `README.md` (new game version steps), `tests/` |
+| Tests | `walkthrough/tests/` (`test_site_browser.py` = Playwright; shared builds in `conftest.py`) |
+| CI | `.github/workflows/tests.yml` (gate), `publish.yml` (releases + Pages, all-or-nothing) |
+
+## Rules
+- **Content:** no sexual content involving any character who looks underage, ever. The
+  sprite ids of underage-looking forms are listed in `walkthrough/config/minor_forms.yaml`;
+  `tom-build --check` fails if one appears next to lewd content. When in doubt, leave it out.
+- **Mods are patch files** (late `init` blocks / overrides), never copies of game scripts.
+  The repo holds no game scripts or archives, only guide images.
+- **`since:`** in content means "not in the 0.67 guide" and is shown only for that baseline.
+  Changes between real game versions come from data snapshots in
+  `walkthrough/data/generated/versions/<version>/`.
+- **Site:** one page (Ctrl+F finds everything), stable `#id` anchors, lazy WebP images,
+  every `<img>` with width and height. **PDF:** A4 with working internal links, external
+  links and bookmarks; it is built on Linux in CI, so check layout changes there too.
+- **Python:** 3.15, ruff (line length 88, broad rules), mypy `--strict` and pyrefly (strict)
+  both clean with no ignore comments, tests parallel with pytest-xdist.
+- **Report honestly:** only quote test results from runs you actually did.
+
+## Versions and releases
+- Version format `<game version>-r<N>` per component (`walkthrough/version.toml`,
+  `mods/mclg/mod.toml`); tags `walkthrough/v0.77.5-r1`, `mclg/v0.77.5-r1`. A broken
+  release is fixed by bumping N. `pyproject.toml`'s version follows the walkthrough's game
+  version (PEP 440 cannot hold per-component revisions).
+- Work happens on a local `dev` branch. `main` gets exactly one commit per release,
+  written by `uv run tom-release <components> [--bump | --game-version X]` (a snapshot
+  of dev). Push `main` and the new tags together: `git push --atomic origin main <tags>`.
+  `publish.yml` then tests, packages every tagged component, and creates their releases
+  only if all of them succeeded (never one alone); Pages deploys once the repo is public.
+
+## New game version (outline)
+1. `uv run tom-update --game <new game dir>`: data snapshot plus diff against the last one.
+2. Review the "changes since" lists on the site; update guide text for new content.
+3. MCLG: follow `mods/mclg/README.md` ("New game version"); `tom-verify` with the game tier.
+4. `uv run tom-release walkthrough mclg --game-version <new>`.

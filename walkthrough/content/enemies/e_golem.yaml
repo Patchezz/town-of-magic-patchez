@@ -1,0 +1,18 @@
+id: e_golem_A
+chapter: enemies
+order: 150
+group: Regular enemies
+title: Golem
+image: pdf:p167_1
+blocks:
+  - auto: enemy
+    of: [e_golem_A]
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    since: "0.77"
+    text: |
+      The Golem has a hidden resistance to all six base elements (Fire, Ice, Wind, Earth, Electric and
+      Water), so even [[i_spellbook_tornado|Tornado]], strong against Earth, only deals
+      normal damage. Only [[i_spellbook_darkbomb|Darkbomb]] and [[i_spellbook_darknova|Darknova]]
+      (×1.25) deal more; everything else deals less.

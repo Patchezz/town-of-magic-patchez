@@ -1,0 +1,87 @@
+# Element relations - intro of the Enemies chapter (old PDF p151-152),
+# rewritten from the damage formula in the 0.77.5 code.
+id: elements
+chapter: enemies
+order: 1
+title: Enemies and elements
+blocks:
+  - text: |
+      For the enemies in an area, you can gauge how strong they are going to be by the number of
+      stars displayed on the map when you hover over it. Later in the game you will be able to one-shot
+      most enemies; still, this section is intended for those that want a challenge and will use the
+      cursed items to make the enemies stronger.
+
+      In this section you will find their weaknesses, location, and whether they can inflict status
+      ailments on you. But first, the relations between the elements.
+
+  - heading: The elements
+    since: "0.77"
+    list:
+      - "**Fire**: strong against Ice (×1.5), weak against Water (×0.5)."
+      - "**Ice**: strong against Wind (×1.5), weak against Fire (×0.5)."
+      - "**Wind**: strong against Earth (×1.5), weak against Ice (×0.5)."
+      - "**Earth**: strong against Electric (×1.5), weak against Wind (×0.5)."
+      - "**Electric**: strong against Water (×1.5), weak against Earth (×0.5)."
+      - "**Water**: strong against Fire (×1.5), weak against Electric (×0.5)."
+      - "All six of these elements are slightly weak against **Darkness** (×0.8)."
+      - "**Darkness**: slightly strong against all six elements above (×1.25), very weak against
+        Light (×0.25)."
+      - "**Light**: very strong against Darkness (×2.5), no advantage against the other elements."
+      - "**Same element**: a spell used against an enemy of its own element deals less damage (×0.67),
+        for example Fireball against a Fire Ray or Darkbomb against a Dark Knight."
+      - "**Normal** enemies have no element: every spell deals its normal damage, unless the enemy has
+        a hidden weakness (see below)."
+
+  - heading: Enemies and spells with two elements
+    since: "0.77"
+    text: |
+      When an enemy has two elements (the [[e_lamia_A|Lamia]] is Fire and Earth) or a spell has two
+      elements ([[i_spellbook_icerain|Icerain]] is Ice and Water), every pair is counted and the
+      multipliers are multiplied together. For example Icerain against a Fire enemy is
+      Ice ×0.5 and Water ×1.5, so ×0.75 in total. This is why some of the "two element" spells end up
+      in the worst list of an enemy even though one of their elements is good against it.
+
+  - heading: Element damage chart
+    since: "0.77"
+    text: Attacking element on the left, defending element on top.
+  - auto: element_chart
+
+  - heading: Hidden weaknesses and resistances
+    since: "0.77"
+    text: |
+      As the game's own spell book says, some enemies have extra elemental weaknesses that don't
+      belong to their element. Each hidden weakness makes that element deal ×1.5 more damage, each
+      hidden resistance ×1.5 less. The best/worst spell lists in this chapter already include these
+      hidden weaknesses and resistances, and the *Notes* point them out.
+
+      In battle, the color of the damage number tells you how well you hit: there are colors for
+      very strong (more than ×1.5), strong, neutral, weak and very weak (less than ×0.5).
+
+  - heading: Notes
+    since: "0.77"
+    text: |
+      The dark spells have an advantage against almost all the enemies, except Dark (and Light)
+      enemies, but they don't deal as much damage as the principal weakness of an enemy.
+      Example: dark spells deal ×1.25 damage to all the enemies with one of the six base elements,
+      where the counter element deals ×1.5 to a specific enemy. Any spell that is not listed for an
+      enemy deals the normal amount of damage.
+
+      As a recommendation, if you want a short cooldown it is best to have the belly dancer outfit
+      equipped: each of the four pieces ([[i_bellydancetop]], [[i_bellydancebottom]],
+      [[i_bellydanceshoes]] and [[i_bellydanceveil]]) gives Cooldown +10, at the cost of 5% max MP each.
+      The [[i_witchbustier]], [[i_witchpantyhose]] and [[i_witchthighhighboots]] also give
+      Cooldown +10 each, together with Arcane +10, but lower your max HP.
+
+      Wearing [[e_icearmor|Glace]] is also recommended because the halberd attack has no cooldown and
+      doesn't cost MP.
+
+  - heading: Your own weaknesses
+    since: "0.77"
+    text: |
+      The same rule works the other way around: some clothes give Celica a weakness or a resistance
+      for as long as the piece is worn (stripped pieces don't count), and every piece counts on its own.
+      The elven clothes ([[i_elftop]], [[i_elfbottom]], [[i_elfboots]]) each make you weaker against
+      Fire. The Frost-Guard clothes ([[i_frostguardtop]], [[i_frostguardbottom]],
+      [[i_frostguardboots]]) each make you resist Ice and protect against Frost, but also make you
+      weaker against Fire. The [[i_topigloves]] and [[i_topiboots]] resist Electric and protect
+      against paralysis, and the [[i_bansheeblindfold]] protects against sleep.

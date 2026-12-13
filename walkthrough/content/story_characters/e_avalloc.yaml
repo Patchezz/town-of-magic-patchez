@@ -1,0 +1,28 @@
+# Magistrate Avalloc. New short entry for 0.77.5.
+id: e_avalloc
+chapter: story_characters
+order: 60
+title: Avalloc
+subtitle: (Magistrate)
+image: map:l_mystictower
+since: "0.77"
+blocks:
+  - heading: Who is he
+    text: |
+      Magistrate Avalloc, a high-ranking mage who works closely with Captain [[e_edgar|Edgar]].
+      He is the one who digs into Celica's Celestian origins.
+  - heading: Where to find him
+    text: |
+      In the [[l_mystictower|Mystic Tower]] while he has something for you. Most of his other scenes
+      happen at the guild, the [[l_lighthouse|Lighthouse]] and the Inn.
+  - heading: What he does for you
+    list:
+      - He gives you a light spell book (the journal tells you to visit him when he has a gift for you).
+      - He asks you to bring Edgar to the [[l_lighthouse|Lighthouse]]; the meeting there with
+        [[e_galiene|Galiene]] makes Celica the elves' ambassador.
+      - He learns about Celica's Celestian form and suggests the hot springs, starting the road to
+        the Celestian form.
+      - He meets [[e_liam|Liam]] at the Inn, which opens the desert.
+      - Later in the main story he learns the Demon King's identity and asks the wizard council about
+        the Dark World. Once you have all seven Sovereign Soul Shards he finds Gaius's home
+        ([[l_gaiushome]]), which [[e_morden|Morden]] then guards.

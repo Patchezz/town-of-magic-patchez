@@ -1,0 +1,99 @@
+# Noctriel - the slime demoness of the Dark World who controls the Noxtars (new, not in the 0.67 guide).
+id: e_noctriel
+aliases: [e_celestiannoctriel]
+chapter: characters
+order: 170
+title: Noctriel
+image: chibi:noctriel
+since: "0.77"
+blocks:
+  - heading: Meeting conditions
+    text: |
+      Noctriel lives in the Dark World. The Noxtars, the slime creatures that cling to Celica like
+      clothes, are her "babies", and through them she wants to wear Celica's body.
+
+      To meet her you need to have defeated the Lust demon and the Gluttony demon (see [[sin_demons]])
+      and to have brought [[e_lilith|Lilith]] into Granoria. Then explore the
+      [[l_amaranthinewoods|Amaranthine Woods]]: a Noxtar comes up to Celica and Noctriel
+      introduces herself. This unlocks [[l_noctriellair|Noctriel's Lair]], where you can find her from
+      then on (she is away during some steps of her story).
+
+      Her relationship bar appears the first time you **lose** a fight against her (talk to her in her
+      lair and pick "Fight her…").
+
+  - heading: Enemy drop
+    text: |
+      She doesn't drop anything. She always fights at her maximum level, and you can't escape the
+      battle. **Beating her lowers her bond by 0.5.** Losing raises it by 0.1, and afterwards the
+      Noxtars take over Celica's body for a while.
+
+  - heading: Perks
+    list:
+      - "[[i_noxtaridol|Noxtar Idol]] (from the 1.9 – 2 step): use it to summon a Noxtar that covers
+        Celica as living clothes. With the Noxtar on your head it can also turn Celica into her
+        Celestian form during battle. If you lose the idol, losing a fight against Noctriel gives it
+        back."
+      - Her affection item, [[i_affection_noctriel|Noctriel's Affection]], is sold in
+        [[l_wagonshop|Lena's wagon]] from the start of her story.
+
+  - heading: Events with other characters
+    list:
+      - "[[e_lilith|Lilith]] is the one who first tells you about Noctriel's slimes, and she must have
+        entered Granoria before you can meet Noctriel."
+      - "[[e_lucina|Lucina]]: the 2.9 – 3 step needs Lucina's old underwear from her shop in the Dark
+        World."
+      - "Celestian form: from the 1.9 – 2 step on, Noctriel's story is about the Noxtars using Celica's
+        Celestian form (see [[e_ghost|Nel]] for how to unlock it)."
+
+  - heading: Increase relationship method
+    text: |
+      Lose fights against her, and let her and the Noxtars play with your body. Once she has given you
+      the Noxtar Idol, summon the Noxtar and let it move your body for you: each turn it plays with
+      Celica can raise her bond by 0.1 (almost always once Noctriel's hold on your body is stronger
+      than yours). The scenes where the Noxtars control Celica after a lost fight raise it by 0.3 each
+      time Celica climaxes.
+
+  - heading: Relationship levels
+    levels:
+      - range: "0 – 0.9"
+        text: Fight Noctriel in her lair and lose. The bar appears at 0.1. Keep losing to her and let the
+          Noxtars have their way with Celica afterwards.
+      - range: "0.9 – 1"
+        text: Lose to her again. When the Noxtars cover Celica's head, chest and hips at the same time,
+          Noctriel comes to "wear" Celica for the first time. Her bond becomes 1.
+      - range: "1 – 1.9"
+        text: Same as before.
+      - range: "1.9 – 2"
+        text: |
+          You need Celica's Celestian form unlocked (see [[e_ghost|Nel]]). Go to the
+          [[l_amaranthinewoods|Amaranthine Woods]]: Noctriel learns that Celica is a Celestian and gives
+          you the [[i_noxtaridol|Noxtar Idol]]. Her bond becomes 2.
+      - range: "2 – 2.9"
+        text: Summon the Noxtar with the idol and let it move your body.
+      - range: "2.9 – 3"
+        text: |
+          Buy the [[i_etherealbra|Ethereal Bra]] and [[i_etherealpanties|Ethereal Panties]] from
+          [[l_lucinashop|Lucina's shop]] in the Dark World and equip them. Then summon the Noxtar
+          when you are alone (no party members, nobody else around, somewhere open) and let it
+          move your body. The Noxtar puts on a striptease with Celica's body. Her bond becomes 3.
+      - range: "3 – 3.9"
+        text: Same as before.
+      - range: "3.9 – 4"
+        text: Summon the Noxtar alone again and let it move your body. Noctriel enters Celica's body for
+          the first time. Her bond becomes 4.
+      - range: "4 – 4.9"
+        text: Same as before.
+      - range: "4.9 – 5"
+        text: Summon the Noxtar alone and let it move your body. The Noxtar on Celica's head takes her to
+          Noctriel's Lair, where Noctriel wears Celica again. Her bond becomes 5.
+      - range: "5 – 5.9"
+        text: Same as before.
+      - range: "5.9 – 6"
+        text: |
+          At 5.9 summon the Noxtar alone: first it plays with Celica in her Celestian form. Then do it
+          once more: the Noxtar takes Celica to Noctriel's Lair and Noctriel wears the Celestian form.
+          Her bond becomes 6.
+      - range: "6 – 6.9"
+        text: Same as before. This is the end of her bar.
+
+  - text: As of version 0.77.5 this is as far as her relationship goes (bond 6.9).

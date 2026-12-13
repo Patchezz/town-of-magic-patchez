@@ -1,0 +1,19 @@
+id: e_fargrim
+chapter: enemies
+order: 840
+group: Bosses
+title: Fargrim
+image: char:fargrim
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_fargrim]
+  - heading: When
+    text: |
+      A dwarf of the Mirage Marauders. You meet him when you ask Joanna about joining them at the
+      [[l_deserttownpalace|Asayuh Palace]], and later at their hideout and at the [[l_miragetempleentrance|Mirage Temple Entrance]], all in
+      [[e_slimegirl|Violet]]'s story. You never fight him: in the fight against [[e_saya|Saya]] he is one of your allies
+      at level 90, and his only attack is a plain one.
+  - heading: Status ailments
+    text: |
+      Nothing.

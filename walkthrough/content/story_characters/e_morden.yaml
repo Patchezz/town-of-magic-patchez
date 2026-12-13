@@ -1,0 +1,22 @@
+# Morden - ambassador of the Order of Mages and owner of the fusion lab. New short entry for 0.77.5.
+id: e_morden
+chapter: story_characters
+order: 90
+title: Morden
+image: map:l_lab
+blocks:
+  - heading: Who is he
+    text: |
+      "I am Morden, an ambassador from the Order of Mages." A strict, suspicious mage who keeps an
+      eye on Celica.
+  - heading: Where to find him
+    text: |
+      In [[l_lab|Morden's Lab]] at first. After the thieves rob his lab he is no longer there, and late
+      in the main story he guards [[l_gaiushome|Gaius's mansion]].
+  - heading: What he does for you
+    list:
+      - You meet him in the central plaza. He gives you the [[i_stoneslab|Stone Slab]] and asks you to
+        find someone who can decipher it, and Morden's Lab is unlocked.
+      - His lab is where you **fuse items** (wallet upgrades, treasure finders and more, see the items
+        chapter).
+      - The thieves who steal his cursed box are the start of [[e_slimegirl|Violet]]'s story.

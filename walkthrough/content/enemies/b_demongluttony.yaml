@@ -1,0 +1,28 @@
+id: e_demongluttony
+aliases: [e_demongluttonytongue_A]
+chapter: enemies
+order: 610
+group: Bosses
+title: Gluttony Demon
+image: char:demongluttony
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_demongluttony]
+  - heading: When
+    text: |
+      Defeat the Gluttony [[e_skullimpwrath_A|Skull Imp]] at the [[l_forsakenrift|Forsaken Rift]] to
+      get the [[i_demongluttonykey]], then enter the [[l_gluttonytower|Tower of Gluttony]]. The demon
+      is level 91. Winning gives you the [[i_soulshardgluttony]].
+  - heading: Status ailments
+    text: Nothing.
+  - heading: Notes
+    text: |
+      It has an enormous amount of Health, and its Mudfist and Darknova hit the whole party. When it
+      is close to death it can use Demonic Gluttony: it shrinks your party and swallows you. Inside,
+      you fight Gluttony's Tongue instead (a Water enemy, so use Electric such as
+      [[i_spellbook_thunderbolt|Thunderbolt]]). Defeat the tongue and you are spat out and the fight
+      against the demon continues.
+  - heading: Gluttony's Tongue
+    auto: enemy
+    of: [e_demongluttonytongue_A]

@@ -1,0 +1,23 @@
+id: e_icegolem_A
+chapter: enemies
+order: 170
+group: Regular enemies
+title: Ice Golem
+image: char:icegolem
+since: "0.77"
+blocks:
+  - auto: enemy
+    of: [e_icegolem_A]
+  - heading: Status ailments
+    text: Its Icebreath can freeze you (Frost), leaving you unable to move until it wears off or you get hit.
+  - heading: Notes
+    text: |
+      The [[l_snowrockplateau|Snowrock Plateau]] opens after you go ice golem hunting with
+      [[e_miriam|Miriam]]; that first fight is at level 90 with Miriam on your side. Out exploring, the
+      golems are level 90 to 95 depending on the time of day.
+
+      Besides being Ice, the golem has a hidden resistance to Ice, so ice spells are nearly useless.
+      [[i_spellbook_fireball|Fireball]] and [[i_spellbook_meteor|Meteor Shower]] (×1.5) are the best
+      choices, then the dark spells (×1.25). It has a lot of Health and regenerates some every turn, its
+      Cold Shoulder hits the whole party and its axe attack is its strongest blow. The Frost-Guard
+      clothes ([[i_frostguardtop]] and the rest of the set) protect you from Frost and Ice damage.

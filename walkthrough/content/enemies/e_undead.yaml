@@ -1,0 +1,23 @@
+id: e_undead_A
+chapter: enemies
+order: 200
+group: Regular enemies
+title: Undead
+image: pdf:p170_1
+blocks:
+  - auto: enemy
+    of: [e_undead_A]
+  - heading: Location
+    since: "0.77"
+    text: |
+      [[l_graveyard|Cryptic Chasm Cemetary]] in the Netherworld. It matches your level until you are
+      above level 80, then it is level 80 to 84.
+  - heading: Status ailments
+    since: "0.77"
+    text: Nothing.
+  - heading: Notes
+    since: "0.77"
+    text: |
+      Light (×2.5, also Celica's Celestian Form) and [[i_spellbook_fireball|Fireball]] (×1.2) are the
+      only good choices; the dark spells deal less because of its Dark half. Each one you defeat drops
+      5 [[i_soul_gem|Crystalized Soul Gems]].

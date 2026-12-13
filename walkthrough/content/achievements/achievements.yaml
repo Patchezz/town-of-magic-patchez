@@ -1,0 +1,136 @@
+# Achievements - new in this edition. Source: achievement.rpy (names, descriptions, unlock and
+# "shown in the list" conditions), plus the achievement_activate() calls in the event files
+# (renpy_battle.rpy, renpy_events_*.rpy). Story stages were translated with data/generated/events.yaml.
+id: achievement_list
+chapter: achievements
+order: 10
+title: Achievements
+subtitle: (all of them)
+image: char:celestiannoctriel
+since: "0.77"
+blocks:
+  - auto: achievements
+  - heading: How to earn them, step by step
+    text: |
+      The game has 69 achievements. The **Achievements** page is added to the Quests menu as soon
+      as you earn the first one (quests must be turned on in the settings). Until you get close to
+      an achievement it shows up as "???", or isn't listed at all. It is revealed once you reach the
+      step before it (for example, "Win 500 Battles" is revealed after your first win).
+
+      Achievements are checked whenever the game updates its state, so ones you have already
+      earned in an old save are given to you when you load it. Below, each achievement shows the
+      game's own description, then what you actually need to do.
+
+  - heading: Battles and bosses
+    items:
+      - {icon: "game:GUI/ach_battle.png", name: Win 1 Battle, text: "Win any battle."}
+      - {icon: "game:GUI/ach_battle.png", name: Win 500 Battles, text: "Win 500 battles in total."}
+      - {icon: "game:GUI/ach_battle.png", name: Win 1000 Battles, text: "Win 1000 battles in total."}
+      - {icon: "game:GUI/ach_monstersex.png", name: Mating Season, text: "Let an enemy touch you: any enemy attack that raises Celica's arousal in battle (and so her Lewdness) counts."}
+      - {icon: "game:GUI/ach_slimeboss.png", name: Slime Boss Beater, text: "Defeat the [[e_giantslime|Giant Slime]] boss in the [[l_forest|forest]]. This also opens the lake."}
+      - {icon: "game:GUI/ach_mimicchest.png", name: Cursed Chest, text: "Defeat a [[mimic_chests|Mimic chest]] in battle. Hidden until you have found one while exploring."}
+      - {icon: "game:GUI/ach_bellona.png", name: "Bellona's Bummer", text: "Defeat [[e_bellona|Bellona]] in battle, after climbing the beanstalk at [[l_willowsend|Willow's End]]."}
+      - {icon: "game:GUI/ach_elith.png", name: "Elith's Loss", text: "Defeat [[e_elith|Elith]] in battle (you get Cephrina's eye from her the first time)."}
+      - {icon: "game:GUI/ach_mindflayer.png", name: "The Mindflayer, Part I", text: "As [[e_faylen|Faylen]], use her Staff of Reveal on the prison warden to show the [[e_mindflayer|Mindflayer]]'s true identity. Revealed once you have met the warden at [[l_mistymarsh|Misty Marsh]] and can possess Faylen."}
+      - {icon: "game:GUI/ach_mindflayer.png", name: "The Mindflayer, Part II", text: "Defeat the [[e_mindflayer|Mindflayer]] in battle. The game's hint: wear the mindflayer ring at Misty Marsh and the grey will capture you."}
+      - {icon: "game:GUI/ach_doppelganger.png", name: Mirror Match, text: "Lose to your own reflection: the [[q_doppelganger|Doppelganger]] in the chamber of the [[l_keep|Forsaken Keep]] must win a battle against you. Revealed after the Demoness has moved to Agranor."}
+      - {icon: "game:GUI/ach_velvetia.png", name: Hat-handled, text: "Lose a battle to the residents of the Cursed Citadel, so that you see Fortus's face (see [[q_velvetia]])."}
+
+  - heading: The seven demon generals
+    text: |
+      Each one is revealed when you find the general's door (the Skull Imp scene), and earned when
+      you beat the general. See [[sin_demons]] and [[q_main_8]].
+    items:
+      - {icon: "game:GUI/ach_demonwrath.png", name: Defeat Wrath, text: "Defeat the [[e_demonwrath|Wrath Demon]]."}
+      - {icon: "game:GUI/ach_demongluttony.png", name: Defeat Gluttony, text: "Defeat the [[e_demongluttony|Gluttony Demon]]."}
+      - {icon: "game:GUI/ach_demonlust.png", name: Defeat Lust, text: "Defeat the [[e_demonlust|Lust Demon]]."}
+      - {icon: "game:GUI/ach_demonpride.png", name: Defeat Pride, text: "Defeat the [[e_demonpride|Pride Demon]]."}
+      - {icon: "game:GUI/ach_demongreed.png", name: Defeat Greed, text: "Defeat the [[e_demongreed|Greed Demon]]."}
+      - {icon: "game:GUI/ach_demonsloth.png", name: Defeat Sloth, text: "Defeat the [[e_demonsloth|Sloth Demon]]."}
+      - {icon: "game:GUI/ach_demonenvy.png", name: Defeat Envy, text: "Defeat the [[e_demonenvy|Envy Demon]]."}
+
+  - heading: Crafting, shops and items
+    items:
+      - {icon: "game:GUI/ach_alchemy.png", name: Junior Alchemist, text: "Craft your first potion with Alchemy (see [[alchemy_recipes]])."}
+      - {icon: "game:GUI/ach_alchemy.png", name: Intermediate Alchemist, text: "Reach Alchemy level 50."}
+      - {icon: "game:GUI/ach_alchemy.png", name: Advanced Alchemist, text: "Reach Alchemy level 100."}
+      - {icon: "game:GUI/ach_fusion.png", name: Junior Fuser, text: "Fuse two items at [[e_morden|Morden]]'s lab. Counts once you own a fused [[i_lantern|Lantern]] or [[i_silver_treasure_finder|Silver Treasure Finder]] (see [[fusion_list]])."}
+      - {icon: "game:GUI/ach_tailor.png", name: Tailored Clothes, text: "Have the [[i_demonicbra|Demonic Bra]] or [[i_demonicpanties|Demonic Panties]] made at the [[l_tailorshop|tailor's]]."}
+      - {icon: "game:GUI/ach_gavel.png", name: Auct-ion Time, text: "Win an item at the auction (see [[q_auction]])."}
+      - {icon: "game:GUI/ach_magichourglass.png", name: Magic Hourglass, text: "Get the [[i_wait_hourglass|Magic Hourglass]] from the [[l_pawnshop|pawn shop]]."}
+      - {icon: "game:GUI/ach_magicmirror.png", name: Magic Mirror, text: "Get the [[i_magicmirror|Magic Mirror]] from the treasure cave under the desert town (see [[l_deserttowncave]])."}
+      - {icon: "game:GUI/ach_crystalball.png", name: Crystal Fortune, text: "Bring the fortune-teller her crystal ball (see [[q_fetch_quest]])."}
+      - {icon: "game:GUI/ach_magiclamp.png", name: Magic Lamp, text: "Complete the mirage wall for Mirania and find the magic lamp (see [[q_genie]])."}
+      - {icon: "game:GUI/ach_spiritvesselpaper.png", name: Spirit Vessel Paper, text: "Register a body at the fox shrine with a [[i_spiritvesselpaper|Spirit Vessel Paper]] (see [[q_kitsune_shrine]])."}
+      - {icon: "game:GUI/ach_lilith.png", name: "Lilith's Loot", text: "Have [[e_lilith|Lilith]] bring an item back from the Dark World. In 0.77.5 the only one is the Envy Demon's dagger."}
+
+  - heading: Story milestones
+    items:
+      - {icon: "game:GUI/ach_kimiko.png", name: Hot Springs Haven, text: "Visit the Snowy Haven hot springs as Celica, after agreeing to help [[e_kitsune|Kimiko]]."}
+      - {icon: "game:GUI/ach_celestian.png", name: Celestian Awakening, text: "Meditate at the hot springs until Celica becomes a Celestian (see [[q_celestian_form]])."}
+      - {icon: "game:GUI/ach_demoncornel.png", name: Evil Unmasked, text: "Learn who the Demon King is at the masquerade (see [[e_cornel]] and [[q_main_7]])."}
+      - {icon: "game:GUI/ach_busty.png", name: Busted Out, text: "Rescue Busty from the Cellshroom (see [[q_velvetia]]). Needs the Celestian form."}
+      - {icon: "game:GUI/ach_booty.png", name: Booted Out, text: "Rescue Booty, after Busty (see [[q_velvetia]])."}
+      - {icon: "game:GUI/ach_fairy.png", name: Full-Sized Fairy, text: "Use the [[i_mysticmallet|Mystic Morphing Mallet]] in front of [[e_fairy|Lily]] at the fairy tree, after Lilith has brought the mallet to the fairy village."}
+
+  - heading: Celestian form in battle
+    text: Each needs the Celestian form (see [[q_celestian_form]]). Transform during a battle.
+    items:
+      - {icon: "game:GUI/ach_glace.png", name: Celestian Glace, text: "Wear Glace's armor ([[i_icearmorfull]]) and transform into a Celestian in battle while Glace takes over (see [[e_icearmor]])."}
+      - {icon: "game:GUI/ach_velvetia.png", name: Celestian Velvetia, text: "Transform into a Celestian in battle while wearing Velvetia (see [[q_velvetia]])."}
+      - {icon: "game:GUI/ach_velvetia.png", name: Velvet Touch, text: "As a Celestian wearing Velvetia, let her take over in battle until she uses her masturbate move. Revealed after the fight with Kael."}
+      - {icon: "game:GUI/ach_noxtar.png", name: Celestian Noxtar, text: "Transform into a Celestian in battle while wearing a [[e_noxtar_A|Noxtar]] on your head."}
+      - {icon: "game:GUI/ach_glace.png", name: Time-Stoping Fingers, text: "After Celestian Glace: play as [[e_faylen|Faylen]] or Candy and fight Glace in Celica's Celestian body. She must beat you with her time-freezing move."}
+
+  - heading: Nel
+    items:
+      - {icon: "game:GUI/ach_nel.png", name: My Body Now!, text: "Let [[e_ghost|Nel]] take over your body (a random takeover). Revealed once Nel has taught you possession."}
+      - {icon: "game:GUI/ach_nel.png", name: "Nel's Body", text: "Let Nel keep Celica's body until her influence over it is maxed. Then, playing in another body, go home and talk to her: she changes her hair for the first time (see [[e_ghost]], \"New hairstyle\")."}
+      - {icon: "game:GUI/ach_neldildo.png", name: "Nel's Toy", text: "With the [[i_dildo|dildo]] and Lewdness 30 or more, call Nel at home and use the dildo with her (see [[easter_eggs]])."}
+      - {icon: "game:GUI/ach_celicaspirit.png", name: Possessive Personality, text: "As a spirit, possess the [[e_puppet|puppet]] (twice). Needs possession, which Nel teaches you."}
+
+  - heading: Faylen
+    items:
+      - {icon: "game:GUI/ach_neldildo.png", name: "Faylen's Toy", text: "As [[e_faylen|Faylen]], go to her bed and use Nel's dildo twice (on different days from Celica's own use). Needs Lewdness 30 and Faylen's story past the step where Celica teaches Faylen her body."}
+      - {icon: "game:GUI/ach_faylen.png", name: "Faylen's Shelf Discovery Book", text: "As Faylen, find a way into her bedroom and examine the books near her bed to get the [[i_spellbook_holyrain|Holy Rain spell book]] (see [[e_faylen]])."}
+      - {icon: "game:GUI/ach_faylen.png", name: "Faylen's Meditation Therapy", text: "As Faylen, take Nel (in Celica's body) to the hot springs and meditate together several times until Nel teases Faylen (see [[e_faylen]])."}
+
+  - heading: Violet
+    items:
+      - {icon: "game:GUI/ach_violet.png", name: Milky Magic, text: "Travel while wearing [[e_slimegirl|Violet]] as a suit when your health is low. Revealed once she can force you to wear her."}
+      - {icon: "game:GUI/ach_violet.png", name: Slime Mount, text: "Fight Violet (not wearing her) and let her win while she is riding on your back. Revealed once she has moved into the lighthouse."}
+
+  - heading: The Demoness
+    items:
+      - {icon: "game:GUI/ach_demoness.png", name: "Mistress's Setback", text: "Defeat the [[e_demoness|Demoness]] in battle."}
+      - {icon: "game:GUI/ach_demoness.png", name: "Mistress's Punishment", text: "After signing her contract, and after she has taken over your body once, defeat the Demoness in battle several times in a row (the game says three) and talk to her."}
+      - {icon: "game:GUI/ach_demoness.png", name: "Mistress's Violet", text: "While wearing [[e_slimegirl|Violet]], forfeit (lose) a battle against the Demoness: she takes Violet."}
+      - {icon: "game:GUI/ach_demoness.png", name: "Mistress's Slime Suit", text: "After she takes Violet, wait 3 days and visit the Demoness while she is still wearing Violet."}
+
+  - heading: Ghost ship spirits
+    text: See [[e_pirate]] for Ceres, Penelope, Elize and Valen.
+    items:
+      - {icon: "game:GUI/ach_pirate.png", name: "Capt. Ceres's Stumble", text: "Defeat Captain Ceres in battle, after opening her treasure cave."}
+      - {icon: "game:GUI/ach_penelope.png", name: "Penelope's Body Adventure", text: "Let Penelope steal your body several times, until you own both the [[i_corsairtop|Corsair Top]] and [[i_corsairpanties|Corsair Panties]]."}
+      - {icon: "game:GUI/ach_elize.png", name: "Elize's Bodylicious", text: "Let Elize take Celica's body until her influence is maxed, then get your body back from her (you keep the [[i_twintails|Twintails]] hairstyle)."}
+      - {icon: "game:GUI/ach_elize.png", name: "Elize's Firm Grip", text: "While Elize is in your body, talk to her as Liam (after Valen's story is done)."}
+      - {icon: "game:GUI/ach_valen.png", name: Valen Vanquished, text: "Fight and defeat Valen while she is in Liam's body."}
+
+  - heading: Other spirits and characters
+    items:
+      - {icon: "game:GUI/ach_genie.png", name: "Genie's Magic Makeover", text: "After Celica becomes a genie, let the [[e_genie|Genie]] max out her influence over your body, then get it back (you keep the [[i_blondegenie|Blonde Genie]] hairstyle)."}
+      - {icon: "game:GUI/ach_glace.png", name: "Glace's Disgrace", text: "Defeat [[e_icearmor|Glace]] in her spirit form, so that you get her armor."}
+      - {icon: "game:GUI/ach_vivi.png", name: Pissed Panties, text: "Once Vivi has worn Celica as her pink panties, let Vivi go for a walk until she soils them (see [[e_vivi]])."}
+      - {icon: "game:GUI/ach_sylvia.png", name: "Sylvia's Spectral Style", text: "Let [[e_sylvia|Sylvia]] steal your body several times, until she visits Xantherus and you get her attire set."}
+      - {icon: "game:GUI/ach_sylvia.png", name: "Sylvia's Second Self", text: "Let Sylvia max out her influence over your body, so you get the [[i_blondecascade|Blonde Cascade]] hairstyle."}
+      - {icon: "game:GUI/ach_kimiko.png", name: Smooth Shower Intruder, text: "After becoming a Celestian (wait one day), let [[e_kitsune|Kimiko]] help you in the hot springs shower several times (see [[e_kitsune]])."}
+
+  - heading: The Shade chateaus
+    text: |
+      Wear a [[e_noxtar_A|Noxtar]], go to the [[l_forsakenbridge|Forsaken Bridge]] and lose to one
+      of the Shades: she takes you to her chateau (see [[q_shade]]). Revealed after the Gluttony
+      Demon is defeated. Once you have visited all three chateaus, all three achievements are given.
+    items:
+      - {icon: "game:GUI/ach_orchid.png", name: "Orchid's Favorite Joyride", text: "Lose to Orchid."}
+      - {icon: "game:GUI/ach_amber.png", name: "Amber's Favorite Joyride", text: "Lose to Amber."}
+      - {icon: "game:GUI/ach_jade.png", name: "Jade's Favorite Joyride", text: "Lose to Jade."}

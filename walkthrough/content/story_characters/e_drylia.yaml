@@ -1,0 +1,28 @@
+# Drylia, the spirit medium of the Beach Treehouse. New short entry for 0.77.5.
+id: e_drylia
+chapter: story_characters
+order: 150
+title: Drylia
+subtitle: (the spirit medium)
+image: chibi:drylia
+since: "0.77"
+blocks:
+  - heading: Who is she
+    text: |
+      "My name is Drylia, and I'm not a spirit medium!" An elf living alone at the
+      [[l_beachtreehouse|Beach Treehouse]], who can in fact talk to spirits.
+  - heading: Where to find her
+    text: |
+      At the Beach Treehouse. Later in the pirates' story you may find her on the
+      [[l_gundeck|Gun Deck]] of the ghost ship instead, while the phantom Tessa controls her.
+  - heading: What she does for you
+    list:
+      - In [[e_ghost|Nel]]'s story the fortune teller tells you about spirit mediums and the Beach
+        Treehouse. Visit Drylia. She wants the [[i_spirit_stone|spirit stone]] you used, and she
+        gives it back later in Nel's story.
+      - In the pirates' story [[e_pirate|Capt. Ceres]] needs a spirit medium. Talk to Drylia about the
+        pirates, and after Ceres has visited her she goes to the ghost ship and joins the pirates
+        (this unlocks the Gun Deck).
+      - There the phantom Tessa slowly takes over her body. Take control of Drylia yourself to free
+        her from Tessa, then talk to her at her home. The fortune teller gives "???" hints for every
+        one of these steps.

@@ -1,0 +1,20 @@
+# Dirn Kibhar Entrance - text from shadow's 0.67 guide (p85), checked against 0.77.5.
+id: l_dwarfcitydoor
+chapter: places
+order: 300
+title: Dirn Kibhar entrance
+image: pdf:p085_1
+blocks:
+  - text: |
+      You get to this location by exploring the [[l_waterway|Fairlily lake]]: after Liam has met Graham at
+      the [[l_waterfall|Emerline Falls]], win 3 battles at the lake and Celica discovers the gate. Just
+      getting to the gate, the guard will not let you in. By this point you have already attended a
+      masquerade at [[l_mansion|Gergant's Mansion]]; now you must return to attend another one.
+    since: "0.77"
+
+  - heading: Events
+    list:
+      - "At the next masquerade party (once the gate has been found) you meet a dwarf in a mask and get the
+        [[i_dwarfcrest|Dwarven Royal Crest]]. Show it to the guard (talk to him and give him the crest) to
+        be able to enter the Dwarves' kingdom: [[l_dwarfcitycenter|Dirn Kibhar]] opens. The barkeeper
+        also reminds you of this if you forget."

@@ -1,0 +1,27 @@
+# The fortune teller, Madam Morgaine. New short entry for 0.77.5.
+id: e_fortuneteller
+chapter: story_characters
+order: 110
+title: The fortune teller
+subtitle: (Madam Morgaine)
+image: map:l_fortuneteller
+blocks:
+  - heading: Who is she
+    text: |
+      "Yes… Hi… I'm Madam Morgaine, the famous psychic…" She is the most useful helper in the game
+      when you are stuck: her hints come straight from the developer.
+  - heading: Where to find her
+    text: In the [[l_fortuneteller|Fortuneteller's House]] in town, at any time.
+  - heading: What she does for you
+    list:
+      - "**Treasures**: for 5 coins she tells you about treasures you haven't found yet. She also gives
+        free advice on getting and upgrading the treasure finder."
+      - "**Relationships**: at first she can't help, because her crystal ball broke. Bring her the
+        [[i_crystalball|Crystal Ball]] from [[e_toymaker|Phineas]]'s shoe job. She gives you the
+        [[i_magicbeans|Magic Beans]], all her services become free, and from then on she gives a hint
+        for the next step of every relationship (\"Return home… early…\", \"Improve your Bond
+        Level with…\"). She also lists who needs more bond points first and who has nothing more for now."
+      - Besides the relationship characters she drops hints marked "???" for side stories, for example
+        where to buy the [[i_topiegg|Topi Egg]], when to tell [[e_ghost|Nel]] about the
+        [[e_genie|Genie]], or what [[e_drylia|Drylia]] needs.
+      - In Nel's story she tells you about spirit mediums, which sends you to Drylia.

@@ -1,0 +1,44 @@
+# Emerline Falls (PDF p54-55).
+# Text kept from shadow's 0.67 guide and checked against the 0.77.5 code.
+id: l_waterfall
+chapter: locations
+order: 130
+title: Emerline Falls
+image: pdf:p054_1
+blocks:
+  - heading: How to unlock
+    since: "0.77"
+    steps:
+      - "First you need to have unlocked the desert town fully: once [[e_faylen|Faylen]] tells you to visit
+        Asayuh, the desert town gate is unlocked. Go there to start the event where the guard
+        ([[e_zaid|Zaid]]) will kick you out. Then unlock the [[l_pyramid|pyramid]] and visit the
+        [[l_desertruins|Celestian ruins]] alone between 07:00 and midnight: Silver Jack shows up, Liam gets his sword back
+        and the desert town opens up fully."
+      - "You also need to have done the dwarf's request: meet [[e_silgri|Silgri]], the dwarf in the
+        [[l_library|Library]], accept his request to find a book, get it (through
+        [[e_godrin|Godrin]]) and give it back to him."
+      - Now go to the Celestian ruins again (alone, between 07:00 and midnight). Silgri meets you there and tells you
+        about the dwarf town, but you need to come here first. Emerline Falls is added to the map.
+
+  - heading: Drop list
+    auto: drops
+
+  - note: |
+      The [[i_turquoisestone|Turquoise stone]] here is a wallet stone: you get the first wallet stone you
+      have never owned (Turquoise, then [[i_rubystone|Ruby]], then [[i_topazstone|Topaz]]). Once you have
+      won 5 battles here, the next treasure chest is guaranteed to be this stone.
+    since: "0.77"
+
+  - heading: Enemies
+    since: "0.77"
+    text: |
+      Pairs of [[e_manastalker_A|Mana-stalkers]], level 60 in the morning up to 64 before dawn.
+
+  - heading: Events
+    list:
+      - text: "For this event you need to have talked with [[e_avalloc|Avalloc]] in the
+          [[l_mystictower|Mystic Tower]] about Celica's Celestian origins. Since you got to this location,
+          Liam already got his sword back. Now, after winning **3 battles** here, exploring **alone**
+          triggers the event where Liam 'joins' your party and you meet [[e_graham|Graham]], unlocking the
+          [[l_waterway|Fairlily Lake]]."
+        since: "0.77"
