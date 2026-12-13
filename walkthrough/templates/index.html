@@ -5,8 +5,7 @@
 <div class="cover" id="top">
   {% if book.cover_image %}<img src="{{ img(book.cover_image) }}" alt="" loading="eager" fetchpriority="high">{% endif %}
   <h1>{{ book.title }}</h1>
-  <p class="byline">{{ md(book.byline)|striptags }}</p>
-  <p class="ver">Guide {{ guide_version }} · for game {{ book.game_version }}</p>
+  <p class="byline">{{ md(book.byline)|striptags }} · v{{ guide_version }}</p>
 </div>
 {{ md(book.intro) }}
 {% if pdf_name %}<p><a href="@ROOT@{{ pdf_name }}">Download this guide as a PDF</a> (A4, clickable links and bookmarks).</p>{% endif %}

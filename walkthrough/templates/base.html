@@ -10,7 +10,7 @@
 <body class="{% block bodyclass %}{% endblock %}">
 <header class="top">
   <button class="navtoggle" type="button" aria-label="Show or hide the menu" aria-expanded="false">&#9776;</button>
-  <a class="brand" href="#top">{{ book.title }} <span class="ver">guide {{ guide_version }} · for game {{ book.game_version }}</span></a>
+  <a class="brand" href="#top">{{ book.title }} <span class="ver">v{{ guide_version }}</span></a>
   <div class="vswitch">
     <label class="vlabel" for="vsel">Highlight changes since:</label>
     <select id="vsel">
@@ -37,7 +37,7 @@
 {% block body %}{% endblock %}
 </main>
 </div>
-<footer>{{ md(book.footer) }}<p class="guidever">Guide {{ guide_version }} · for game {{ book.game_version }}</p></footer>
+<footer>{{ md(book.footer) }}<p class="guidever">Version {{ guide_version }}</p></footer>
 <script>window.ROOT="@ROOT@";</script>
 <script src="@ROOT@static/search_index.js"></script>
 <script src="@ROOT@static/changes.js"></script>

@@ -20,6 +20,7 @@ import subprocess
 import sys
 lazy from pathlib import Path
 
+from townofmagic import verified
 from townofmagic.paths import ROOT
 from townofmagic.release import common
 
@@ -117,10 +118,16 @@ def main() -> int:
         if git("status", "--porcelain"):
             sys.exit("Working tree is not clean. Commit or stash first.")
         if a.bump or a.game_version:
+            before = git("rev-parse", "HEAD^{tree}")
             files = [f for c in a.components for f in bump(c, a.bump, a.game_version)]
             git("add", *files)
             names = ", ".join(f"{c} {common.version_string(c)}" for c in a.components)
             git("commit", "-m", f"Release {names}")
+            after = git("rev-parse", "HEAD^{tree}")
+            if verified.carry_over(before, after, files):
+                print(
+                    "Version bump of a verified tree: push hooks may skip local tests."
+                )
         cfg = common.project()
         parts = [
             (cfg["components"][c]["title"], common.version_string(c))

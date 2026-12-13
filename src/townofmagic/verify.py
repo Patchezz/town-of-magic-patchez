@@ -14,7 +14,8 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass
-from pathlib import Path
+
+from townofmagic import verified
 
 
 @dataclass(frozen=True)
@@ -58,24 +59,6 @@ def run(check: Check) -> bool:
     return ok
 
 
-def git(*args: str) -> str:
-    out = subprocess.run(["git", *args], capture_output=True, text=True, check=False)
-    return out.stdout.strip() if out.returncode == 0 else ""
-
-
-def record_verified_tree() -> None:
-    """Remember the tree that passed every check, if the work tree is exactly it."""
-    common = git("rev-parse", "--git-common-dir")
-    if not common or git("status", "--porcelain"):
-        return
-    tree = git("rev-parse", "HEAD^{tree}")
-    stamp = Path(common) / "verified-trees"
-    old = stamp.read_text(encoding="ascii").splitlines() if stamp.is_file() else []
-    when = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    lines = [*old, f"{tree} tom-verify {when}"][-200:]
-    stamp.write_text("\n".join(lines) + "\n", encoding="ascii")
-
-
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
@@ -86,7 +69,7 @@ def main() -> int:
     failed = results.count(False)
     print(f"{'ALL OK' if not failed else f'{failed} FAILED'} ({len(results)} checks)")
     if not failed and not args.quick:
-        record_verified_tree()
+        verified.record_clean_head("tom-verify")
     return 1 if failed else 0
 
 

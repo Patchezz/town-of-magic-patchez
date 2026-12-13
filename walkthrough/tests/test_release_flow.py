@@ -6,6 +6,7 @@ lazy from pathlib import Path
 
 import pytest
 
+from townofmagic import verified
 from townofmagic.release import release
 
 
@@ -72,3 +73,37 @@ def test_release_title() -> None:
         release.release_title("Town of Magic", parts)
         == "Town of Magic: Walkthrough 0.77.5-r1, MCLG mod 0.77.5-r1"
     )
+
+
+def tree(repo: Path) -> str:
+    return release.git("rev-parse", "HEAD^{tree}", cwd=repo)
+
+
+def commit(repo: Path, name: str, text: str) -> None:
+    (repo / name).write_text(text)
+    release.git("add", name, cwd=repo)
+    release.git("commit", "-qm", f"change {name}", cwd=repo)
+
+
+def test_version_bump_of_a_verified_tree_stays_verified(
+    repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(repo)
+    verified.record(before := tree(repo), "tom-verify")
+    commit(repo, "version.toml", "revision = 2")
+    assert verified.carry_over(before, tree(repo), ["version.toml"])
+    assert tree(repo) in verified.trees()
+
+
+def test_bump_with_other_changes_or_unverified_base_is_not_carried(
+    repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(repo)
+    unverified = tree(repo)
+    commit(repo, "version.toml", "revision = 2")
+    assert not verified.carry_over(unverified, tree(repo), ["version.toml"])
+    verified.record(before := tree(repo), "tom-verify")
+    commit(repo, "version.toml", "revision = 3")
+    commit(repo, "f.txt", "sneaky")
+    assert not verified.carry_over(before, tree(repo), ["version.toml"])
+    assert tree(repo) not in verified.trees()
