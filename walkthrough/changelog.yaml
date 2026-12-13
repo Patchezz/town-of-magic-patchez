@@ -1,0 +1,41 @@
+# What changed for readers, newest first. One entry per walkthrough release; the top
+# entry must be the current version (tests/test_changelog.py). `tom-notes` turns it into
+# the GitHub release text and the f95 post. Write for players, not for developers.
+- version: 0.77.5-r7
+  date: 2026-12-14
+  summary: No change to the guide itself; the project got tools for the next game update.
+  changes:
+    - Release notes and the f95 post are now generated from this changelog.
+- version: 0.77.5-r6
+  date: 2026-12-13
+  summary: The PDF edition of the release is the smallest build.
+  changes:
+    - The PDF attached to a release is now the small build (about 7 MB) instead of the fast 8 MB one.
+- version: 0.77.5-r5
+  date: 2026-12-13
+  summary: Offline copy link in the sidebar.
+  changes:
+    - The sidebar links to the offline copy (zip) next to the PDF.
+- version: 0.77.5-r4
+  date: 2026-12-13
+  summary: Shorter version text.
+  changes:
+    - The version (for example v0.77.5-r4) is shown once in the top bar, byline and footer, without a repeated game version.
+- version: 0.77.5-r3
+  date: 2026-12-13
+  summary: Full guide version everywhere; one-file offline copy.
+  changes:
+    - The full guide version is shown in the top bar, footer, PDF cover and last chapter.
+    - The offline copy is a single self-contained index.html (plus README and credits), so it extracts and opens quickly.
+- version: 0.77.5-r2
+  date: 2026-12-13
+  summary: Better PDF.
+  changes:
+    - The PDF has visible, working links and a Downloads and credits chapter with web links.
+    - The PDF is about 7 MB (it was 17 MB), under the f95 attachment limit.
+- version: 0.77.5-r1
+  date: 2026-12-13
+  summary: First release of the rebuilt guide and the MCLG port.
+  changes:
+    - One-page illustrated guide for Town of Magic 0.77.5 with search, version highlighting and an A4 PDF edition.
+    - MCLG mod ported to 0.77.5 as a patch file.

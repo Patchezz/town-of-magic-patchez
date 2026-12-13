@@ -8,12 +8,13 @@ Steps
   3. tom-extract                            -> data/generated/*.yaml (+ versions/<v>/)
   4. extract_images                         -> assets/game, assets/char
 
-unrpyc: https://github.com/CensoredUsername/unrpyc (git clone it once).
+unrpyc: https://github.com/CensoredUsername/unrpyc (git clone it once; stock, v2.0.4).
 After updating, run `uv run tom-build --check`: links to things the new version renamed
 or removed are reported, so you know which content files need attention.
 """
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -33,17 +34,23 @@ def unpack_scripts(game: Path, dest: Path) -> int:
 def decompile(unrpyc: Path, work: Path, python: str | None = None) -> None:
     """Run unrpyc (a separate checkout, never imported) on the unpacked scripts.
 
-    unrpyc does not run on the newest Python; pass an older interpreter if needed.
+    Works on this project's Python 3.15 through `unrpyc_site/sitecustomize.py`, which
+    fixes unrpyc's import hook without editing the checkout; `python` can name another
+    interpreter if you prefer one.
     """
+    env = {
+        **os.environ,
+        "PYTHONPATH": str(Path(__file__).parent / "unrpyc_site"),
+        "TOM_UNRPYC_CHECKOUT": str(unrpyc.resolve()),
+    }
     cmd = [
         python or sys.executable,
-        "-E",
         "-s",
         str(unrpyc / "unrpyc.py"),
         "-c",
         str(work),
     ]
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, env=env)
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -50,7 +50,26 @@ EFFECT_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("crossrel", re.compile(r'crossrelationship_add\(\s*"(\w+)"')),
     ("ally", re.compile(r"permanent_allies\.append\(\s*(e_\w+)")),
     ("achievement", re.compile(r'achievement_activate\(\s*"([^"]+)"')),
+    ("var_set", re.compile(r"\b(\w+var)_set\(\s*[\"'](\w+)[\"']")),
 ]
+
+NOT_LAUNCH_FILES = (
+    "pass_time_lists.rpy",
+    "scheduler.rpy",
+    "renpy_events_eventviewer.rpy",
+    "renpy_system_version_fix.rpy",
+)
+"""Files that name events without starting them: event lists, the scheduler table (its
+triggers are read separately), the debug event viewer and the old-save repairs."""
+RE_MENTION = re.compile(r"[\"'](?:duringnight_(\w+)|(events_\w+))[\"']")
+"""An event named in a string; the wake-up lists write `events_x` as `duringnight_x`."""
+RE_NOT_A_LAUNCH = re.compile(
+    r"scheduler_(?:has_run|day_run|run_successful|postpone|rem)\b"
+    r"|\bscene_name\b|pass_time_check_event|interrupt_decide_takeover"
+    r"|_event_list\b(?!\.append)"
+)
+RE_ASSIGN = re.compile(r"^(?:define\s+|default\s+)?[\w.]+\s*=")
+RE_QUOTED = re.compile(r"\"[^\"]*\"|'[^']*'")
 
 
 class IfTracker:
@@ -109,10 +128,13 @@ def scan_script(path: Path, rel: str) -> tuple[dict[str, Obj], list[Obj]]:
     effects: list[Obj] = []
     track = IfTracker()
     cur_label: str | None = None
+    scope: str | None = None  # the label the line really sits in (None: python/define)
     for no, raw in enumerate(read(path).split("\n"), 1):
         if not raw.strip() or raw.lstrip().startswith("#"):
             continue
         track.enter_line(raw)
+        if not raw[0].isspace() and not RE_LABEL.match(raw):
+            scope = None
         m = RE_LABEL.match(raw)
         if m:
             indent = len(m.group(1))
@@ -122,6 +144,7 @@ def scan_script(path: Path, rel: str) -> tuple[dict[str, Obj], list[Obj]]:
             if indent == 0 or "." not in name:
                 cur_label = name.split(".")[0]
             labels[name] = {"file": rel, "line": no}
+            scope = name.split(".")[0]
             track.stack = [s for s in track.stack if s[0] < indent]
             continue
         if track.handle_if(raw):
@@ -134,6 +157,8 @@ def scan_script(path: Path, rel: str) -> tuple[dict[str, Obj], list[Obj]]:
             track.stack.append((len(cm.group(1)) + 1, cond))
             continue
         effects.extend(line_effects(raw, no, rel, cur_label, track.conditions()))
+        if rel not in NOT_LAUNCH_FILES:
+            effects.extend(launch_effects(raw, no, rel, scope, track.conditions()))
     return labels, effects
 
 
@@ -152,6 +177,27 @@ def line_effects(
     if jm and label:
         out.append({**base, "kind": jm.group(1), "args": [jm.group(2)]})
     return out
+
+
+def launch_effects(
+    raw: str, no: int, rel: str, scope: str | None, conds: list[str]
+) -> list[Obj]:
+    """Events named in a string on this line (not as a bookkeeping call)."""
+    line = raw.strip()
+    bare = RE_ASSIGN.sub("", RE_QUOTED.sub("", line)).strip(" ,[]()")
+    if RE_NOT_A_LAUNCH.search(line) or not bare:
+        return []  # a bookkeeping call, or a list of names
+    return [
+        {
+            "label": scope,
+            "file": rel,
+            "line": no,
+            "conds": conds,
+            "kind": "launch",
+            "args": [m.group(2) or f"events_{m.group(1)}"],
+        }
+        for m in RE_MENTION.finditer(line)
+    ]
 
 
 def clean_say(s: str) -> str:

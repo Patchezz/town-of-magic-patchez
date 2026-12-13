@@ -530,6 +530,7 @@ def _effect_record(e: Obj, events: dict[str, Obj]) -> tuple[str, Obj] | None:
         "crossrel": ("cross_flags", {"flag": a[0]}),
         "ally": ("allies_gained", {"character": a[0]}),
         "achievement": ("achievements", {"name": a[0]}),
+        "var_set": ("var_sets", {"var": a[0], "key": a[1] if len(a) > 1 else None}),
     }
     if k in simple:
         return simple[k]
@@ -552,6 +553,19 @@ def _effect_record(e: Obj, events: dict[str, Obj]) -> tuple[str, Obj] | None:
         if tgt != lab and tgt in events and tgt.startswith(("events", "fortune")):
             return "leads_to", {"event": tgt}
     return None
+
+
+def _add_launch(events: dict[str, Obj], e: Obj) -> None:
+    """Record where else an event is started: the label (if any) and what must hold."""
+    target = e["args"][0]
+    if target not in events or e["label"] == target:
+        return
+    site: Obj = {"from": e["label"], "source": f"{e['file']}:{e['line']}"}
+    if e["conds"]:
+        site["when"] = scripts.split_and(e["conds"])
+    sites = events[target].setdefault("launched_from", [])
+    if site not in sites:
+        sites.append(site)
 
 
 def shape_events(
@@ -581,6 +595,9 @@ def shape_events(
             }
         )
     for e in effects:
+        if e["kind"] == "launch":
+            _add_launch(events, e)
+            continue
         if not e["label"] or e["label"] not in events:
             continue
         rec = _effect_record(e, events)

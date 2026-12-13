@@ -24,6 +24,7 @@ from pathlib import Path
 
 from townofmagic.paths import ROOT
 from townofmagic.release import common
+from townofmagic.release import notes as notes_mod
 from townofmagic.site.build_site import build_all
 
 STAMP = (1980, 1, 1, 0, 0, 0)
@@ -52,10 +53,15 @@ def tree(base: Path, prefix: str = "") -> dict[str, Path]:
 def notes(component: str) -> str:
     comp = common.project()["components"][component]
     lines = "\n".join(f"- {c}" for c in common.CREDITS)
-    return (
-        f"{comp['title']} {common.version_string(component)}\n\n"
-        f"{comp.get('description', '')}\n\n## Credits\n\n{lines}\n"
-    )
+    head = f"{comp['title']} {common.version_string(component)}\n\n"
+    if component == "walkthrough":  # reader-facing changes come from the changelog
+        return (
+            head
+            + comp.get("description", "")
+            + "\n\n"
+            + notes_mod.markdown(notes_mod.current())
+        )
+    return f"{head}{comp.get('description', '')}\n\n## Credits\n\n{lines}\n"
 
 
 README = """Town of Magic walkthrough {version} (offline copy)

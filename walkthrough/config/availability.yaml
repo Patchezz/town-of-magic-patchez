@@ -35,9 +35,8 @@ achievements:
     status: always
     why: The auction is repeated; winning any item counts.
   ach_magic_hourglass:
-    status: unverified
-    why: The condition depends on one specific scene or on a cross-character flag; its triggers were not
-      traced to the end.
+    status: always
+    why: "Magic Hourglass is always on sale"
   ach_magic_mirror:
     status: unverified
     why: The condition depends on one specific scene or on a cross-character flag; its triggers were not

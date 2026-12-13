@@ -35,6 +35,14 @@ wake_up:
     - not (wakeup_event_pick.startswith("duringnight"))
     - not (attribute_get(a_energy) < attribute_get_max_value(a_energy))
     line: 232
+  var_sets:
+  - var: succubusvar
+    key: went_dreamworld_today
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - succubusvar_get("went_dreamworld_today") == True
+    line: 69
 remove_possession:
   id: remove_possession
   file: renpy_events.rpy
@@ -169,6 +177,11 @@ events_leavebtn:
   id: events_leavebtn
   file: renpy_events.rpy
   line: 1423
+  launched_from:
+  - from: null
+    source: procedures.rpy:1328
+    when:
+    - command[:13] == "leavebtncall_"
 library_read_book:
   id: library_read_book
   file: renpy_events.rpy
@@ -194,6 +207,17 @@ events_location_checkbtn_change:
   id: events_location_checkbtn_change
   file: renpy_events.rpy
   line: 1597
+  launched_from:
+  - from: null
+    source: procedures.rpy:940
+    when:
+    - "\"location_chkbtn_vars\" in main_vars"
+    - current_location in main_vars["location_chkbtn_vars"]["allentrancelist"]
+  - from: null
+    source: procedures.rpy:942
+    when:
+    - "\"location_chkbtn_vars\" in main_vars"
+    - current_location in main_vars["location_chkbtn_vars"]["alllocationlist"]
 pawnshopkeeper_talk:
   id: pawnshopkeeper_talk
   file: renpy_events.rpy
@@ -252,6 +276,50 @@ event_use_dildo:
   id: event_use_dildo
   file: renpy_events.rpy
   line: 2097
+  var_sets:
+  - var: faylenvar
+    key: times_use_dildo
+    when:
+    - get_enemy_player() == e_faylen
+    - spirit_is_expelled(e_faylen)
+    - faylenvar_get("times_use_dildo") == None
+    line: 2233
+  - var: faylenvar
+    key: times_use_dildo
+    when:
+    - get_enemy_player() == e_faylen
+    - spirit_is_expelled(e_faylen)
+    - not (faylenvar_get("times_use_dildo") == None)
+    line: 2235
+  - var: faylenvar
+    key: use_dildo_day
+    when:
+    - get_enemy_player() == e_faylen
+    - spirit_is_expelled(e_faylen)
+    line: 2236
+  - var: faylenvar
+    key: times_use_dildo
+    when:
+    - get_enemy_player() == e_faylen
+    - not (spirit_is_expelled(e_faylen))
+    - faylenvar_get("times_use_dildo") == None
+    line: 2324
+  - var: faylenvar
+    key: times_use_dildo
+    when:
+    - get_enemy_player() == e_faylen
+    - not (spirit_is_expelled(e_faylen))
+    - not (faylenvar_get("times_use_dildo") == None)
+    line: 2326
+  - var: faylenvar
+    key: use_dildo_day
+    when:
+    - get_enemy_player() == e_faylen
+    - not (spirit_is_expelled(e_faylen))
+    line: 2327
+  - var: celicavar
+    key: use_dildo_day
+    line: 2353
   affinity:
   - character: e_faylen
     op: inc
@@ -343,6 +411,17 @@ events_abandonedhouse_first_visit:
   id: events_abandonedhouse_first_visit
   file: renpy_events_abandonedhouse.rpy
   line: 1
+  launched_from:
+  - from: bert_talk
+    source: renpy_events_bert.rpy:1348
+    when:
+    - menu choice "Are there any new assignments?" (shown if scheduler_has_run("events_guild_magicshop_first_visit"))
+    - enemy_get_level(get_enemy_player()) >= 8
+    - scheduler_has_run('events_forest_boss')
+    - scheduler_day_run('events_forest_boss') < int(get_day_num())
+    - l_eviehome.has_property('hidden')
+    - not scheduler_has_run('events_abandonedhouse_first_visit')
+    - not scheduler_has_run("events_abandonedhouse_first_visit")
 events_abandonedhouse_first_haunting:
   id: events_abandonedhouse_first_haunting
   file: renpy_events_abandonedhouse.rpy
@@ -372,6 +451,48 @@ events_abandonedhouse_haunting:
     conditions:
     - scheduler_has_run('events_abandonedhouse_first_haunting')
     source: scheduler.rpy:37
+  var_sets:
+  - var: ghostvar
+    key: defeat_day
+    when:
+    - pass_time_check_event(scene_name)
+    - is_equiped(i_spirit_stone) or flag_list.has("enable_event_viewer")
+    line: 354
+  - var: ghostvar
+    key: times_takeover
+    when:
+    - pass_time_check_event(scene_name)
+    - is_equiped(i_spirit_stone) or flag_list.has("enable_event_viewer")
+    line: 355
+  - var: ghostvar
+    key: times_defeated
+    when:
+    - pass_time_check_event(scene_name)
+    - is_equiped(i_spirit_stone) or flag_list.has("enable_event_viewer")
+    line: 356
+  - var: ghostvar
+    key: times_defeated
+    when:
+    - pass_time_check_event(scene_name)
+    - is_equiped(i_spirit_stone) or flag_list.has("enable_event_viewer")
+    - not (is_status(s_possessionnel))
+    - ghostvar_get("times_defeated") == None
+    line: 520
+  - var: ghostvar
+    key: times_defeated
+    when:
+    - pass_time_check_event(scene_name)
+    - is_equiped(i_spirit_stone) or flag_list.has("enable_event_viewer")
+    - not (is_status(s_possessionnel))
+    - not (ghostvar_get("times_defeated") == None)
+    line: 522
+  - var: ghostvar
+    key: defeat_day
+    when:
+    - pass_time_check_event(scene_name)
+    - is_equiped(i_spirit_stone) or flag_list.has("enable_event_viewer")
+    - not (is_status(s_possessionnel))
+    line: 527
 events_nel_wants_dreamhome:
   id: events_nel_wants_dreamhome
   file: renpy_events_abandonedhouse.rpy
@@ -429,6 +550,17 @@ events_nel_takes_celicabody_to_finish_her_house:
   id: events_nel_takes_celicabody_to_finish_her_house
   file: renpy_events_abandonedhouse.rpy
   line: 1043
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:110
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - flag_list.get_value_prefixnum('event_godrin') == 5
+    - nel_can_possess_celica()
+    - not player_in_onsen()
   story_flags:
   - flag: event_godrin
     value: 6_godrin_finished_nelhome
@@ -805,6 +937,41 @@ events_bellona_fight:
   id: events_bellona_fight
   file: renpy_events_bellona.rpy
   line: 537
+  var_sets:
+  - var: bellonavar
+    key: bellona_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - bellonavar_get("bellona_total_battles_lost") == None
+    line: 578
+  - var: bellonavar
+    key: bellona_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - not (bellonavar_get("bellona_total_battles_lost") == None)
+    line: 582
+  - var: bellonavar
+    key: bellona_day_battle_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    line: 583
+  - var: bellonavar
+    key: bellona_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - bellonavar_get("bellona_total_battles_won") == None
+    line: 626
+  - var: bellonavar
+    key: bellona_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - not (bellonavar_get("bellona_total_battles_won") == None)
+    line: 628
+  - var: bellonavar
+    key: bellona_day_battle_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    line: 629
   items_gained:
   - item: i_honeyjar
     qty: 1
@@ -863,6 +1030,12 @@ events_bert_first_drink:
     when:
     - pass_time_check_event(scene_name)
     line: 215
+  var_sets:
+  - var: bertvar
+    key: beer_drink_day
+    when:
+    - pass_time_check_event(scene_name)
+    line: 266
   story_flags:
   - flag: event_bert
     value: 1_drink_first_beer
@@ -1042,6 +1215,14 @@ bert_talk:
     - gui_vars["select_item"] in [i_cupbeer,i_cupbeersleep]
     - not (bertvar_get("beer_drink_day") != None and bertvar_get("beer_drink_day") == int(get_day_num()))
     line: 1559
+  var_sets:
+  - var: bertvar
+    key: beer_drink_day
+    when:
+    - menu choice "I want to give you something…" (shown if flag_list.get_value_prefixnum("event_bert") >= 1)
+    - gui_vars["select_item"] in [i_cupbeer,i_cupbeersleep]
+    - not (bertvar_get("beer_drink_day") != None and bertvar_get("beer_drink_day") == int(get_day_num()))
+    line: 1488
   story_flags:
   - flag: event_demoness
     value: 8_celica_got_demoneggalpha
@@ -1231,10 +1412,36 @@ celica_transform_celestian_battle:
     - noxtar_clothes_enabled(get_enemy_player())
     - not is_crossrelationship("noxtar_can_transform_celestian")
     line: 903
+  var_sets:
+  - var: noxtarvar
+    key: noxtar_total_celestian_transform
+    when:
+    - can_transform
+    - noxtar_clothes_enabled(get_enemy_player())
+    - has_grab(e_celestian,"grab_head",e_noxtar_head)
+    - noxtarvar_get("noxtar_total_celestian_transform") == None
+    line: 906
+  - var: noxtarvar
+    key: noxtar_total_celestian_transform
+    when:
+    - can_transform
+    - noxtar_clothes_enabled(get_enemy_player())
+    - has_grab(e_celestian,"grab_head",e_noxtar_head)
+    - not (noxtarvar_get("noxtar_total_celestian_transform") == None)
+    line: 908
 celica_transform:
   id: celica_transform
   file: renpy_events_celica.rpy
   line: 913
+  var_sets:
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - fromenemy,toenemy in [(e_celestian,e_celica),(e_celica,e_celestian)]
+    - fromenemy == e_celestian
+    - toenemy == e_celica
+    - enemy_has_status(fromenemy,s_possessionslimegirl)
+    line: 960
 allytalk_celica:
   id: allytalk_celica
   file: renpy_events_celica.rpy
@@ -1294,6 +1501,41 @@ events_cephrina_fight:
   id: events_cephrina_fight
   file: renpy_events_cephrina.rpy
   line: 286
+  var_sets:
+  - var: cephrinavar
+    key: cephrina_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - cephrinavar_get("cephrina_total_battles_lost") == None
+    line: 324
+  - var: cephrinavar
+    key: cephrina_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - not (cephrinavar_get("cephrina_total_battles_lost") == None)
+    line: 326
+  - var: cephrinavar
+    key: cephrina_day_battle_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    line: 327
+  - var: cephrinavar
+    key: cephrina_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - cephrinavar_get("cephrina_total_battles_won") == None
+    line: 358
+  - var: cephrinavar
+    key: cephrina_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - not (cephrinavar_get("cephrina_total_battles_won") == None)
+    line: 360
+  - var: cephrinavar
+    key: cephrina_day_battle_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    line: 361
   affinity:
   - character: e_elith
     op: inc
@@ -1421,6 +1663,47 @@ events_cursed_citadel_meet_residents:
     - get_mood(e_cozzy) != 'hide'
     - flag_list.get_value_prefixnum("event_cozzy") < 1
     line: 571
+  var_sets:
+  - var: cursedcitadelvar
+    key: citadel_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - cursedcitadelvar_get("citadel_total_battles_lost") == None
+    line: 578
+  - var: cursedcitadelvar
+    key: citadel_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - not (cursedcitadelvar_get("citadel_total_battles_lost") == None)
+    line: 580
+  - var: cursedcitadelvar
+    key: citadel_day_battle_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    line: 581
+  - var: cursedcitadelvar
+    key: citadel_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - cursedcitadelvar_get("citadel_total_battles_won") == None
+    line: 591
+  - var: cursedcitadelvar
+    key: citadel_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - not (cursedcitadelvar_get("citadel_total_battles_won") == None)
+    line: 593
+  - var: cursedcitadelvar
+    key: citadel_day_battle_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    line: 594
   leads_to:
   - event: events_won_citadel_battle
     when:
@@ -1440,6 +1723,30 @@ events_lost_citadel_battle:
   id: events_lost_citadel_battle
   file: renpy_events_cursedcitadel.rpy
   line: 776
+  var_sets:
+  - var: cursedcitadelvar
+    key: reveal_wall
+    when:
+    - flag_list.get_value_prefixnum("event_fortus") < 3
+    line: 879
+  - var: cursedcitadelvar
+    key: reveal_furniture
+    when:
+    - flag_list.get_value_prefixnum("event_fortus") < 3
+    - flag_list.get_value_prefixnum("event_fortus") < 2
+    line: 893
+  - var: cursedcitadelvar
+    key: reveal_furniture
+    when:
+    - flag_list.get_value_prefixnum("event_fortus") < 3
+    - not (flag_list.get_value_prefixnum("event_fortus") < 2)
+    line: 900
+  - var: cursedcitadelvar
+    key: reveal_wall
+    line: 1068
+  - var: cursedcitadelvar
+    key: reveal_furniture
+    line: 1069
   items_lost:
   - item: i_invisibilityvial
     when:
@@ -1644,6 +1951,19 @@ events_use_portal:
   id: events_use_portal
   file: renpy_events_darkworld.rpy
   line: 651
+  launched_from:
+  - from: null
+    source: procedures.rpy:930
+    when:
+    - current_location.has_property('darkportal')
+    - has_body(get_enemy_player())
+    - demonworldbell_get_name() == "Bell of Dawn"
+  - from: null
+    source: procedures.rpy:933
+    when:
+    - current_location.has_property('lightportal')
+    - has_body(get_enemy_player())
+    - demonworldbell_get_name() == "Bell of Twilight"
   leads_to:
   - event: events_lilith_enters_granoria
     when:
@@ -1722,6 +2042,41 @@ events_demoness_keep_visit:
     - not (flag_list.has("force_quit_battle"))
     - flag_list.get_value_prefixnum("event_demoness") == 0
     line: 214
+  var_sets:
+  - var: demonessvar
+    key: defeat_day
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    line: 201
+  - var: demonessvar
+    key: times_defeated
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    - demonessvar_get("times_defeated") in [None,0]
+    line: 203
+  - var: demonessvar
+    key: times_defeated
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    - not (demonessvar_get("times_defeated") in [None,0])
+    line: 207
+  - var: demonessvar
+    key: times_defeated_consecutively
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    - demonessvar_get("times_defeated_consecutively") in [None,0]
+    line: 209
+  - var: demonessvar
+    key: times_defeated_consecutively
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    - not (demonessvar_get("times_defeated_consecutively") in [None,0])
+    line: 211
   items_gained:
   - item: i_spellbook_darkbomb
     qty: 1
@@ -1761,10 +2116,92 @@ events_demoness_keep_chamber_visit:
     when:
     - pass_time_check_event(scene_name)
     line: 368
+  var_sets:
+  - var: demonessvar
+    key: defeat_day
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    line: 421
+  - var: demonessvar
+    key: times_defeated
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    - demonessvar_get("times_defeated") in [None,0]
+    line: 423
+  - var: demonessvar
+    key: times_defeated
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    - not (demonessvar_get("times_defeated") in [None,0])
+    line: 427
+  - var: demonessvar
+    key: times_defeated_consecutively
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    - demonessvar_get("times_defeated_consecutively") in [None,0]
+    line: 429
+  - var: demonessvar
+    key: times_defeated_consecutively
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    - not (demonessvar_get("times_defeated_consecutively") in [None,0])
+    line: 431
 demoness_won_battle:
   id: demoness_won_battle
   file: renpy_events_demoness.rpy
   line: 470
+  var_sets:
+  - var: demonessvar
+    key: event_won_battle
+    when:
+    - demonessvar_get("event_won_battle") in [None,False]
+    line: 520
+  - var: demonessvar
+    key: times_won
+    when:
+    - demonessvar_get("times_won") == None
+    line: 523
+  - var: demonessvar
+    key: times_won
+    when:
+    - not (demonessvar_get("times_won") == None)
+    line: 525
+  - var: demonessvar
+    key: times_defeated_consecutively
+    line: 526
+  - var: demonessvar
+    key: take_slimegirl
+    when:
+    - slimegirlvar_get("slimesuit") == "enabled"
+    - demonessvar_get("take_slimegirl") in [None,False]
+    line: 570
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - slimegirlvar_get("slimesuit") == "enabled"
+    line: 602
+  - var: demonessvar
+    key: times_stole_violet
+    when:
+    - slimegirlvar_get("slimesuit") == "enabled"
+    - demonessvar_get("times_stole_violet") == None
+    line: 636
+  - var: demonessvar
+    key: times_stole_violet
+    when:
+    - slimegirlvar_get("slimesuit") == "enabled"
+    - not (demonessvar_get("times_stole_violet") == None)
+    line: 639
+  - var: demonessvar
+    key: stole_violet_day
+    when:
+    - slimegirlvar_get("slimesuit") == "enabled"
+    line: 640
   leads_to:
   - event: events_demoness_uses_contract
     when:
@@ -1787,6 +2224,25 @@ events_demoness_disciplines_celica:
   id: events_demoness_disciplines_celica
   file: renpy_events_demoness.rpy
   line: 657
+  var_sets:
+  - var: demonessvar
+    key: ottofurn
+    when:
+    - get_location() == l_keep_chamber
+    line: 694
+  - var: demonessvar
+    key: times_won
+    when:
+    - demonessvar_get("times_won") == None
+    line: 1101
+  - var: demonessvar
+    key: times_won
+    when:
+    - not (demonessvar_get("times_won") == None)
+    line: 1103
+  - var: demonessvar
+    key: times_defeated_consecutively
+    line: 1104
   affinity:
   - character: e_demoness
     op: inc
@@ -1825,6 +2281,44 @@ events_demoness_uses_contract:
     op: inc
     value: 0.1
     line: 1266
+  var_sets:
+  - var: demonessvar
+    key: send_celica_home
+    when:
+    - demonessvar_get('event_won_battle') == True
+    - flag_list.get_value_prefixnum('event_demoness') < 6
+    line: 1364
+  - var: demonessvar
+    key: send_celica_home
+    when:
+    - demonessvar_get("take_slimegirl") == True
+    line: 1366
+  - var: demonessvar
+    key: send_celica_home
+    when:
+    - not (demonessvar_get('event_won_battle') == True and flag_list.get_value_prefixnum('event_demoness') < 6)
+    - not demonessvar_get('take_slimegirl') == True
+    line: 1368
+  - var: demonessvar
+    key: take_slimegirl
+    when:
+    - demonessvar_get("send_celica_home") == True
+    - demonessvar_get("take_slimegirl") == True
+    line: 1381
+  - var: demonessvar
+    key: has_slimegirl
+    when:
+    - demonessvar_get("send_celica_home") == True
+    - demonessvar_get("take_slimegirl") == True
+    line: 1393
+  - var: demonessvar
+    key: event_won_battle
+    line: 1436
+  - var: demonessvar
+    key: send_celica_home
+    when:
+    - demonessvar_get("send_celica_home") == True
+    line: 1443
   cross_flags:
   - flag: demoness_stole_violet
     when:
@@ -1848,6 +2342,18 @@ events_demoness_wants_demoneggalpha:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_demoness") <= 7
     line: 1610
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:419
+    when:
+    - inenemy in [e_demoness,None]
+    - scheduler_has_run('events_guild_orderofmages_visit')
+    - flag_list.get_value_prefixnum('event_bert') >= 1
+    - flag_list.get_value_prefixnum('event_demoness') == 6
+    - is_crossrelationship('celica_has_demoness_contract')
+    - demonessvar_get('takeover_day') != None
+    - demonessvar_get('takeover_day') < int(get_day_num())
+    - pass_time_check_event("events_demoness_wants_demoneggalpha")
 events_demoness_gets_demoneggalpha:
   id: events_demoness_gets_demoneggalpha
   file: renpy_events_demoness.rpy
@@ -1906,6 +2412,18 @@ events_demoness_facerides_keepchamberbed:
   id: events_demoness_facerides_keepchamberbed
   file: renpy_events_demoness.rpy
   line: 2283
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:100
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - affinity_get(e_demoness) == 3.9
+    - flag_list.get_value_prefixnum('event_demoness') == 9
+    - not scheduler_has_run('events_demoness_facerides_keepchamberbed')
+    - not player_in_onsen()
   story_flags:
   - flag: event_demoness
     value: 10_demoness_got_addicted
@@ -1942,6 +2460,15 @@ events_demoness_masquerade_frustration:
     when:
     - pass_time_check_event(scene_name)
     line: 3312
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:422
+    when:
+    - inenemy in [e_demoness,None]
+    - not scheduler_has_run('events_demoness_masquerade_frustration')
+    - flag_list.get_value_prefixnum('event_demoness') >= 10
+    - scheduler_has_run('events_masquerade_meet_domenea')
+    - pass_time_check_event("events_demoness_masquerade_frustration")
 events_demoness_learns_about_celestian:
   id: events_demoness_learns_about_celestian
   file: renpy_events_demoness.rpy
@@ -1953,6 +2480,13 @@ events_demoness_learns_about_celestian:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_demoness") <= 13
     line: 3484
+  var_sets:
+  - var: demonessvar
+    key: has_slimegirl
+    when:
+    - pass_time_check_event(scene_name)
+    - enemyvar_get_defaultcloth(e_demoness, "panties") == "slimepanties"
+    line: 3491
 events_demoness_dilemma:
   id: events_demoness_dilemma
   file: renpy_events_demoness.rpy
@@ -2001,6 +2535,14 @@ events_demoness_moves_to_agranor:
     - pass_time_check_event(scene_name)
     - is_crossrelationship("domenea_adores_celica")
     line: 4154
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:425
+    when:
+    - inenemy in [e_demoness,None]
+    - flag_list.get_value_prefixnum('event_demoness') == 14
+    - scheduler_day_run('events_demoness_dilemma') + 2 < int(get_day_num())
+    - pass_time_check_event("events_demoness_moves_to_agranor")
 events_demoness_balcony_service:
   id: events_demoness_balcony_service
   file: renpy_events_demoness.rpy
@@ -2140,6 +2682,148 @@ demoness_talk:
     - not (flag_list.has("force_quit_battle"))
     - flag_list.get_value_prefixnum("event_demoness") == 0
     line: 5057
+  var_sets:
+  - var: demonessvar
+    key: takeover_day
+    when:
+    - menu choice "May I please have Violet back?" (shown if enemyvar_get_defaultcloth(e_demoness, "panties") == "slimepanties" and flag_list.get_value_prefixnum("event_demoness") >= 4)
+    - not is_crossrelationship("celica_has_demoness_contract")
+    - menu choice "Ok… I promise…"
+    - menu choice "Sign the contract…"
+    - demonessvar_get("takeover_day") != None
+    line: 4862
+  - var: demonessvar
+    key: has_slimegirl
+    when:
+    - menu choice "May I please have Violet back?" (shown if enemyvar_get_defaultcloth(e_demoness, "panties") == "slimepanties" and flag_list.get_value_prefixnum("event_demoness") >= 4)
+    - "'talkchoice' in c_talk_icons"
+    - c_talk_icons['talkchoice'] == 'violet'
+    line: 4879
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - menu choice "May I please have Violet back?" (shown if enemyvar_get_defaultcloth(e_demoness, "panties") == "slimepanties" and flag_list.get_value_prefixnum("event_demoness") >= 4)
+    - "'talkchoice' in c_talk_icons"
+    - c_talk_icons['talkchoice'] == 'violet'
+    line: 4880
+  - var: demonessvar
+    key: times_defeated_consecutively
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (demonessvar_get('takeover_day') != None and demonessvar_get('takeover_day') != int(get_day_num()) and (flag_list.get_value_prefixnum('event_demoness') >= 6) and (enemy_get_hp_perc(get_enemy_player()) > 0.5))
+    - not (demonessvar_get('takeover_day') != None and flag_list.get_value_prefixnum('event_demoness') >= 6 and (enemy_get_hp_perc(get_enemy_player()) <= 0.5))
+    - not (flag_list.has("force_quit_battle"))
+    - is_crossrelationship('celica_has_demoness_contract')
+    - interrupt_trackers('get_times_takeover', e_demoness) != None
+    - interrupt_trackers('get_times_takeover', e_demoness) >= 1
+    - demonessvar_get("times_defeated_consecutively") == None
+    line: 5001
+  - var: demonessvar
+    key: defeat_day
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (demonessvar_get('takeover_day') != None and demonessvar_get('takeover_day') != int(get_day_num()) and (flag_list.get_value_prefixnum('event_demoness') >= 6) and (enemy_get_hp_perc(get_enemy_player()) > 0.5))
+    - not (demonessvar_get('takeover_day') != None and flag_list.get_value_prefixnum('event_demoness') >= 6 and (enemy_get_hp_perc(get_enemy_player()) <= 0.5))
+    - not (flag_list.has("force_quit_battle"))
+    - is_crossrelationship('celica_has_demoness_contract')
+    - interrupt_trackers('get_times_takeover', e_demoness) != None
+    - interrupt_trackers('get_times_takeover', e_demoness) >= 1
+    - demonessvar_get("times_defeated_consecutively") > 1
+    line: 5018
+  - var: demonessvar
+    key: times_defeated
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (demonessvar_get('takeover_day') != None and demonessvar_get('takeover_day') != int(get_day_num()) and (flag_list.get_value_prefixnum('event_demoness') >= 6) and (enemy_get_hp_perc(get_enemy_player()) > 0.5))
+    - not (demonessvar_get('takeover_day') != None and flag_list.get_value_prefixnum('event_demoness') >= 6 and (enemy_get_hp_perc(get_enemy_player()) <= 0.5))
+    - not (flag_list.has("force_quit_battle"))
+    - is_crossrelationship('celica_has_demoness_contract')
+    - interrupt_trackers('get_times_takeover', e_demoness) != None
+    - interrupt_trackers('get_times_takeover', e_demoness) >= 1
+    - demonessvar_get("times_defeated_consecutively") > 1
+    line: 5019
+  - var: demonessvar
+    key: times_defeated_consecutively
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (demonessvar_get('takeover_day') != None and demonessvar_get('takeover_day') != int(get_day_num()) and (flag_list.get_value_prefixnum('event_demoness') >= 6) and (enemy_get_hp_perc(get_enemy_player()) > 0.5))
+    - not (demonessvar_get('takeover_day') != None and flag_list.get_value_prefixnum('event_demoness') >= 6 and (enemy_get_hp_perc(get_enemy_player()) <= 0.5))
+    - not (flag_list.has("force_quit_battle"))
+    - is_crossrelationship('celica_has_demoness_contract')
+    - interrupt_trackers('get_times_takeover', e_demoness) != None
+    - interrupt_trackers('get_times_takeover', e_demoness) >= 1
+    - demonessvar_get("times_defeated_consecutively") > 1
+    line: 5020
+  - var: demonessvar
+    key: times_defeat_discipline_celica
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (demonessvar_get('takeover_day') != None and demonessvar_get('takeover_day') != int(get_day_num()) and (flag_list.get_value_prefixnum('event_demoness') >= 6) and (enemy_get_hp_perc(get_enemy_player()) > 0.5))
+    - not (demonessvar_get('takeover_day') != None and flag_list.get_value_prefixnum('event_demoness') >= 6 and (enemy_get_hp_perc(get_enemy_player()) <= 0.5))
+    - not (flag_list.has("force_quit_battle"))
+    - is_crossrelationship('celica_has_demoness_contract')
+    - interrupt_trackers('get_times_takeover', e_demoness) != None
+    - interrupt_trackers('get_times_takeover', e_demoness) >= 1
+    - demonessvar_get("times_defeated_consecutively") > 1
+    - demonessvar_get("times_defeat_discipline_celica") == None
+    line: 5023
+  - var: demonessvar
+    key: times_defeat_discipline_celica
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (demonessvar_get('takeover_day') != None and demonessvar_get('takeover_day') != int(get_day_num()) and (flag_list.get_value_prefixnum('event_demoness') >= 6) and (enemy_get_hp_perc(get_enemy_player()) > 0.5))
+    - not (demonessvar_get('takeover_day') != None and flag_list.get_value_prefixnum('event_demoness') >= 6 and (enemy_get_hp_perc(get_enemy_player()) <= 0.5))
+    - not (flag_list.has("force_quit_battle"))
+    - is_crossrelationship('celica_has_demoness_contract')
+    - interrupt_trackers('get_times_takeover', e_demoness) != None
+    - interrupt_trackers('get_times_takeover', e_demoness) >= 1
+    - demonessvar_get("times_defeated_consecutively") > 1
+    - not (demonessvar_get("times_defeat_discipline_celica") == None)
+    line: 5025
+  - var: demonessvar
+    key: defeat_day
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (demonessvar_get('takeover_day') != None and demonessvar_get('takeover_day') != int(get_day_num()) and (flag_list.get_value_prefixnum('event_demoness') >= 6) and (enemy_get_hp_perc(get_enemy_player()) > 0.5))
+    - not (demonessvar_get('takeover_day') != None and flag_list.get_value_prefixnum('event_demoness') >= 6 and (enemy_get_hp_perc(get_enemy_player()) <= 0.5))
+    - not (flag_list.has("force_quit_battle"))
+    line: 5044
+  - var: demonessvar
+    key: times_defeated
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (demonessvar_get('takeover_day') != None and demonessvar_get('takeover_day') != int(get_day_num()) and (flag_list.get_value_prefixnum('event_demoness') >= 6) and (enemy_get_hp_perc(get_enemy_player()) > 0.5))
+    - not (demonessvar_get('takeover_day') != None and flag_list.get_value_prefixnum('event_demoness') >= 6 and (enemy_get_hp_perc(get_enemy_player()) <= 0.5))
+    - not (flag_list.has("force_quit_battle"))
+    - demonessvar_get("times_defeated") in [None,0]
+    line: 5046
+  - var: demonessvar
+    key: times_defeated
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (demonessvar_get('takeover_day') != None and demonessvar_get('takeover_day') != int(get_day_num()) and (flag_list.get_value_prefixnum('event_demoness') >= 6) and (enemy_get_hp_perc(get_enemy_player()) > 0.5))
+    - not (demonessvar_get('takeover_day') != None and flag_list.get_value_prefixnum('event_demoness') >= 6 and (enemy_get_hp_perc(get_enemy_player()) <= 0.5))
+    - not (flag_list.has("force_quit_battle"))
+    - not (demonessvar_get("times_defeated") in [None,0])
+    line: 5050
+  - var: demonessvar
+    key: times_defeated_consecutively
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (demonessvar_get('takeover_day') != None and demonessvar_get('takeover_day') != int(get_day_num()) and (flag_list.get_value_prefixnum('event_demoness') >= 6) and (enemy_get_hp_perc(get_enemy_player()) > 0.5))
+    - not (demonessvar_get('takeover_day') != None and flag_list.get_value_prefixnum('event_demoness') >= 6 and (enemy_get_hp_perc(get_enemy_player()) <= 0.5))
+    - not (flag_list.has("force_quit_battle"))
+    - demonessvar_get("times_defeated_consecutively") in [None,0]
+    line: 5052
+  - var: demonessvar
+    key: times_defeated_consecutively
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (demonessvar_get('takeover_day') != None and demonessvar_get('takeover_day') != int(get_day_num()) and (flag_list.get_value_prefixnum('event_demoness') >= 6) and (enemy_get_hp_perc(get_enemy_player()) > 0.5))
+    - not (demonessvar_get('takeover_day') != None and flag_list.get_value_prefixnum('event_demoness') >= 6 and (enemy_get_hp_perc(get_enemy_player()) <= 0.5))
+    - not (flag_list.has("force_quit_battle"))
+    - not (demonessvar_get("times_defeated_consecutively") in [None,0])
+    line: 5054
   items_gained:
   - item: i_talk_stone
     qty: 1
@@ -2317,6 +3001,20 @@ events_demonlustrapon_visits_sleeping_celica:
   id: events_demonlustrapon_visits_sleeping_celica
   file: renpy_events_demonlust.rpy
   line: 328
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:121
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - flag_list.get_value_prefixnum('event_lilith') >= 4
+    - scheduler_has_run('events_lilith_enters_granoria')
+    - scheduler_day_run('events_lilith_enters_granoria') + 4 < int(get_day_num())
+    - interrupt_decide_takeover('wakeup', 'events_demonlustrapon_visits_sleeping_celica', e_demonlust)
+    - count_item(i_luststrapon) > 0
+    - not player_in_onsen()
   story_flags:
   - flag: event_demonlust
     value: 4_sleepfucked_celica
@@ -2324,10 +3022,35 @@ events_demonlustrapon_visits_sleeping_celica:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_demonlust") <= 4
     line: 589
+  var_sets:
+  - var: luststraponvar
+    key: times_sleepfucked_celica
+    when:
+    - pass_time_check_event(scene_name)
+    - luststraponvar_get("times_sleepfucked_celica") == None
+    line: 591
+  - var: luststraponvar
+    key: times_sleepfucked_celica
+    when:
+    - pass_time_check_event(scene_name)
+    - not (luststraponvar_get("times_sleepfucked_celica") == None)
+    line: 593
 events_demonlust_dreamworld:
   id: events_demonlust_dreamworld
   file: renpy_events_demonlust.rpy
   line: 630
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:123
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - flag_list.get_value_prefixnum('event_demonlust') >= 4
+    - interrupt_decide_takeover('wakeup', 'events_demonlust_dreamworld', e_demonlust)
+    - count_item(i_luststrapon) > 0
+    - not player_in_onsen()
   story_flags:
   - flag: event_demonlust
     value: 5_visited_demonlust_dreamworld
@@ -2335,6 +3058,65 @@ events_demonlust_dreamworld:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_demonlust") <= 5
     line: 866
+  var_sets:
+  - var: demonlustvar
+    key: times_visited_demonlust_dreamworld_celica
+    when:
+    - pass_time_check_event(scene_name)
+    - demonlustvar_get("times_visited_demonlust_dreamworld_celica") == None
+    line: 868
+  - var: demonlustvar
+    key: times_visited_demonlust_dreamworld_celica
+    when:
+    - pass_time_check_event(scene_name)
+    - not (demonlustvar_get("times_visited_demonlust_dreamworld_celica") == None)
+    line: 870
+  - var: demonlustvar
+    key: demonlust_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - not flag_list.has("force_quit_battle")
+    - demonlustvar_get("demonlust_total_battles_lost") == None
+    line: 925
+  - var: demonlustvar
+    key: demonlust_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - not flag_list.has("force_quit_battle")
+    - not (demonlustvar_get("demonlust_total_battles_lost") == None)
+    line: 927
+  - var: demonlustvar
+    key: demonlust_day_battle_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - not flag_list.has("force_quit_battle")
+    line: 928
+  - var: demonlustvar
+    key: demonlust_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - not (not flag_list.has("force_quit_battle"))
+    - demonlustvar_get("demonlust_total_battles_won") == None
+    line: 960
+  - var: demonlustvar
+    key: demonlust_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - not (not flag_list.has("force_quit_battle"))
+    - not (demonlustvar_get("demonlust_total_battles_won") == None)
+    line: 962
+  - var: demonlustvar
+    key: demonlust_day_battle_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - not (not flag_list.has("force_quit_battle"))
+    line: 963
   items_gained:
   - item: i_demonlustbra
     qty: 1
@@ -2496,6 +3278,17 @@ events_demoness_mirror_doppelganger:
     - scheduler_has_run('events_demoness_masquerade_frustration')
     - affinity_get(e_demoness) >= 5.9
     source: scheduler.rpy:321
+  var_sets:
+  - var: demonessvar
+    key: mirror_image
+    when:
+    - pass_time_check_event(scene_name)
+    line: 101
+  - var: doppelgangervar
+    key: copyarms
+    when:
+    - pass_time_check_event(scene_name)
+    line: 325
   cross_flags:
   - flag: celica_knows_domeneas_name
     when:
@@ -2519,6 +3312,65 @@ events_doppelganger_returns:
   id: events_doppelganger_returns
   file: renpy_events_doppelganger.rpy
   line: 945
+  var_sets:
+  - var: doppelgangervar
+    key: copyarms
+    when:
+    - pass_time_check_event(scene_name)
+    line: 1001
+  - var: doppelgangervar
+    key: doppelganger_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - doppelgangervar_get("doppelganger_total_battles_lost") == None
+    line: 1131
+  - var: doppelgangervar
+    key: doppelganger_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - not (doppelgangervar_get("doppelganger_total_battles_lost") == None)
+    line: 1133
+  - var: doppelgangervar
+    key: doppelganger_day_battle_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    line: 1134
+  - var: doppelgangervar
+    key: doppelganger_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - doppelgangervar_get("doppelganger_total_battles_won") == None
+    line: 1188
+  - var: doppelgangervar
+    key: doppelganger_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - not (doppelgangervar_get("doppelganger_total_battles_won") == None)
+    line: 1190
+  - var: doppelgangervar
+    key: doppelganger_day_battle_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    line: 1191
+  - var: doppelgangervar
+    key: choice
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - has_grab(victim=get_enemy_player(),where="grab_hugkissdoppel")
+    line: 1211
+  - var: doppelgangervar
+    key: copyarms
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    line: 1268
   story_flags:
   - flag: event_doppelganger
     value: 1_fought_doppelganger
@@ -2537,6 +3389,66 @@ doppelganger_mirror_play:
   id: doppelganger_mirror_play
   file: renpy_events_doppelganger.rpy
   line: 1413
+  var_sets:
+  - var: doppelgangervar
+    key: copyarms
+    when:
+    - not scene("is_active") or ("choice_history_list" in main_vars["doppelgangervars"] and len(main_vars["doppelgangervars"]["choice_history_list"]) == 0) or "choice_history_list" not in main_vars["doppelgangervars"]
+    - not doppelgangervar_get("copyarms")
+    line: 1431
+  - var: doppelgangervar
+    key: choice
+    line: 1504
+  - var: doppelgangervar
+    key: choice
+    when:
+    - doppelgangervar_get("choice") == "admire"
+    line: 1514
+  - var: doppelgangervar
+    key: choice
+    when:
+    - doppelgangervar_get("choice") == "admire"
+    - doppelgangervar_get("choice") not in [2,9]
+    line: 1544
+  - var: doppelgangervar
+    key: choice
+    when:
+    - doppelgangervar_get("choice") == "wear_attireset"
+    line: 1591
+  - var: doppelgangervar
+    key: choice
+    when:
+    - doppelgangervar_get("choice") == "wear_attireset"
+    - not (doppelgangervar_get("choice") == "Succubus")
+    line: 1610
+  - var: doppelgangervar
+    key: choice
+    when:
+    - doppelgangervar_get("choice") == "fondle_breasts"
+    line: 1677
+  - var: doppelgangervar
+    key: choice
+    when:
+    - doppelgangervar_get("choice") == "masturbate"
+    line: 1744
+  - var: doppelgangervar
+    key: choice
+    when:
+    - doppelgangervar_get("choice") == "masturbate"
+    - bottom_is_naked_or_pantypull()
+    line: 1752
+  - var: doppelgangervar
+    key: choice
+    when:
+    - doppelgangervar_get("choice") == "masturbate"
+    - not (bottom_is_naked_or_pantypull())
+    line: 1754
+  - var: doppelgangervar
+    key: choice
+    when:
+    - doppelgangervar_get("choice") == "masturbate"
+    - not (doppelgangervar_get("choice") in [3,4,5,6])
+    line: 1797
   leads_to:
   - event: events_sayer
     when:
@@ -2552,6 +3464,33 @@ doppelmirror_check:
   id: doppelmirror_check
   file: renpy_events_doppelganger.rpy
   line: 1948
+  var_sets:
+  - var: doppelgangervar
+    key: copyarms
+    when:
+    - menu choice "Yes"
+    - menu choice "Strike a pose."
+    - doppelmirror_dict['interaction_mishappens_count'] >= 40
+    - flag_list.get_value_prefixnum('event_doppelganger') >= 2
+    line: 2112
+  - var: demonessvar
+    key: mirror_image
+    when:
+    - "False"
+    - get_location() == l_keep_chamber
+    line: 2178
+  - var: doppelgangervar
+    key: mirror
+    when:
+    - "False"
+    - get_location() == l_keep_chamber
+    line: 2191
+  - var: doppelgangervar
+    key: copyarms
+    when:
+    - "False"
+    - get_location() == l_keep_chamber
+    line: 2203
   leads_to:
   - event: events_doppelganger_returns
     when:
@@ -2587,6 +3526,23 @@ doppelganger_talk:
     line: 2426
   - event: events_talk_end
     line: 2460
+  var_sets:
+  - var: doppelgangervar
+    key: choice
+    when:
+    - get_enemy_player() == e_celica
+    - menu choice "Talk"
+    - get_enemy_player() in celica_enemies()
+    line: 2292
+  - var: doppelgangervar
+    key: copyarms
+    when:
+    - get_enemy_player() == e_celica
+    - menu choice "Talk"
+    - "'convince_times' in c_talk_icons"
+    - c_talk_icons['convince_times'] >= 5
+    - menu choice "Yes…"
+    line: 2412
 events_drylia_first_visit:
   id: events_drylia_first_visit
   file: renpy_events_drylia.rpy
@@ -3070,6 +4026,36 @@ events_second_masquerade_party_with_edgar:
     - pass_time_check_event(scene_name)
     - menu choice "No…"
     line: 1498
+  var_sets:
+  - var: masqueradevar
+    key: times_party
+    when:
+    - pass_time_check_event(scene_name)
+    - masqueradevar_get("times_party") == None
+    line: 1907
+  - var: masqueradevar
+    key: times_party
+    when:
+    - pass_time_check_event(scene_name)
+    - not (masqueradevar_get("times_party") == None)
+    line: 1909
+  - var: masqueradevar
+    key: party_day
+    when:
+    - pass_time_check_event(scene_name)
+    line: 1910
+  - var: masqueradevar
+    key: times_party_today
+    when:
+    - pass_time_check_event(scene_name)
+    - masqueradevar_get("times_party_today") != None
+    line: 1912
+  - var: masqueradevar
+    key: times_party_today
+    when:
+    - pass_time_check_event(scene_name)
+    - not (masqueradevar_get("times_party_today") != None)
+    line: 1914
 edgar_talk:
   id: edgar_talk
   file: renpy_events_edgar.rpy
@@ -3113,6 +4099,18 @@ events_puppet_meets_eeris:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_eeris") <= 1
     line: 791
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:433
+    when:
+    - inenemy in [e_icearmor,None]
+    - flag_list.get_value_prefixnum('event_eeris') == 0
+    - flag_list.get_value_prefixnum('event_eeris') == 0
+    - flag_list.get_value_prefixnum('event_vivi') >= 3
+    - flag_list.get_value_prefixnum('event_icearmor') >= 6
+    - affinity_get(e_vivi) >= 2.1
+    - scheduler_has_run('events_glace_and_vivi_mansion_maid')
+    - pass_time_check_event("events_puppet_meets_eeris")
 events_eeris_likes_celica:
   id: events_eeris_likes_celica
   file: renpy_events_eeris.rpy
@@ -3142,6 +4140,17 @@ events_eeris_likes_celica:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_eeris") <= 2
     line: 2404
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:436
+    when:
+    - inenemy in [e_icearmor,None]
+    - flag_list.get_value_prefixnum('event_eeris') == 1
+    - affinity_get(e_vivi) == 2.9
+    - affinity_get(e_icearmor) == 3.9
+    - scheduler_has_run('events_puppet_meets_eeris')
+    - scheduler_day_run('events_puppet_meets_eeris') + 1 < int(get_day_num())
+    - pass_time_check_event("events_eeris_likes_celica")
 eeris_talk:
   id: eeris_talk
   file: renpy_events_eeris.rpy
@@ -3283,6 +4292,41 @@ events_elith_fight:
   id: events_elith_fight
   file: renpy_events_elith.rpy
   line: 1071
+  var_sets:
+  - var: elithvar
+    key: elith_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - elithvar_get("elith_total_battles_lost") == None
+    line: 1111
+  - var: elithvar
+    key: elith_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - not (elithvar_get("elith_total_battles_lost") == None)
+    line: 1113
+  - var: elithvar
+    key: elith_day_battle_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    line: 1114
+  - var: elithvar
+    key: elith_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - elithvar_get("elith_total_battles_won") == None
+    line: 1175
+  - var: elithvar
+    key: elith_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - not (elithvar_get("elith_total_battles_won") == None)
+    line: 1177
+  - var: elithvar
+    key: elith_day_battle_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    line: 1178
   items_gained:
   - item: i_cephrinaeye
     qty: 1
@@ -3496,6 +4540,10 @@ events_ghost_first_possess:
   id: events_ghost_first_possess
   file: renpy_events_eventviewer.rpy
   line: 26
+  var_sets:
+  - var: ghostvar
+    key: times_takeover
+    line: 32
 events_find_forest_fairy_tree:
   id: events_find_forest_fairy_tree
   file: renpy_events_eventviewer.rpy
@@ -3514,6 +4562,10 @@ events_ghost_second_possess:
   id: events_ghost_second_possess
   file: renpy_events_eventviewer.rpy
   line: 53
+  var_sets:
+  - var: ghostvar
+    key: times_takeover
+    line: 59
 obelisk_check:
   id: obelisk_check
   file: renpy_events_eventviewer.rpy
@@ -3534,6 +4586,225 @@ new_context_viewer:
   id: new_context_viewer
   file: renpy_events_eventviewer.rpy
   line: 177
+  var_sets:
+  - var: cephrinavar
+    key: rem_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "celica_is_not_possessed"
+    line: 763
+  - var: cephrinavar
+    key: add_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "celica_is_cephrinapossessed"
+    line: 791
+  - var: cephrinavar
+    key: rem_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "celica_is_not_cephrinapossessed"
+    line: 807
+  - var: cephrinavar
+    key: rem_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "celestian_is_not_possessed"
+    line: 930
+  - var: cephrinavar
+    key: rem_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "cephrina_is_not_possessing"
+    - enemy_victim_area[0] == e_cephrina
+    line: 1105
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_is_disabled"
+    - slimegirlvar_get("slimesuit") == "enabled"
+    line: 1118
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_is_enabled"
+    - icearmorvar_get("icearmor") == "enabled"
+    line: 1121
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_is_enabled"
+    - slimegirlvar_get("slimesuit") != "enabled"
+    line: 1123
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_is_normal"
+    - slimegirlvar_get("slimesuittype") != "normal"
+    line: 1126
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_is_normal"
+    - slimegirlvar_get("slimesuittype") != "normal"
+    - icearmorvar_get("icearmor") == "enabled"
+    line: 1128
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_is_full"
+    - slimegirlvar_get("slimesuittype") != "full"
+    line: 1131
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_is_full"
+    - slimegirlvar_get("slimesuittype") != "full"
+    - icearmorvar_get("icearmor") == "enabled"
+    line: 1133
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_is_panties"
+    - slimegirlvar_get("slimesuittype") != "panties"
+    line: 1136
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_is_panties"
+    - slimegirlvar_get("slimesuittype") != "panties"
+    - icearmorvar_get("icearmor") == "enabled"
+    line: 1138
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_is_latex"
+    - slimegirlvar_get("slimesuittype") != "latex"
+    line: 1141
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_is_latex"
+    - slimegirlvar_get("slimesuittype") != "latex"
+    - icearmorvar_get("icearmor") == "enabled"
+    line: 1143
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - is_string(listitem)
+    - listitem == "slimesuit_latex_level_zero"
+    - slimegirlvar_get('slimesuit') == 'enabled'
+    - slimegirlvar_get('slimesuittype') == 'latex'
+    line: 1146
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - is_string(listitem)
+    - listitem == "icearmor_is_disabled"
+    - icearmorvar_get("icearmor") == "enabled"
+    line: 1149
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - is_string(listitem)
+    - listitem == "icearmor_is_disabled_but_keep"
+    - icearmorvar_get("icearmor") == "enabled"
+    line: 1152
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - is_string(listitem)
+    - listitem == "icearmor_is_full"
+    line: 1154
+  - var: icearmorvar
+    key: icearmortype
+    when:
+    - is_string(listitem)
+    - listitem == "icearmor_is_full"
+    - icearmorvar_get("icearmortype") != "full"
+    line: 1156
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - is_string(listitem)
+    - listitem == "icearmor_is_full"
+    - icearmorvar_get("icearmortype") != "full"
+    - slimegirlvar_get("slimesuit") == "enabled"
+    line: 1158
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - is_string(listitem)
+    - listitem == "icearmor_is_panties"
+    line: 1160
+  - var: icearmorvar
+    key: icearmortype
+    when:
+    - is_string(listitem)
+    - listitem == "icearmor_is_panties"
+    - icearmorvar_get("icearmortype") != "panties"
+    line: 1162
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - is_string(listitem)
+    - listitem == "icearmor_is_panties"
+    - icearmorvar_get("icearmortype") != "panties"
+    - slimegirlvar_get("slimesuit") == "enabled"
+    line: 1164
+  - var: cephrinavar
+    key: rem_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "evie_is_not_possessed"
+    line: 1188
+  - var: cephrinavar
+    key: add_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "evie_is_cephrinapossessed"
+    line: 1190
+  - var: cephrinavar
+    key: rem_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "evie_is_not_cephrinapossessed"
+    line: 1192
+  - var: cephrinavar
+    key: add_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "succubus_is_cephrinapossessed"
+    line: 1201
+  - var: cephrinavar
+    key: rem_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "succubus_is_not_cephrinapossessed"
+    line: 1203
+  - var: cephrinavar
+    key: add_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "selena_is_cephrinapossessed"
+    line: 1212
+  - var: cephrinavar
+    key: rem_mindtakeover
+    when:
+    - is_string(listitem)
+    - listitem == "selena_is_not_cephrinapossessed"
+    line: 1214
 events_evie_decide_hunt_demon:
   id: events_evie_decide_hunt_demon
   file: renpy_events_evie.rpy
@@ -3545,6 +4816,9 @@ events_evie_decide_hunt_demon:
     conditions:
     - scheduler_has_run('events_guild_count_invite')
     source: scheduler.rpy:71
+  launched_from:
+  - from: null
+    source: renpy_events_barkeeper.rpy:1478
   story_flags:
   - flag: event_evie
     value: 5_decide_hunt_demon
@@ -3563,6 +4837,9 @@ events_evie_learn_dred_valley:
     conditions:
     - scheduler_has_run('events_evie_decide_hunt_demon')
     source: scheduler.rpy:73
+  launched_from:
+  - from: null
+    source: renpy_events_barkeeper.rpy:1478
   unlocks:
   - area: l_travelercamp
     when:
@@ -3590,6 +4867,9 @@ events_evie_darkwoods_firstvisit:
     conditions:
     - scheduler_has_run('events_traveler_first_meet')
     source: scheduler.rpy:79
+  launched_from:
+  - from: null
+    source: renpy_events_barkeeper.rpy:1479
 events_evie_monster_molest:
   id: events_evie_monster_molest
   file: renpy_events_evie.rpy
@@ -3733,6 +5013,12 @@ events_celica_straponfucks_evie:
     when:
     - pass_time_check_event(scene_name)
     line: 3036
+  var_sets:
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - pass_time_check_event(scene_name)
+    line: 3085
   cross_flags:
   - flag: nel_straponfucks_evie
     when:
@@ -3854,6 +5140,10 @@ evie_talk:
     - get_enemy_player() == e_celica
     - menu choice "About that magic spellbook…" (shown if count_item(i_spellbook_cleanse_dummy) > 0)
     line: 3879
+  var_sets:
+  - var: evievar
+    key: talk_day
+    line: 3915
 explore_find:
   id: explore_find
   file: renpy_events_explore_find.rpy
@@ -3911,6 +5201,11 @@ events_find_forest_fairy:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_fairy") == 2
     line: 92
+  launched_from:
+  - from: events_toystore_dwarf_meet
+    source: renpy_events_toymaker.rpy:225
+    when:
+    - pass_time_check_event(scene_name)
 events_enable_rest_fairytree:
   id: events_enable_rest_fairytree
   file: renpy_events_fairy.rpy
@@ -4174,6 +5469,10 @@ events_marauder_lighthouse_stakeout:
     when:
     - slimegirlvar_get("latex_level") != 2
     line: 856
+  var_sets:
+  - var: slimegirlvar
+    key: latex_level
+    line: 1573
   story_flags:
   - flag: event_fargrim
     value: 11_completed_lighthouse_stakeout
@@ -4207,6 +5506,10 @@ events_marauder_dwarf_crown_heist:
     when:
     - flag_list.get_value_prefixnum("event_joanna") <= 2
     line: 2500
+  var_sets:
+  - var: slimegirlvar
+    key: latex_level
+    line: 2502
 allytalk_fargrim:
   id: allytalk_fargrim
   file: renpy_events_fargrim.rpy
@@ -4463,6 +5766,29 @@ events_celica_masturbatesbed_faylen:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_faylen") <= 6
     line: 1793
+  var_sets:
+  - var: faylenvar
+    key: times_use_dildo
+    when:
+    - pass_time_check_event(scene_name)
+    - faylenvar_get("times_use_dildo") == None
+    line: 1796
+  - var: faylenvar
+    key: times_use_dildo
+    when:
+    - pass_time_check_event(scene_name)
+    - not (faylenvar_get("times_use_dildo") == None)
+    line: 1798
+  - var: faylenvar
+    key: use_dildo_day
+    when:
+    - pass_time_check_event(scene_name)
+    line: 1799
+  - var: celicavar
+    key: use_dildo_day
+    when:
+    - pass_time_check_event(scene_name)
+    line: 1800
 events_celica_dresses_faylen_body:
   id: events_celica_dresses_faylen_body
   file: renpy_events_faylen.rpy
@@ -4521,6 +5847,17 @@ events_nel_tribadism_celicafaylen:
     when:
     - pass_time_check_event(scene_name)
     line: 2733
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:488
+    when:
+    - inenemy in [e_celica,None]
+    - enemy_get_possession_status(e_faylen) == s_possessioncelica
+    - enemy_get_possession_status(e_celica) == s_possessionnel
+    - is_crossrelationship('nel_tribadism_faylen')
+    - scheduler_day_run('events_nel_tribadism_celicafaylen') + 1 < int(get_day_num())
+    - location_is_bed_or_bedroom(current_location)
+    - pass_time_check_event("events_nel_tribadism_celicafaylen")
 events_nel_teaches_celica_spirit_expulsion:
   id: events_nel_teaches_celica_spirit_expulsion
   file: renpy_events_faylen.rpy
@@ -5474,6 +6811,43 @@ genie_acts:
     - flag_list.get_value_prefixnum('event_ghost') >= 6
     - clothes_is_naked()
     line: 3108
+  var_sets:
+  - var: genievar
+    key: choice
+    when:
+    - enemy_has_status(e_celica,s_possessiongenie)
+    line: 3126
+  - var: genievar
+    key: choice
+    when:
+    - enemy_has_status(e_celica,s_possessiongenie)
+    - genievar_get("choice") == "admire"
+    line: 3141
+  - var: genievar
+    key: choice
+    when:
+    - enemy_has_status(e_celica,s_possessiongenie)
+    - genievar_get("choice") == "wear_attireset"
+    line: 3195
+  - var: genievar
+    key: choice
+    when:
+    - enemy_has_status(e_celica,s_possessiongenie)
+    - genievar_get("choice") == "fondle_breasts"
+    line: 3260
+  - var: genievar
+    key: choice
+    when:
+    - enemy_has_status(e_celica,s_possessiongenie)
+    - genievar_get("choice") == "masturbate"
+    line: 3325
+  - var: genievar
+    key: choice
+    when:
+    - enemy_has_status(e_celica,s_possessiongenie)
+    - genievar_get("choice") == "masturbate"
+    - get_enemy_player() == e_celica
+    line: 3412
 event_genie_action:
   id: event_genie_action
   file: renpy_events_genie.rpy
@@ -5599,6 +6973,18 @@ events_nel_first_shop_while_sleeping:
   id: events_nel_first_shop_while_sleeping
   file: renpy_events_ghost.rpy
   line: 1816
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:90
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - affinity_get(e_ghost) == 6.9
+    - main_vars['coins'] >= 350
+    - nel_can_possess_celica()
+    - not player_in_onsen()
   affinity:
   - character: e_ghost
     op: dec
@@ -5616,6 +7002,18 @@ events_nel_first_stole_body:
   id: events_nel_first_stole_body
   file: renpy_events_ghost.rpy
   line: 2002
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:92
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - affinity_get(e_ghost) == 7.9
+    - main_vars['coins'] >= 400
+    - nel_can_possess_celica()
+    - not player_in_onsen()
   items_gained:
   - item: i_pinkbriefs
     qty: 1
@@ -5630,6 +7028,27 @@ events_nel_meets_slimegirl_firsttime:
   id: events_nel_meets_slimegirl_firsttime
   file: renpy_events_ghost.rpy
   line: 2268
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:98
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - not scheduler_has_run('events_nel_meets_slimegirl_firsttime')
+    - flag_list.get_value_prefixnum('event_ghost') >= 5
+    - flag_list.get_value_prefixnum('event_slimegirl') >= 6
+    - slimegirlvar_get('slimesuit') != 'enabled'
+    - is_crossrelationship('nel_saw_violet_at_celica_home')
+    - is_crossrelationship('violet_saw_nel_possess_celica')
+    - not enemyvar_get_defaultcloth(e_demoness, 'panties') == 'slimepanties'
+    - nel_can_possess_celica()
+    - not player_in_onsen()
+  var_sets:
+  - var: slimegirlvar
+    key: slimesuit
+    line: 2524
   affinity:
   - character: e_ghost
     op: inc
@@ -5641,6 +7060,19 @@ events_nel_stole_body_again:
   id: events_nel_stole_body_again
   file: renpy_events_ghost.rpy
   line: 2595
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:94
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - affinity_get(e_ghost) == 8.9
+    - flag_list.get_value_prefixnum('event_ghost') == 7
+    - relationship_is_status_normal(e_galiene) == 'normal'
+    - nel_can_possess_celica()
+    - not player_in_onsen()
   items_gained:
   - item: i_spirit_stone
     qty: 1
@@ -5704,6 +7136,21 @@ events_nel_teaches_first_possession:
   id: events_nel_teaches_first_possession
   file: renpy_events_ghost.rpy
   line: 3916
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:96
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - affinity_get(e_ghost) == 9.9
+    - flag_list.get_value_prefixnum('event_ghost') == 9
+    - scheduler_has_run('events_nels_second_ghost_training')
+    - flag_list.get_value_prefixnum('event_puppet') == 2
+    - flag_list.get_value_prefixnum('event_toymaker') == 6
+    - nel_can_possess_celica()
+    - not player_in_onsen()
   items_gained:
   - item: i_nightcap
     qty: 1
@@ -5760,6 +7207,12 @@ events_discuss_nels_past:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_ghost") <= 12
     line: 4911
+  var_sets:
+  - var: ghostvar
+    key: nel_change_clothes
+    when:
+    - pass_time_check_event(scene_name)
+    line: 4912
 events_nel_learns_celica_is_celestian:
   id: events_nel_learns_celica_is_celestian
   file: renpy_events_ghost.rpy
@@ -5788,6 +7241,12 @@ events_nel_teases_celica_meditation:
     when:
     - pass_time_check_event(scene_name)
     line: 5125
+  var_sets:
+  - var: ghostvar
+    key: onsen_meditation_interfere
+    when:
+    - pass_time_check_event(scene_name)
+    line: 5126
 events_nelica_teases_faylen_meditation:
   id: events_nelica_teases_faylen_meditation
   file: renpy_events_ghost.rpy
@@ -5801,6 +7260,12 @@ events_nelica_teases_faylen_meditation:
     when:
     - pass_time_check_event(scene_name)
     line: 5536
+  var_sets:
+  - var: ghostvar
+    key: onsen_meditation_interfere
+    when:
+    - pass_time_check_event(scene_name)
+    line: 5325
 events_nel_becomes_celestian:
   id: events_nel_becomes_celestian
   file: renpy_events_ghost.rpy
@@ -5884,6 +7349,31 @@ nel_acts:
   id: nel_acts
   file: renpy_events_ghost.rpy
   line: 6600
+  var_sets:
+  - var: ghostvar
+    key: nel_decide
+    when:
+    - get_enemy_player() == e_celica
+    - enemy_has_status(e_celica, s_possessionnel)
+    - not (interrupt_trackers("get_times_takeover",e_ghost) in [1,2,3])
+    - scheduler_is_scheduled(possessedevent)
+    - not scheduler_has_run(possessedevent)
+    - pass_time_check_event(possessedevent)
+    - scheduler_get_schedule_location(possessedevent) != None
+    - dynamic_location(varname=scheduler_get_schedule_location(possessedevent)) != None
+    line: 6672
+  - var: ghostvar
+    key: nel_decide
+    when:
+    - get_enemy_player() == e_celica
+    - enemy_has_status(e_celica, s_possessionnel)
+    - not (interrupt_trackers("get_times_takeover",e_ghost) in [1,2,3])
+    - scheduler_is_scheduled(possessedevent)
+    - not scheduler_has_run(possessedevent)
+    - pass_time_check_event(possessedevent)
+    - scheduler_get_schedule_location(possessedevent) != None
+    - not (dynamic_location(varname=scheduler_get_schedule_location(possessedevent)) != None)
+    line: 6674
   leads_to:
   - event: events_sayer
     when:
@@ -5923,6 +7413,20 @@ event_use_dildo_with_nel:
   achievements:
   - name: Nel's Toy
     line: 6884
+  var_sets:
+  - var: celicavar
+    key: use_dildo_day
+    line: 6900
+  - var: celicavar
+    key: times_use_dildo
+    when:
+    - celicavar_get("times_use_dildo") == None
+    line: 6902
+  - var: celicavar
+    key: times_use_dildo
+    when:
+    - not (celicavar_get("times_use_dildo") == None)
+    line: 6904
   affinity:
   - character: e_ghost
     op: inc
@@ -5934,6 +7438,16 @@ events_nel_leave_btn_possess:
   id: events_nel_leave_btn_possess
   file: renpy_events_ghost.rpy
   line: 6950
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:394
+    when:
+    - inenemy in [e_ghost,None]
+    - not not nel_can_possess_celica()
+    - not not get_location_npc_list(in_location=get_location()) in [[], [e_ghost]]
+    - len(scheduler_get_possession_event_scheduled_list()) > 0
+    - flag_list.get_value_prefixnum('event_ghost') >= 5
+    - pass_time_check_event("events_nel_leave_btn_possess")
 events_nel_leave_btn_possess_masturbate:
   id: events_nel_leave_btn_possess_masturbate
   file: renpy_events_ghost.rpy
@@ -5997,6 +7511,35 @@ events_nel_leave_btn_possess_masturbate:
     when:
     - events_nel_leave_btn_possess_tmp == "nel_violet_teamup"
     line: 7179
+  var_sets:
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - events_nel_leave_btn_possess_tmp == "nel_violet_teamup"
+    - slimegirlvar_get("slimesuittype") != before_slimesui_type
+    line: 7209
+  - var: slimegirlvar
+    key: times_molest_celica_with_nel
+    when:
+    - events_nel_leave_btn_possess_tmp == "nel_violet_teamup"
+    - slimegirlvar_get("times_molest_celica_with_nel") == None
+    line: 7213
+  - var: slimegirlvar
+    key: times_molest_celica_with_nel
+    when:
+    - events_nel_leave_btn_possess_tmp == "nel_violet_teamup"
+    - not (slimegirlvar_get("times_molest_celica_with_nel") == None)
+    line: 7215
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:456
+    when:
+    - inenemy in [e_ghost,None]
+    - not affinity_get(e_ghost) < 7
+    - not (ghostvar_get('takeover_day') == int(get_day_num()) and get_kitsuneshrine_value(e_celica, e_ghost) <= 0)
+    - not not nel_can_possess_celica()
+    - not not get_location_npc_list(in_location=current_location) in [[], [e_ghost]]
+    - pass_time_check_event("events_nel_leave_btn_possess_masturbate")
 events_nel_recruits:
   id: events_nel_recruits
   file: renpy_events_ghost.rpy
@@ -6012,6 +7555,35 @@ events_nel_recruits:
     - any_ally_can_be_recruited_by_nel()
     - relationship_can_be_recruited(e_ghost,e_evie)
     line: 7519
+  var_sets:
+  - var: ghostvar
+    key: times_recruited_galiene
+    when:
+    - any_ally_can_be_recruited_by_nel()
+    - relationship_can_be_recruited(e_ghost,e_galiene)
+    - ghostvar_get("times_recruited_galiene") == None
+    line: 7423
+  - var: ghostvar
+    key: times_recruited_galiene
+    when:
+    - any_ally_can_be_recruited_by_nel()
+    - relationship_can_be_recruited(e_ghost,e_galiene)
+    - not (ghostvar_get("times_recruited_galiene") == None)
+    line: 7425
+  - var: ghostvar
+    key: times_recruited_evie
+    when:
+    - any_ally_can_be_recruited_by_nel()
+    - relationship_can_be_recruited(e_ghost,e_evie)
+    - ghostvar_get("times_recruited_evie") == None
+    line: 7521
+  - var: ghostvar
+    key: times_recruited_evie
+    when:
+    - any_ally_can_be_recruited_by_nel()
+    - relationship_can_be_recruited(e_ghost,e_evie)
+    - not (ghostvar_get("times_recruited_evie") == None)
+    line: 7523
 events_nel_unrecruits:
   id: events_nel_unrecruits
   file: renpy_events_ghost.rpy
@@ -6020,6 +7592,27 @@ call_nel:
   id: call_nel
   file: renpy_events_ghost.rpy
   line: 7738
+  var_sets:
+  - var: ghostvar
+    key: times_called_unpossess_glace
+    when:
+    - get_first_npc_enemy() == e_celica
+    - get_second_npc_enemy() == None
+    - enemy_has_status(e_celica, s_possessionglace)
+    - ally_count() == 0
+    - nel_is_called_unpossess_glace()
+    - ghostvar_get("times_called_unpossess_glace") == None
+    line: 7768
+  - var: ghostvar
+    key: times_called_unpossess_glace
+    when:
+    - get_first_npc_enemy() == e_celica
+    - get_second_npc_enemy() == None
+    - enemy_has_status(e_celica, s_possessionglace)
+    - ally_count() == 0
+    - nel_is_called_unpossess_glace()
+    - not (ghostvar_get("times_called_unpossess_glace") == None)
+    line: 7770
   leads_to:
   - event: events_sayer
     line: 7875
@@ -6050,6 +7643,16 @@ allytalk_ghost:
     line: 7935
   - event: events_talk_end
     line: 7940
+  var_sets:
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - menu choice "I think I should go alone for now…"
+    - c_enemy == e_celica
+    - slimegirlvar_get('slimesuit') == 'enabled'
+    - slimegirlvar_get('slimesuittype') == 'latex'
+    - slimegirlvar_get('latex_level') > 0
+    line: 7898
 ghost_talk:
   id: ghost_talk
   file: renpy_events_ghost.rpy
@@ -6220,6 +7823,320 @@ ghost_talk:
     line: 8931
   - event: events_talk_end
     line: 9069
+  var_sets:
+  - var: ghostvar
+    key: times_takeover
+    when:
+    - interrupt_trackers("get_times_takeover",e_ghost) == None
+    line: 7946
+  - var: ghostvar
+    key: times_defeated
+    when:
+    - ghostvar_get("times_defeated") == None
+    line: 7948
+  - var: ghostvar
+    key: called_unpossess_glace_day
+    when:
+    - not player_in_onsen(c_enemy)
+    - not (c_enemy == e_celica and get_enemy_player() != e_celica and is_npc_at_location(e_celica, get_location()))
+    - not c_enemy == e_faylen
+    - get_enemy_player() != e_celica
+    - menu choice "Tell her that Glace took your body." (shown if enemy_has_status(e_celica,s_possessionglace) and flag_list.get_value_prefixnum("event_icearmor")>=2)
+    line: 8194
+  - var: ghostvar
+    key: defeat_day
+    when:
+    - not player_in_onsen(c_enemy)
+    - not (c_enemy == e_celica and get_enemy_player() != e_celica and is_npc_at_location(e_celica, get_location()))
+    - not c_enemy == e_faylen
+    - get_enemy_player() == e_celica
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (is_status(s_possessionnel))
+    line: 8867
+  - var: ghostvar
+    key: times_defeated
+    when:
+    - not player_in_onsen(c_enemy)
+    - not (c_enemy == e_celica and get_enemy_player() != e_celica and is_npc_at_location(e_celica, get_location()))
+    - not c_enemy == e_faylen
+    - get_enemy_player() == e_celica
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (is_status(s_possessionnel))
+    - flag_list.get_value_prefixnum("event_ghost") < 3
+    - ghostvar_get("times_defeated") == None
+    line: 8874
+  - var: ghostvar
+    key: times_defeated
+    when:
+    - not player_in_onsen(c_enemy)
+    - not (c_enemy == e_celica and get_enemy_player() != e_celica and is_npc_at_location(e_celica, get_location()))
+    - not c_enemy == e_faylen
+    - get_enemy_player() == e_celica
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (is_status(s_possessionnel))
+    - flag_list.get_value_prefixnum("event_ghost") < 3
+    - not (ghostvar_get("times_defeated") == None)
+    line: 8876
+  - var: ghostvar
+    key: times_defeated
+    when:
+    - not player_in_onsen(c_enemy)
+    - not (c_enemy == e_celica and get_enemy_player() != e_celica and is_npc_at_location(e_celica, get_location()))
+    - not c_enemy == e_faylen
+    - get_enemy_player() == e_celica
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (is_status(s_possessionnel))
+    - not (flag_list.get_value_prefixnum("event_ghost") < 3)
+    - ghostvar_get("times_defeated") == None
+    line: 8894
+  - var: ghostvar
+    key: times_defeated
+    when:
+    - not player_in_onsen(c_enemy)
+    - not (c_enemy == e_celica and get_enemy_player() != e_celica and is_npc_at_location(e_celica, get_location()))
+    - not c_enemy == e_faylen
+    - get_enemy_player() == e_celica
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (is_status(s_possessionnel))
+    - not (flag_list.get_value_prefixnum("event_ghost") < 3)
+    - not (ghostvar_get("times_defeated") == None)
+    line: 8896
+  - var: ghostvar
+    key: defeat_day
+    when:
+    - not player_in_onsen(c_enemy)
+    - not (c_enemy == e_celica and get_enemy_player() != e_celica and is_npc_at_location(e_celica, get_location()))
+    - not c_enemy == e_faylen
+    - get_enemy_player() == e_celica
+    - menu choice "Fight her!" (shown if interrupt_trackers("get_times_takeover",e_ghost) == 0 and c_enemy == e_ghost)
+    - not (is_status(s_possessionnel))
+    line: 8936
+  - var: ghostvar
+    key: times_defeated
+    when:
+    - not player_in_onsen(c_enemy)
+    - not (c_enemy == e_celica and get_enemy_player() != e_celica and is_npc_at_location(e_celica, get_location()))
+    - not c_enemy == e_faylen
+    - get_enemy_player() == e_celica
+    - menu choice "Fight her!" (shown if interrupt_trackers("get_times_takeover",e_ghost) == 0 and c_enemy == e_ghost)
+    - not (is_status(s_possessionnel))
+    - ghostvar_get("times_defeated") == None
+    line: 8942
+  - var: ghostvar
+    key: times_defeated
+    when:
+    - not player_in_onsen(c_enemy)
+    - not (c_enemy == e_celica and get_enemy_player() != e_celica and is_npc_at_location(e_celica, get_location()))
+    - not c_enemy == e_faylen
+    - get_enemy_player() == e_celica
+    - menu choice "Fight her!" (shown if interrupt_trackers("get_times_takeover",e_ghost) == 0 and c_enemy == e_ghost)
+    - not (is_status(s_possessionnel))
+    - not (ghostvar_get("times_defeated") == None)
+    line: 8944
+  - var: ghostvar
+    key: nelica_npc_location
+    when:
+    - ghostvar_get("nelica_npc_time_updated") != get_hour()+":"+get_min()
+    - player_in_onsen(e_celica)
+    line: 9120
+  - var: ghostvar
+    key: nelica_npc_location
+    when:
+    - ghostvar_get("nelica_npc_time_updated") != get_hour()+":"+get_min()
+    - flag_list.get_value_prefixnum("event_godrin") == 6
+    line: 9122
+  - var: ghostvar
+    key: nelica_npc_location
+    when:
+    - ghostvar_get("nelica_npc_time_updated") != get_hour()+":"+get_min()
+    - not player_in_onsen(e_celica)
+    - not flag_list.get_value_prefixnum('event_godrin') == 6
+    - len(return_pick_list) == 0
+    line: 9141
+  - var: ghostvar
+    key: nelica_npc_location
+    when:
+    - ghostvar_get("nelica_npc_time_updated") != get_hour()+":"+get_min()
+    - not player_in_onsen(e_celica)
+    - not flag_list.get_value_prefixnum('event_godrin') == 6
+    - not (len(return_pick_list) == 0)
+    line: 9143
+  - var: ghostvar
+    key: nelica_npc_time_updated
+    when:
+    - ghostvar_get("nelica_npc_time_updated") != get_hour()+":"+get_min()
+    line: 9144
+  - var: ghostvar
+    key: nel_craft_formula
+    when:
+    - get_gui_vars("alchemy_enable") == 1
+    - get_location() in [l_blossomwoods,l_waterway]
+    - not enemy_has_status(get_enemy_player(), status=s_antipoison)
+    - f_antipoison_potion_1.is_visible()
+    - count_item(i_alchemite_1) > 0
+    - count_item(i_empty_potion_bottle) > 0
+    - count_item(i_lightbloom) > 0
+    line: 9454
+  - var: ghostvar
+    key: nel_craft_formula
+    when:
+    - get_gui_vars("alchemy_enable") == 1
+    - get_location() in [l_palmtree]
+    - not enemy_has_status(get_enemy_player(), status=s_antiparalysis)
+    - f_antiparalysis_potion_1.is_visible()
+    - count_item(i_alchemite_1) > 0
+    - count_item(i_empty_potion_bottle) > 0
+    - count_item(i_banastar) > 0
+    line: 9462
+  - var: ghostvar
+    key: nel_craft_formula
+    when:
+    - get_gui_vars("alchemy_enable") == 1
+    - get_location() in [l_darkwoods]
+    - not enemy_has_status(get_enemy_player(), status=s_antisleep)
+    - f_antisleep_potion_1.is_visible()
+    - count_item(i_alchemite_1) > 0
+    - count_item(i_empty_potion_bottle) > 0
+    - count_item(i_sleeplessrose) > 0
+    line: 9470
+  - var: ghostvar
+    key: nel_craft_formula
+    when:
+    - get_gui_vars("alchemy_enable") == 1
+    - get_location() in [l_mistymarsh]
+    - not enemy_has_status(get_enemy_player(), status=s_anticonfusion)
+    - f_anticonfusion_potion_1.is_visible()
+    - count_item(i_alchemite_1) > 0
+    - count_item(i_empty_potion_bottle) > 0
+    - count_item(i_spirellflower) > 0
+    line: 9478
+  - var: ghostvar
+    key: nel_use_item
+    line: 9495
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - get_location() in [l_blossomwoods,l_waterway]
+    - not enemy_has_status(get_enemy_player(),status=s_antipoison)
+    - count_item(i_antipoison_potion_1) > 0
+    line: 9500
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - get_location() in [l_palmtree]
+    - not enemy_has_status(get_enemy_player(),status=s_antiparalysis)
+    - count_item(i_antiparalysis_potion_1) > 0
+    line: 9507
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - get_location() in [l_darkwoods]
+    - not enemy_has_status(get_enemy_player(),status=s_antisleep)
+    - count_item(i_antisleep_potion_1) > 0
+    line: 9514
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - get_location() in [l_mistymarsh]
+    - not enemy_has_status(get_enemy_player(),status=s_anticonfusion)
+    - count_item(i_anticonfusion_potion_1) > 0
+    line: 9521
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_health_potion_1) > 0
+    line: 9527
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_health_potion_2) > 0
+    line: 9529
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_health_potion_3) > 0
+    line: 9531
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_magic_potion_1) > 0
+    line: 9533
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_magic_potion_2) > 0
+    line: 9535
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_magic_potion_3) > 0
+    line: 9537
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_energy_potion_1) > 0
+    line: 9539
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_energy_potion_2) > 0
+    line: 9541
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_energy_potion_3) > 0
+    line: 9543
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_antipoison_potion_1) > 0
+    line: 9545
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_antiparalysis_potion_1) > 0
+    line: 9547
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_antisleep_potion_1) > 0
+    line: 9549
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - no_empty_bottles
+    - get_gui_vars('alchemy_enable') == 1
+    - count_item(i_anticonfusion_potion_1) > 0
+    line: 9551
+  - var: ghostvar
+    key: nel_use_item
+    when:
+    - ghostvar_get("nel_use_item") != None
+    line: 9558
   story_flags:
   - flag: event_faylen
     value: 4_nel_trains_faylens_body
@@ -6731,6 +8648,12 @@ events_meet_glace_first_time:
     - relationship_is_status_normal(e_evie) == 'normal'
     - not l_keep.has_property('hidden')
     source: scheduler.rpy:241
+  var_sets:
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - pass_time_check_event(scene_name)
+    line: 332
   leads_to:
   - event: events_icearmor_use_body
     when:
@@ -6823,6 +8746,15 @@ events_puppet_tastes_celicaglace_pussy:
   id: events_puppet_tastes_celicaglace_pussy
   file: renpy_events_icearmor.rpy
   line: 2752
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:483
+    when:
+    - inenemy in [e_icearmor,None]
+    - flag_list.get_value_prefixnum('event_icearmor') >= 7
+    - scheduler_day_run('events_puppet_meets_eeris') + 1 < int(get_day_num())
+    - not get_npc_current_location(e_celica) in [None, l_unknown]
+    - pass_time_check_event("events_puppet_tastes_celicaglace_pussy")
 events_glace_gained_new_panties:
   id: events_glace_gained_new_panties
   file: renpy_events_icearmor.rpy
@@ -6873,6 +8805,21 @@ events_icearmorcelica_recruits:
     - not is_crossrelationship('evie_saw_celicapuppet_when_with_icearmorcelica')
     - get_enemy_player() == e_puppet
     line: 3742
+  var_sets:
+  - var: icearmorvar
+    key: times_icearmorcelica_recruited_evie
+    when:
+    - ally_can_be_recruited_by_icearmorcelica()
+    - relationship_can_be_recruited(e_icearmor,e_evie)
+    - icearmorvar_get("times_icearmorcelica_recruited_evie") == None
+    line: 3789
+  - var: icearmorvar
+    key: times_icearmorcelica_recruited_evie
+    when:
+    - ally_can_be_recruited_by_icearmorcelica()
+    - relationship_can_be_recruited(e_icearmor,e_evie)
+    - not (icearmorvar_get("times_icearmorcelica_recruited_evie") == None)
+    line: 3791
 events_icearmorcelicanpc_kisses_evie:
   id: events_icearmorcelicanpc_kisses_evie
   file: renpy_events_icearmor.rpy
@@ -6885,14 +8832,57 @@ events_icearmorcelicanpc_kisses_evie:
     - has_npc_event_special('glacelica_kisses_evie')
     - find_screen_controller(e_celica) != None
     line: 3833
+  var_sets:
+  - var: icearmorvar
+    key: total_times_sex_with_
+    when:
+    - has_npc_event_special('glacelica_kisses_evie')
+    - find_screen_controller(e_celica) != None
+    - icearmorvar_get("total_times_sex_with_"+e_evie.get_image()) == None
+    line: 3861
+  - var: icearmorvar
+    key: total_times_sex_with_
+    when:
+    - has_npc_event_special('glacelica_kisses_evie')
+    - find_screen_controller(e_celica) != None
+    - not (icearmorvar_get("total_times_sex_with_"+e_evie.get_image()) == None)
+    line: 3863
+  - var: icearmorvar
+    key: day_celicanpc_kisses_evie
+    when:
+    - has_npc_event_special('glacelica_kisses_evie')
+    - find_screen_controller(e_celica) != None
+    line: 3865
 events_glace_dildomasturbates_celica_body:
   id: events_glace_dildomasturbates_celica_body
   file: renpy_events_icearmor.rpy
   line: 3873
+  var_sets:
+  - var: icearmorvar
+    key: total_times_sex_with_celicabody
+    when:
+    - icearmorvar_get("total_times_sex_with_celicabody") == None
+    line: 3898
+  - var: icearmorvar
+    key: total_times_sex_with_celicabody
+    when:
+    - not (icearmorvar_get("total_times_sex_with_celicabody") == None)
+    line: 3900
 events_glace_vivi_sex_celica_body:
   id: events_glace_vivi_sex_celica_body
   file: renpy_events_icearmor.rpy
   line: 4066
+  var_sets:
+  - var: icearmorvar
+    key: total_times_glace_vivi_sex_with_celicabody
+    when:
+    - icearmorvar_get("total_times_glace_vivi_sex_with_celicabody") == None
+    line: 4091
+  - var: icearmorvar
+    key: total_times_glace_vivi_sex_with_celicabody
+    when:
+    - not (icearmorvar_get("total_times_glace_vivi_sex_with_celicabody") == None)
+    line: 4093
   affinity:
   - character: e_vivi
     op: inc
@@ -6902,6 +8892,81 @@ events_possessed_celicaicearmor_fight:
   id: events_possessed_celicaicearmor_fight
   file: renpy_events_icearmor.rpy
   line: 4325
+  var_sets:
+  - var: icearmorvar
+    key: times_fought_celicaicearmor
+    when:
+    - icearmorvar_get("times_fought_celicaicearmor") == None
+    line: 4330
+  - var: icearmorvar
+    key: times_fought_celicaicearmor
+    when:
+    - not (icearmorvar_get("times_fought_celicaicearmor") == None)
+    line: 4332
+  - var: icearmorvar
+    key: icearmorcelica_total_battles_won
+    when:
+    - e_celica in battle_enemy_winners or e_celestian in battle_enemy_winners
+    - icearmorvar_get("icearmorcelica_total_battles_won") == None
+    line: 4372
+  - var: icearmorvar
+    key: icearmorcelica_total_battles_won
+    when:
+    - e_celica in battle_enemy_winners or e_celestian in battle_enemy_winners
+    - not (icearmorvar_get("icearmorcelica_total_battles_won") == None)
+    line: 4374
+  - var: icearmorvar
+    key: icearmorcelica_day_battle_won
+    when:
+    - e_celica in battle_enemy_winners or e_celestian in battle_enemy_winners
+    line: 4375
+  - var: icearmorvar
+    key: icearmor_total_battles_won_as_celestian
+    when:
+    - e_celica in battle_enemy_winners or e_celestian in battle_enemy_winners
+    - e_celestian in battle_enemy_winners
+    - icearmorvar_get("icearmor_total_battles_won_as_celestian") == None
+    line: 4429
+  - var: icearmorvar
+    key: icearmor_total_battles_won_as_celestian
+    when:
+    - e_celica in battle_enemy_winners or e_celestian in battle_enemy_winners
+    - e_celestian in battle_enemy_winners
+    - not (icearmorvar_get("icearmor_total_battles_won_as_celestian") == None)
+    line: 4431
+  - var: icearmorvar
+    key: icearmor_total_timestopfinger_as_celestian
+    when:
+    - e_celica in battle_enemy_winners or e_celestian in battle_enemy_winners
+    - e_celestian in battle_enemy_winners
+    - "\"fingered\" in c_talk_icons"
+    - icearmorvar_get("icearmor_total_timestopfinger_as_celestian") == None
+    line: 4557
+  - var: icearmorvar
+    key: icearmor_total_timestopfinger_as_celestian
+    when:
+    - e_celica in battle_enemy_winners or e_celestian in battle_enemy_winners
+    - e_celestian in battle_enemy_winners
+    - "\"fingered\" in c_talk_icons"
+    - not (icearmorvar_get("icearmor_total_timestopfinger_as_celestian") == None)
+    line: 4559
+  - var: icearmorvar
+    key: icearmorcelica_total_battles_lost
+    when:
+    - before_enemyplayer in battle_enemy_winners
+    - icearmorvar_get("icearmorcelica_total_battles_lost") == None
+    line: 4627
+  - var: icearmorvar
+    key: icearmorcelica_total_battles_lost
+    when:
+    - before_enemyplayer in battle_enemy_winners
+    - not (icearmorvar_get("icearmorcelica_total_battles_lost") == None)
+    line: 4629
+  - var: icearmorvar
+    key: icearmorcelica_day_battle_lost
+    when:
+    - before_enemyplayer in battle_enemy_winners
+    line: 4630
   leads_to:
   - event: events_jump_into_panties
     when:
@@ -6930,6 +8995,168 @@ events_icearmor_fight:
     - scheduler_has_run('events_find_glace_with_ghost')
     - flag_list.get_value_prefixnum('event_icearmor') == 2
     source: scheduler.rpy:247
+  var_sets:
+  - var: icearmorvar
+    key: times_fought_icearmor
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - icearmorvar_get("times_fought_icearmor") == None
+    line: 4819
+  - var: icearmorvar
+    key: times_fought_icearmor
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - not (icearmorvar_get("times_fought_icearmor") == None)
+    line: 4821
+  - var: vivivar
+    key: times_fought_vivi
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - is_npc_at_location(e_vivi,get_location())
+    - vivivar_get("times_fought_vivi") == None
+    line: 4843
+  - var: vivivar
+    key: times_fought_vivi
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - is_npc_at_location(e_vivi,get_location())
+    - not (vivivar_get("times_fought_vivi") == None)
+    line: 4845
+  - var: icearmorvar
+    key: icearmor_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - icearmorvar_get("icearmor_total_battles_lost") == None
+    line: 4871
+  - var: icearmorvar
+    key: icearmor_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - not (icearmorvar_get("icearmor_total_battles_lost") == None)
+    line: 4873
+  - var: icearmorvar
+    key: icearmor_day_battle_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    line: 4874
+  - var: vivivar
+    key: vivi_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - e_vivi in battle_enemy_participants
+    - vivivar_get("vivi_total_battles_lost") == None
+    line: 4877
+  - var: vivivar
+    key: vivi_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - e_vivi in battle_enemy_participants
+    - not (vivivar_get("vivi_total_battles_lost") == None)
+    line: 4879
+  - var: vivivar
+    key: vivi_day_battle_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - e_vivi in battle_enemy_participants
+    line: 4880
+  - var: icearmorvar
+    key: times_got_icearmor
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - icearmorvar_get("times_got_icearmor") == None
+    line: 4894
+  - var: icearmorvar
+    key: times_got_icearmor
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - not (icearmorvar_get("times_got_icearmor") == None)
+    line: 4896
+  - var: vivivar
+    key: vivi_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - e_vivi in battle_enemy_participants
+    - vivivar_get("vivi_total_battles_won") == None
+    line: 4915
+  - var: vivivar
+    key: vivi_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - e_vivi in battle_enemy_participants
+    - not (vivivar_get("vivi_total_battles_won") == None)
+    line: 4917
+  - var: vivivar
+    key: vivi_day_battle_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - e_vivi in battle_enemy_participants
+    line: 4918
+  - var: icearmorvar
+    key: icearmor_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - icearmorvar_get("icearmor_total_battles_won") == None
+    line: 4923
+  - var: icearmorvar
+    key: icearmor_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - not (icearmorvar_get("icearmor_total_battles_won") == None)
+    line: 4925
+  - var: icearmorvar
+    key: icearmor_day_battle_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    line: 4926
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - scene_name == "celica_gave_her_body_to_glace"
+    - menu choice "Fall asleep and unaware inside."
+    line: 4999
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - not (scene_name == "celica_gave_her_body_to_glace")
+    - flag_list.has("enable_event_viewer")
+    line: 5079
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - not (scene_name == "celica_gave_her_body_to_glace")
+    - icearmorvar_get("icearmor") != "enabled"
+    line: 5097
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - not (scene_name == "celica_gave_her_body_to_glace")
+    line: 5156
   leads_to:
   - event: events_jump_into_panties
     when:
@@ -7046,6 +9273,39 @@ events_icearmor_use_body:
     when:
     - icearmordecide.startswith("femalesex")
     line: 5913
+  var_sets:
+  - var: icearmorvar
+    key: total_times_sex_with_celicabody
+    when:
+    - icearmordecide == "sex"
+    - icearmorvar_get("total_times_sex_with_celicabody") == None
+    line: 5879
+  - var: icearmorvar
+    key: total_times_sex_with_celicabody
+    when:
+    - icearmordecide == "sex"
+    - not (icearmorvar_get("total_times_sex_with_celicabody") == None)
+    line: 5881
+  - var: icearmorvar
+    key: celicabodylevel
+    when:
+    - icearmordecide == "levelup"
+    - enemy_get_level(e_celica) < enemy_get_max_level(e_celica)
+    line: 5885
+  - var: icearmorvar
+    key: total_times_sex_with_
+    when:
+    - icearmordecide.startswith("femalesex")
+    - femalepartner != None
+    - icearmorvar_get("total_times_sex_with_"+femalepartner.get_image()) == None
+    line: 5946
+  - var: icearmorvar
+    key: total_times_sex_with_
+    when:
+    - icearmordecide.startswith("femalesex")
+    - femalepartner != None
+    - not (icearmorvar_get("total_times_sex_with_"+femalepartner.get_image()) == None)
+    line: 5948
   leads_to:
   - event: events_sayer
     when:
@@ -7157,6 +9417,59 @@ icearmor_talk:
     - menu choice "Can't we find a way to coexist?" (shown if get_enemy_player() == e_celicaspirit and c_enemy == e_celica and affinity_get(e_icearmor) == 4.9 and (flag_list.get_value_prefixnum("event_icearmor") == 7 or (flag_list.get_value_prefixnum("event_icearmor") == 8 and not is_npc_at_location([e_maid,e_vivi],get_location()))))
     - flag_list.get_value_prefixnum("event_icearmor") == 7
     line: 6228
+  var_sets:
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - not (enemy_has_status(e_celica,s_possessionglace) and get_enemy_player() != e_celica and e_celica in get_location_npc_list(in_location=get_location()))
+    - flag_list.get_value_prefixnum("event_icearmor") >=4
+    - not (get_enemy_player() != e_celica)
+    - menu choice "Yes"
+    line: 6440
+  - var: icearmorvar
+    key: HP
+    when:
+    - icearmor_curse_is_active()
+    - enemy_has_status(get_enemy_player(),s_glacespirittakeover)
+    - not enemy_has_status(get_enemy_player(),s_possessionglace)
+    line: 6525
+  - var: icearmorvar
+    key: MP
+    when:
+    - icearmor_curse_is_active()
+    - enemy_has_status(get_enemy_player(),s_glacespirittakeover)
+    - not enemy_has_status(get_enemy_player(),s_possessionglace)
+    line: 6526
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - enemy_has_status(e_celica, s_possessionglace)
+    - icearmorvar_get('icearmor') != 'enabled'
+    line: 6577
+  - var: icearmorvar
+    key: icearmor
+    when:
+    - varname == 'icearmortype'
+    - var1 != None
+    - icearmorvar_get("icearmortype") != var1
+    - icearmorvar_get("icearmor") == "enabled"
+    line: 6690
+  - var: icearmorvar
+    key: HP
+    when:
+    - varname == 'icearmortype'
+    - var1 != None
+    - icearmorvar_get("icearmortype") != var1
+    - icearmorvar_get("icearmor") == "enabled"
+    line: 6693
+  - var: icearmorvar
+    key: MP
+    when:
+    - varname == 'icearmortype'
+    - var1 != None
+    - icearmorvar_get("icearmortype") != var1
+    - icearmorvar_get("icearmor") == "enabled"
+    line: 6694
 inara_talk:
   id: inara_talk
   file: renpy_events_inara.rpy
@@ -7170,6 +9483,25 @@ events_leave_btn_interrupt:
   id: events_leave_btn_interrupt
   file: renpy_events_interrupts.rpy
   line: 1
+  launched_from:
+  - from: null
+    source: actionbtn.rpy:130
+    when:
+    - is_shop_menu_active() == False
+    - is_menu_enabled()
+    - is_fuse_menu_active() == False
+    - is_menu_battle() == False
+    - not scene('is_active')
+    - is_status_normal(get_playable_enemy())
+    - attribute_get(a_energy) > 0
+    - is_leave_btn_enabled()
+    - interrupt_event != None
+  var_sets:
+  - var: ghostvar
+    key: possessed_climax_times_day
+    when:
+    - command == "reset_day"
+    line: 127
 intro:
   id: intro
   file: renpy_events_intro.rpy
@@ -7297,6 +9629,41 @@ events_kael_fight:
   id: events_kael_fight
   file: renpy_events_kael.rpy
   line: 222
+  var_sets:
+  - var: kaelvar
+    key: kael_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - kaelvar_get("kael_total_battles_lost") == None
+    line: 277
+  - var: kaelvar
+    key: kael_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - not (kaelvar_get("kael_total_battles_lost") == None)
+    line: 279
+  - var: kaelvar
+    key: kael_day_battle_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    line: 280
+  - var: kaelvar
+    key: kael_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - kaelvar_get("kael_total_battles_won") == None
+    line: 299
+  - var: kaelvar
+    key: kael_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - not (kaelvar_get("kael_total_battles_won") == None)
+    line: 301
+  - var: kaelvar
+    key: kael_day_battle_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    line: 302
   leads_to:
   - event: events_kael_celestian_talk
     when:
@@ -7306,6 +9673,19 @@ events_kael_celestian_talk:
   id: events_kael_celestian_talk
   file: renpy_events_kael.rpy
   line: 334
+  var_sets:
+  - var: kaelvar
+    key: kael_total_battles_vs_celestian
+    when:
+    - phase == "introduction"
+    - kaelvar_get("kael_total_battles_vs_celestian") == None
+    line: 337
+  - var: kaelvar
+    key: kael_total_battles_vs_celestian
+    when:
+    - phase == "introduction"
+    - not (kaelvar_get("kael_total_battles_vs_celestian") == None)
+    line: 339
   story_flags:
   - flag: event_kael
     value: 1_encountered_celestian
@@ -7448,6 +9828,47 @@ kitsune_intrudes_celica_bath:
   id: kitsune_intrudes_celica_bath
   file: renpy_events_kitsune.rpy
   line: 904
+  var_sets:
+  - var: kitsunevar
+    key: intrude_celica_bath_day
+    when:
+    - pass_time_check_event(scene_name)
+    line: 937
+  - var: kitsunevar
+    key: times_intrude_celica_bath_kiss
+    when:
+    - pass_time_check_event(scene_name)
+    - menu choice "Yes, let Kimiko wash your back…"
+    - menu choice "Yes, let her continue…"
+    - kitsunevar_get("times_intrude_celica_bath_kiss") == None
+    - menu choice "Yes…"
+    line: 1047
+  - var: kitsunevar
+    key: times_intrude_celica_bath_kiss
+    when:
+    - pass_time_check_event(scene_name)
+    - menu choice "Yes, let Kimiko wash your back…"
+    - menu choice "Yes, let her continue…"
+    - not (kitsunevar_get("times_intrude_celica_bath_kiss") == None)
+    line: 1059
+  - var: kitsunevar
+    key: times_fingersex_celica
+    when:
+    - pass_time_check_event(scene_name)
+    - menu choice "Yes, let Kimiko wash your back…"
+    - menu choice "Yes, let her continue…"
+    - menu choice "Yes…"
+    - kitsunevar_get("times_fingersex_celica") == None
+    line: 1182
+  - var: kitsunevar
+    key: times_fingersex_celica
+    when:
+    - pass_time_check_event(scene_name)
+    - menu choice "Yes, let Kimiko wash your back…"
+    - menu choice "Yes, let her continue…"
+    - menu choice "Yes…"
+    - not (kitsunevar_get("times_fingersex_celica") == None)
+    line: 1184
   affinity:
   - character: e_kitsune
     op: inc
@@ -8806,6 +11227,36 @@ events_first_masquerade_party_with_edgar:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_edgar") <= 1
     line: 686
+  var_sets:
+  - var: masqueradevar
+    key: times_party
+    when:
+    - pass_time_check_event(scene_name)
+    - masqueradevar_get("times_party") == None
+    line: 708
+  - var: masqueradevar
+    key: times_party
+    when:
+    - pass_time_check_event(scene_name)
+    - not (masqueradevar_get("times_party") == None)
+    line: 710
+  - var: masqueradevar
+    key: party_day
+    when:
+    - pass_time_check_event(scene_name)
+    line: 711
+  - var: masqueradevar
+    key: times_party_today
+    when:
+    - pass_time_check_event(scene_name)
+    - masqueradevar_get("times_party_today") != None
+    line: 747
+  - var: masqueradevar
+    key: times_party_today
+    when:
+    - pass_time_check_event(scene_name)
+    - not (masqueradevar_get("times_party_today") != None)
+    line: 749
 events_masquerade_meet_dwarfmask:
   id: events_masquerade_meet_dwarfmask
   file: renpy_events_mansion.rpy
@@ -8858,6 +11309,43 @@ events_end_masquerade_party:
   id: events_end_masquerade_party
   file: renpy_events_mansion.rpy
   line: 1822
+  launched_from:
+  - from: events_masquerade_meet_dwarfmask
+    source: renpy_events_mansion.rpy:989
+  - from: events_masquerade_meet_domenea
+    source: renpy_events_mansion.rpy:1343
+  - from: events_masquerade_demonking_identity
+    source: renpy_events_mansion.rpy:1817
+  var_sets:
+  - var: masqueradevar
+    key: times_party
+    when:
+    - pass_time_check_event(scene_name)
+    - masqueradevar_get("times_party") == None
+    line: 1841
+  - var: masqueradevar
+    key: times_party
+    when:
+    - pass_time_check_event(scene_name)
+    - not (masqueradevar_get("times_party") == None)
+    line: 1843
+  - var: masqueradevar
+    key: party_day
+    when:
+    - pass_time_check_event(scene_name)
+    line: 1844
+  - var: masqueradevar
+    key: times_party_today
+    when:
+    - pass_time_check_event(scene_name)
+    - masqueradevar_get("times_party_today") != None
+    line: 1846
+  - var: masqueradevar
+    key: times_party_today
+    when:
+    - pass_time_check_event(scene_name)
+    - not (masqueradevar_get("times_party_today") != None)
+    line: 1848
   items_gained:
   - item: i_masqueglace
     qty: 1
@@ -8966,6 +11454,36 @@ events_mastercyclopus_lose_battle:
   id: events_mastercyclopus_lose_battle
   file: renpy_events_mindflayer.rpy
   line: 405
+  launched_from:
+  - from: check_battle_status
+    source: renpy_battle.rpy:6222
+    when:
+    - is_battle_in_session()
+    - e_mastercyclopus not in permanent_allies
+    - "e_mastercyclopus in get_active_enemy_list({'undefeated': True})"
+    - e_mindflayer not in battle_enemy_participants
+    - get_enemy_player() == e_celica
+    - enemy_get_hp_perc(get_enemy_player()) > 0
+    - enemy_has_status(get_enemy_player(), status=s_mindtakeover)
+    - get_grabber(get_enemy_player(), 'grab_headonly') == e_mastercyclopus or get_grabber(get_enemy_player(), 'grab_hanglegsuphover') == e_mastercyclopus
+  var_sets:
+  - var: mindflayervar
+    key: times_defeated
+    when:
+    - pass_time_check_event(scene_name)
+    - mindflayervar_get("times_defeated") == None
+    line: 604
+  - var: mindflayervar
+    key: times_defeated
+    when:
+    - pass_time_check_event(scene_name)
+    - not (mindflayervar_get("times_defeated") == None)
+    line: 606
+  - var: mindflayervar
+    key: defeated_day
+    when:
+    - pass_time_check_event(scene_name)
+    line: 607
   items_gained:
   - item: i_spellbook_darknova
     qty: 1
@@ -9018,6 +11536,47 @@ check_mirage_temple_entrance:
     - flag_list.get_value_prefixnum("event_mirania") == 0
     - flag_list.get_value_prefixnum("event_mirania") <= 1
     line: 109
+  var_sets:
+  - var: miraniavar
+    key: mirania_total_battles_lost
+    when:
+    - menu choice "Yes"
+    - not flag_list.has("force_quit_battle")
+    - miraniavar_get("mirania_total_battles_lost") == None
+    line: 170
+  - var: miraniavar
+    key: mirania_total_battles_lost
+    when:
+    - menu choice "Yes"
+    - not flag_list.has("force_quit_battle")
+    - not (miraniavar_get("mirania_total_battles_lost") == None)
+    line: 172
+  - var: miraniavar
+    key: mirania_day_battle_lost
+    when:
+    - menu choice "Yes"
+    - not flag_list.has("force_quit_battle")
+    line: 173
+  - var: miraniavar
+    key: mirania_total_battles_won
+    when:
+    - menu choice "Yes"
+    - not (not flag_list.has("force_quit_battle"))
+    - miraniavar_get("mirania_total_battles_won") == None
+    line: 184
+  - var: miraniavar
+    key: mirania_total_battles_won
+    when:
+    - menu choice "Yes"
+    - not (not flag_list.has("force_quit_battle"))
+    - not (miraniavar_get("mirania_total_battles_won") == None)
+    line: 186
+  - var: miraniavar
+    key: mirania_day_battle_won
+    when:
+    - menu choice "Yes"
+    - not (not flag_list.has("force_quit_battle"))
+    line: 187
   leads_to:
   - event: events_won_mirania_battle
     when:
@@ -9460,6 +12019,15 @@ events_noctriel_wears_celica_again:
   leads_to:
   - event: events_noctriel_try_noxtarhead_to_wear_celica
     line: 2555
+  launched_from:
+  - from: null
+    source: renpy_events_noctriel.rpy:4615
+    when:
+    - get_ally_list() == [e_celica]
+    - not scheduler_has_run('events_noctriel_wears_celica_again')
+    - flag_list.get_value_prefixnum('event_noctriel') == 7
+    - pass_time_check_event('events_noctriel_wears_celica_again')
+    - affinity_get(e_noctriel) == 4.9
 events_noxtar_celestiantease_play:
   id: events_noxtar_celestiantease_play
   file: renpy_events_noctriel.rpy
@@ -9500,6 +12068,15 @@ events_noctriel_wears_celestian:
   leads_to:
   - event: events_noctriel_try_noxtarhead_to_wear_celica
     line: 3210
+  launched_from:
+  - from: null
+    source: renpy_events_noctriel.rpy:4618
+    when:
+    - get_ally_list() == [e_celica]
+    - not scheduler_has_run('events_noctriel_wears_celestian')
+    - flag_list.get_value_prefixnum('event_noctriel') == 8
+    - pass_time_check_event('events_noctriel_wears_celestian')
+    - affinity_get(e_noctriel) == 5.9
 events_noctriel_try_noxtarhead_to_wear_celica:
   id: events_noctriel_try_noxtarhead_to_wear_celica
   file: renpy_events_noctriel.rpy
@@ -9513,6 +12090,41 @@ events_noctriel_fight:
   id: events_noctriel_fight
   file: renpy_events_noctriel.rpy
   line: 3453
+  var_sets:
+  - var: noctrielvar
+    key: noctriel_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - noctrielvar_get("noctriel_total_battles_lost") == None
+    line: 3492
+  - var: noctrielvar
+    key: noctriel_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - not (noctrielvar_get("noctriel_total_battles_lost") == None)
+    line: 3494
+  - var: noctrielvar
+    key: noctriel_day_battle_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    line: 3495
+  - var: noctrielvar
+    key: noctriel_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - noctrielvar_get("noctriel_total_battles_won") == None
+    line: 3529
+  - var: noctrielvar
+    key: noctriel_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - not (noctrielvar_get("noctriel_total_battles_won") == None)
+    line: 3531
+  - var: noctrielvar
+    key: noctriel_day_battle_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    line: 3532
   leads_to:
   - event: events_noctriel_try_noxtarhead_to_wear_celica
     when:
@@ -9622,10 +12234,88 @@ noxtarclothes_playact:
   id: noxtarclothes_playact
   file: renpy_events_noxtar.rpy
   line: 1
+  var_sets:
+  - var: noxtarvar
+    key: times_stripteaseplay_climax
+    when:
+    - renpy.call_stack_depth() <=3
+    - len(noxtarclothes_act_list) > 0
+    - noxtarclothes_act in ["noxtarstripteaseplay"]
+    - is_status(s_climax)
+    - not is_status(s_climax)
+    - noxtarvar_get("times_stripteaseplay_climax") == None
+    line: 359
+  - var: noxtarvar
+    key: times_stripteaseplay_climax
+    when:
+    - renpy.call_stack_depth() <=3
+    - len(noxtarclothes_act_list) > 0
+    - noxtarclothes_act in ["noxtarstripteaseplay"]
+    - is_status(s_climax)
+    - not is_status(s_climax)
+    - not (noxtarvar_get("times_stripteaseplay_climax") == None)
+    line: 361
+  - var: noxtarvar
+    key: times_celestianpartyplay_climax
+    when:
+    - renpy.call_stack_depth() <=3
+    - len(noxtarclothes_act_list) > 0
+    - noxtarclothes_act in ["noxtarcelestianparty"]
+    - is_status(s_climax)
+    - not is_status(s_climax)
+    - noxtarvar_get("times_celestianpartyplay_climax") == None
+    line: 432
+  - var: noxtarvar
+    key: times_celestianpartyplay_climax
+    when:
+    - renpy.call_stack_depth() <=3
+    - len(noxtarclothes_act_list) > 0
+    - noxtarclothes_act in ["noxtarcelestianparty"]
+    - is_status(s_climax)
+    - not is_status(s_climax)
+    - not (noxtarvar_get("times_celestianpartyplay_climax") == None)
+    line: 434
+  - var: noxtarvar
+    key: times_celestianteaseplay_climax
+    when:
+    - renpy.call_stack_depth() <=3
+    - len(noxtarclothes_act_list) > 0
+    - noxtarclothes_act in ["noxtarcelestianteaseplay"]
+    - is_status(s_climax)
+    - not is_status(s_climax)
+    - noxtarvar_get("times_celestianteaseplay_climax") == None
+    line: 536
+  - var: noxtarvar
+    key: times_celestianteaseplay_climax
+    when:
+    - renpy.call_stack_depth() <=3
+    - len(noxtarclothes_act_list) > 0
+    - noxtarclothes_act in ["noxtarcelestianteaseplay"]
+    - is_status(s_climax)
+    - not is_status(s_climax)
+    - not (noxtarvar_get("times_celestianteaseplay_climax") == None)
+    line: 538
 noxtarfloor_playact:
   id: noxtarfloor_playact
   file: renpy_events_noxtar.rpy
   line: 584
+  var_sets:
+  - var: noxtarvar
+    key: times_noxtarsitfuck_climax
+    when:
+    - renpy.call_stack_depth() <=3
+    - is_status(s_climax)
+    - not is_status(s_climax)
+    - noxtarvar_get("times_noxtarsitfuck_climax") == None
+    line: 606
+  - var: noxtarvar
+    key: times_noxtarsitfuck_climax
+    when:
+    - renpy.call_stack_depth() <=3
+    - is_status(s_climax)
+    - not is_status(s_climax)
+    - not (noxtarvar_get("times_noxtarsitfuck_climax") == None)
+    line: 608
   leads_to:
   - event: events_noctriel_wears_celica
     when:
@@ -9673,6 +12363,12 @@ events_onsen_activities_bath:
   id: events_onsen_activities_bath
   file: renpy_events_onsen.rpy
   line: 1
+  launched_from:
+  - from: null
+    source: procedures.rpy:921
+    when:
+    - player_in_onsen()
+    - current_location == l_onsenshowerroom
   leads_to:
   - event: events_sayer
     when:
@@ -9704,6 +12400,20 @@ events_onsen_activities_meditate:
   id: events_onsen_activities_meditate
   file: renpy_events_onsen.rpy
   line: 429
+  launched_from:
+  - from: null
+    source: procedures.rpy:923
+    when:
+    - player_in_onsen()
+    - current_location == l_onsenzenroom
+  var_sets:
+  - var: ghostvar
+    key: onsen_meditation_interfere
+    when:
+    - not not time_between(('08:00', '19:55'))
+    - not onsen_get_record_activity(get_enemy_player(), 'bath', 'last_day') != int(get_day_num())
+    - not onsen_get_record_activity(e_celica, 'meditate', 'total_times') == None
+    line: 457
   leads_to:
   - event: events_sayer
     when:
@@ -9816,6 +12526,12 @@ events_onsen_activities_dine:
   id: events_onsen_activities_dine
   file: renpy_events_onsen.rpy
   line: 939
+  launched_from:
+  - from: null
+    source: procedures.rpy:925
+    when:
+    - player_in_onsen()
+    - current_location == l_onsendiningroom
   leads_to:
   - event: events_sayer
     when:
@@ -9924,6 +12640,12 @@ events_elize_stole_bodylicious:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_phantomclara") <= 1
     line: 402
+  var_sets:
+  - var: phantomelizevar
+    key: elize_image
+    when:
+    - pass_time_check_event(scene_name)
+    line: 408
 events_phantomclara_helps_celica_get_bodyback:
   id: events_phantomclara_helps_celica_get_bodyback
   file: renpy_events_phantomclara.rpy
@@ -9938,6 +12660,12 @@ events_phantomclara_helps_celica_get_bodyback:
     - inventory.count(i_twintails) == 0
     - inventory.count(i_twintails) == 0
     line: 558
+  var_sets:
+  - var: phantomelizevar
+    key: annoyance
+    when:
+    - get_possessions_possessor(e_celica) == e_phantomelize
+    line: 639
 allytalk_phantomclara:
   id: allytalk_phantomclara
   file: renpy_events_phantomclara.rpy
@@ -10012,6 +12740,17 @@ events_phantom_elize_feelings:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_phantompirate") <= 8
     line: 520
+  var_sets:
+  - var: phantompiratevar
+    key: penelope_gift
+    when:
+    - pass_time_check_event(scene_name)
+    line: 521
+  - var: phantompiratevar
+    key: penelope_location
+    when:
+    - pass_time_check_event(scene_name)
+    line: 527
 events_pirate_elize_threesome:
   id: events_pirate_elize_threesome
   file: renpy_events_phantomelize.rpy
@@ -10020,6 +12759,45 @@ events_phantomelize_claims_sleeping_celica:
   id: events_phantomelize_claims_sleeping_celica
   file: renpy_events_phantomelize.rpy
   line: 821
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:102
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - flag_list.get_value_prefixnum('event_phantomelize') >= 4
+    - get_home() == l_penelopebedroom
+    - get_possessions_victim(e_phantomelize) == None
+    - get_possessions_possessor(e_celica) == None
+    - not scheduler_has_run('events_pirate_elize_threesome')
+  - from: wake_up
+    source: renpy_events.rpy:104
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - flag_list.get_value_prefixnum('event_drylia') == 5
+    - get_home() == l_penelopebedroom
+    - get_possessions_victim(e_phantomelize) == None
+    - get_possessions_possessor(e_celica) == None
+    - flag_list.get_value_prefixnum('event_phantomelize') >= 4
+    - scheduler_has_run('events_pirate_elize_threesome')
+    - enemy_has_status(e_galiene, s_possessionceres)
+  - from: wake_up
+    source: renpy_events.rpy:113
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - get_home() == l_penelopebedroom
+    - get_possessions_victim(e_phantomelize) == None
+    - get_possessions_possessor(e_celica) == None
+    - scheduler_has_run('events_pirate_elize_threesome')
+    - interrupt_decide_takeover('wakeup', 'duringnight_phantomelize_claims_sleeping_celica', e_phantomelize)
   leads_to:
   - event: events_drylias_pirate_visit
     when:
@@ -10041,6 +12819,24 @@ elize_acts:
   id: elize_acts
   file: renpy_events_phantomelize.rpy
   line: 1003
+  var_sets:
+  - var: phantomelizevar
+    key: elize_location
+    when:
+    - "False"
+    line: 1008
+  - var: phantomelizevar
+    key: annoyance
+    when:
+    - enemy_has_status(e_celica,s_possessionelize)
+    - phantomelizevar_get("annoyance") == None
+    line: 1033
+  - var: phantomelizevar
+    key: elize_location
+    when:
+    - enemy_has_status(e_celica,s_possessionelize)
+    - body_ownership_bigger(e_phantomelize,e_celica)
+    line: 1184
   leads_to:
   - event: events_player_castitem
     when:
@@ -10059,13 +12855,96 @@ events_phantomelizelica_harrassess_celicaliam:
   id: events_phantomelizelica_harrassess_celicaliam
   file: renpy_events_phantomelize.rpy
   line: 1196
+  var_sets:
+  - var: phantomelizevar
+    key: elize_harass_celicaliam
+    line: 1269
   cross_flags:
   - flag: phantomelize_blow_celicaliam
     line: 1283
+  launched_from:
+  - from: null
+    source: timer.rpy:686
+    when:
+    - not scene('is_active')
+    - not is_battle_in_session()
+    - not player_in_onsen()
+    - not succubus_get_twilight()
+    - get_enemy_player() == e_liam
+    - is_crossrelationship('elizecelica_rode_celicaliam')
+    - phantomelizevar_get('elize_harass_celicaliam') < int(get_day_num())
+    - world_is_ghostship(get_world())
+    - day_period() == 'late_night'
+    - get_location_npc_list(in_location=get_location()) in [[], [e_phantomelize]]
+    - not is_being_grabbed(e_phantomelize)
+    - not is_enemy_grabbing(e_phantomelize)
 elize_acts_alone:
   id: elize_acts_alone
   file: renpy_events_phantomelize.rpy
   line: 1293
+  var_sets:
+  - var: phantomelizevar
+    key: elize_image
+    when:
+    - enemy_has_status(e_celica,s_possessionelize)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - day_period() == "late_night"
+    - has_npc_event_special("phantomelize_handjob_liam")
+    - phantomelizevar_get("elize_image") != "celica_handjob_fuck"
+    line: 1299
+  - var: phantomelizevar
+    key: elize_mood
+    when:
+    - enemy_has_status(e_celica,s_possessionelize)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - day_period() == "late_night"
+    - has_npc_event_special("phantomelize_handjob_liam")
+    - phantomelizevar_get("elize_image") != "celica_handjob_fuck"
+    line: 1300
+  - var: phantomelizevar
+    key: elize_image
+    when:
+    - enemy_has_status(e_celica,s_possessionelize)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - day_period() == "late_night"
+    - phantomelizevar_get("elize_image") != "celica_rideback_finger"
+    line: 1302
+  - var: phantomelizevar
+    key: elize_mood
+    when:
+    - enemy_has_status(e_celica,s_possessionelize)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - day_period() == "late_night"
+    - phantomelizevar_get("elize_image") != "celica_rideback_finger"
+    line: 1303
+  - var: phantomelizevar
+    key: elize_image
+    when:
+    - enemy_has_status(e_celica,s_possessionelize)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - day_period() != "late_night"
+    - phantomelizevar_get("elize_image") != "celica_rideback"
+    line: 1306
+  - var: phantomelizevar
+    key: elize_mood
+    when:
+    - enemy_has_status(e_celica,s_possessionelize)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - day_period() != "late_night"
+    - phantomelizevar_get("elize_image") != "celica_rideback"
+    line: 1307
+  - var: phantomelizevar
+    key: elize_harass_celicaliam
+    when:
+    - enemy_has_status(e_celica,s_possessionelize)
+    - "False"
+    line: 1528
   cross_flags:
   - flag: elizecelica_rode_celicaliam
     when:
@@ -10166,6 +13045,25 @@ phantomelize_talk:
     - flag_list.get_value_prefixnum("event_phantompirate") < 9
     - flag_list.get_value_prefixnum("event_phantompirate") == 5
     line: 1713
+  var_sets:
+  - var: phantomelizevar
+    key: elize_image
+    when:
+    - menu choice "Let Elize step into your body for a bit again." (shown if False)
+    - menu choice "Stay still."
+    line: 1894
+  - var: phantomelizevar
+    key: elize_mood
+    when:
+    - menu choice "Let Elize step into your body for a bit again." (shown if False)
+    - menu choice "Stay still."
+    line: 1895
+  - var: phantomelizevar
+    key: elize_location
+    when:
+    - menu choice "Let Elize step into your body for a bit again." (shown if False)
+    - menu choice "Stay still."
+    line: 1979
 events_phantompirate_first_talk:
   id: events_phantompirate_first_talk
   file: renpy_events_phantompirate.rpy
@@ -10260,6 +13158,31 @@ events_phantompirate_claims_sleeping_celica:
   id: events_phantompirate_claims_sleeping_celica
   file: renpy_events_phantompirate.rpy
   line: 642
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:106
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - flag_list.get_value_prefixnum('event_phantompirate') >= 10
+    - get_home() == l_penelopebedroom
+    - get_possessions_victim(e_phantompirate) == None
+    - get_possessions_possessor(e_celica) == None
+    - flag_list.get_value_prefixnum('event_phantompirate') == 10
+  - from: wake_up
+    source: renpy_events.rpy:115
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - get_home() == l_penelopebedroom
+    - get_possessions_victim(e_phantompirate) == None
+    - get_possessions_possessor(e_celica) == None
+    - flag_list.get_value_prefixnum('event_phantompirate') > 10
+    - interrupt_decide_takeover('wakeup', 'duringnight_phantompirate_claims_sleeping_celica', e_phantompirate)
   story_flags:
   - flag: event_phantompirate
     value: 11_took_celicas_sleeping_body
@@ -10276,6 +13199,21 @@ events_phantomhands_claim_sleeping_celica:
   id: events_phantomhands_claim_sleeping_celica
   file: renpy_events_phantompirate.rpy
   line: 809
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:127
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - len(wakeup_normal_event_list) == 0
+    - len(wakeup_priority_event_list) == 0
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - get_home() == l_penelopebedroom
+    - len(body_influencing_phantompirates_enemy_list(e_celica)) > 0
+    - get_possessions_possessor(e_celica) == None
+    - flag_list.get_value_prefixnum('event_phantompirate') > 10
+    - get_random_int_value(0, 1) == 0
 npc_phantompirate_claims_players_body:
   id: npc_phantompirate_claims_players_body
   file: renpy_events_phantompirate.rpy
@@ -10303,6 +13241,50 @@ penelope_acts:
   id: penelope_acts
   file: renpy_events_phantompirate.rpy
   line: 1272
+  var_sets:
+  - var: phantompiratevar
+    key: penelope_location
+    when:
+    - "False"
+    - flag_list.get_value_prefixnum("event_phantompirate") >= 8
+    line: 1277
+  - var: phantompiratevar
+    key: penelope_image
+    when:
+    - "False"
+    - flag_list.get_value_prefixnum("event_phantompirate") >= 8
+    - phantompiratevar_get("penelope_location") != get_location()
+    line: 1293
+  - var: phantompiratevar
+    key: penelope_mood
+    when:
+    - "False"
+    - flag_list.get_value_prefixnum("event_phantompirate") >= 8
+    - phantompiratevar_get("penelope_location") != get_location()
+    line: 1294
+  - var: phantompiratevar
+    key: penelope_decide
+    when:
+    - "False"
+    - flag_list.get_value_prefixnum("event_phantompirate") >= 8
+    - phantompiratevar_get("penelope_location") != get_location()
+    line: 1296
+  - var: phantompiratevar
+    key: penelope_image
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    line: 1315
+  - var: phantompiratevar
+    key: penelope_mood
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    line: 1316
+  - var: phantompiratevar
+    key: penelope_location
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - penelope_decides_steal_body()
+    line: 1439
   leads_to:
   - event: events_player_castitem
     when:
@@ -10354,6 +13336,156 @@ penelope_acts_alone:
     - not related_item_exists(i_corsairbottom) or not related_item_exists(i_corsairtop)
     - not related_item_exists(i_corsairtop)
     line: 1472
+  var_sets:
+  - var: phantompiratevar
+    key: penelope_gift
+    when:
+    - "False"
+    - phantompiratevar_get("penelope_gift") == None
+    - not related_item_exists(i_corsairhat) or not related_item_exists(i_corsairboots)
+    - not related_item_exists(i_corsairhat)
+    line: 1460
+  - var: phantompiratevar
+    key: penelope_gift
+    when:
+    - "False"
+    - phantompiratevar_get("penelope_gift") == None
+    - not related_item_exists(i_corsairhat) or not related_item_exists(i_corsairboots)
+    - not related_item_exists(i_corsairboots)
+    line: 1464
+  - var: phantompiratevar
+    key: penelope_gift
+    when:
+    - "False"
+    - phantompiratevar_get("penelope_gift") == None
+    - not related_item_exists(i_corsairbottom) or not related_item_exists(i_corsairtop)
+    - not related_item_exists(i_corsairbottom)
+    line: 1469
+  - var: phantompiratevar
+    key: penelope_gift
+    when:
+    - "False"
+    - phantompiratevar_get("penelope_gift") == None
+    - not related_item_exists(i_corsairbottom) or not related_item_exists(i_corsairtop)
+    - not related_item_exists(i_corsairtop)
+    line: 1473
+  - var: phantompiratevar
+    key: penelope_decide
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - is_npc_at_location(e_celica,get_location())
+    - get_random_int_value(0, 5 - get_kitsuneshrine_value(e_celica, e_phantompirate)) == 0
+    - phantompiratevar_get('penelope_decide') != 'masturbate_finger' or is_location_music_playing()
+    line: 1500
+  - var: phantompiratevar
+    key: penelope_decide
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - is_npc_at_location(e_celica,get_location())
+    - get_random_int_value(0, 9 - get_kitsuneshrine_value(e_celica, e_phantompirate)) == 0
+    - phantompiratevar_get('penelope_decide') == 'masturbate_finger'
+    - not is_location_music_playing()
+    line: 1502
+  - var: phantompiratevar
+    key: penelope_location
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - not (is_npc_at_location(e_celica,get_location()))
+    - get_npc_current_location(e_celica) != None
+    - get_npc_current_location(e_celica).get_world() != get_world()
+    line: 1505
+  - var: phantompiratevar
+    key: penelope_decide
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - not (is_npc_at_location(e_celica,get_location()))
+    - phantompiratevar_get("penelope_decide") != "stand_idle"
+    line: 1508
+  - var: phantompiratevar
+    key: penelope_mood
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - phantompiratevar_get("penelope_decide") == "masturbate_finger"
+    - is_npc_at_location(inenemy=e_celica, inlocation=get_location())
+    - find_screen_controller(e_celica) != None
+    - not (specialclothes_get_item_equipped() != None)
+    line: 1518
+  - var: phantompiratevar
+    key: penelope_image
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - phantompiratevar_get("penelope_decide") == "masturbate_finger"
+    - is_npc_at_location(inenemy=e_celica, inlocation=get_location())
+    - find_screen_controller(e_celica) != None
+    line: 1522
+  - var: phantompiratevar
+    key: penelope_mood
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - phantompiratevar_get("penelope_decide") == "masturbate_finger"
+    - is_npc_at_location(inenemy=e_celica, inlocation=get_location())
+    - find_screen_controller(e_celica) != None
+    line: 1523
+  - var: phantompiratevar
+    key: penelope_image
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - phantompiratevar_get("penelope_decide") == "stand_idle"
+    line: 1535
+  - var: phantompiratevar
+    key: penelope_mood
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - phantompiratevar_get("penelope_decide") == "stand_idle"
+    line: 1536
+  - var: phantompiratevar
+    key: penelope_image
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - not phantompiratevar_get('penelope_decide') == 'masturbate_finger'
+    - not phantompiratevar_get('penelope_decide') == 'move_away'
+    - not phantompiratevar_get('penelope_decide') == 'stand_idle'
+    line: 1540
+  - var: phantompiratevar
+    key: penelope_mood
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - not phantompiratevar_get('penelope_decide') == 'masturbate_finger'
+    - not phantompiratevar_get('penelope_decide') == 'move_away'
+    - not phantompiratevar_get('penelope_decide') == 'stand_idle'
+    line: 1541
+  - var: phantompiratevar
+    key: penelope_location
+    when:
+    - enemy_has_status(e_celica,s_possessionpenelope)
+    - not is_setup_frame_active()
+    - is_menu_enabled()
+    - not phantompiratevar_get('penelope_decide') == 'masturbate_finger'
+    - not phantompiratevar_get('penelope_decide') == 'move_away'
+    - not phantompiratevar_get('penelope_decide') == 'stand_idle'
+    line: 1543
 allytalk_phantompirate:
   id: allytalk_phantompirate
   file: renpy_events_phantompirate.rpy
@@ -10433,6 +13565,27 @@ phantompirate_talk:
     - get_enemy_player() == e_celicaspirit
     - flag_list.get_value_prefixnum("event_phantompirate") < 9
     line: 1955
+  var_sets:
+  - var: phantompiratevar
+    key: penelope_image
+    when:
+    - menu choice "Let Penelope step into your body for a bit again." (shown if c_enemy == e_phantompirate and get_enemy_player() == e_celica and ally_count() == 0 and flag_list.get_value_prefixnum("event_phantompirate")>=6 and e_phantompirate in main_vars["phantompiratespossessvars"] and e_celica in main_vars["phantompiratespossessvars"][e_phantompirate] and main_vars["phantompiratespossessvars"][e_phantompirate][e_celica][2] > 1 and main_vars["phantompiratespossessvars"][e_phantompirate][e_celica][3] == int(get_day_num()))
+    line: 1989
+  - var: phantompiratevar
+    key: penelope_mood
+    when:
+    - menu choice "Let Penelope step into your body for a bit again." (shown if c_enemy == e_phantompirate and get_enemy_player() == e_celica and ally_count() == 0 and flag_list.get_value_prefixnum("event_phantompirate")>=6 and e_phantompirate in main_vars["phantompiratespossessvars"] and e_celica in main_vars["phantompiratespossessvars"][e_phantompirate] and main_vars["phantompiratespossessvars"][e_phantompirate][e_celica][2] > 1 and main_vars["phantompiratespossessvars"][e_phantompirate][e_celica][3] == int(get_day_num()))
+    line: 1990
+  - var: phantompiratevar
+    key: penelope_decide
+    when:
+    - menu choice "Let Penelope step into your body for a bit again." (shown if c_enemy == e_phantompirate and get_enemy_player() == e_celica and ally_count() == 0 and flag_list.get_value_prefixnum("event_phantompirate")>=6 and e_phantompirate in main_vars["phantompiratespossessvars"] and e_celica in main_vars["phantompiratespossessvars"][e_phantompirate] and main_vars["phantompiratespossessvars"][e_phantompirate][e_celica][2] > 1 and main_vars["phantompiratespossessvars"][e_phantompirate][e_celica][3] == int(get_day_num()))
+    line: 1991
+  - var: phantompiratevar
+    key: penelope_gift
+    when:
+    - menu choice "Let Penelope step into your body for a bit again." (shown if c_enemy == e_phantompirate and get_enemy_player() == e_celica and ally_count() == 0 and flag_list.get_value_prefixnum("event_phantompirate")>=6 and e_phantompirate in main_vars["phantompiratespossessvars"] and e_celica in main_vars["phantompiratespossessvars"][e_phantompirate] and main_vars["phantompiratespossessvars"][e_phantompirate][e_celica][2] > 1 and main_vars["phantompiratespossessvars"][e_phantompirate][e_celica][3] == int(get_day_num()))
+    line: 1992
 allytalk_phantomtessa:
   id: allytalk_phantomtessa
   file: renpy_events_phantomtessa.rpy
@@ -10516,6 +13669,41 @@ events_phantomvalen_fight:
   id: events_phantomvalen_fight
   file: renpy_events_phantomvalen.rpy
   line: 565
+  var_sets:
+  - var: phantomvalenvar
+    key: phantomvalen_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - phantomvalenvar_get("phantomvalen_total_battles_lost") == None
+    line: 616
+  - var: phantomvalenvar
+    key: phantomvalen_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - not (phantomvalenvar_get("phantomvalen_total_battles_lost") == None)
+    line: 618
+  - var: phantomvalenvar
+    key: phantomvalen_day_battle_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    line: 619
+  - var: phantomvalenvar
+    key: phantomvalen_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - phantomvalenvar_get("phantomvalen_total_battles_won") == None
+    line: 630
+  - var: phantomvalenvar
+    key: phantomvalen_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - not (phantomvalenvar_get("phantomvalen_total_battles_won") == None)
+    line: 632
+  - var: phantomvalenvar
+    key: phantomvalen_day_battle_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    line: 633
   leads_to:
   - event: events_won_phantomvalen_battle
     when:
@@ -10621,10 +13809,38 @@ vivipanties_maid_mansion_work:
   id: vivipanties_maid_mansion_work
   file: renpy_events_pinkpanties.rpy
   line: 659
+  var_sets:
+  - var: vivivar
+    key: vivi_total_pantycelica_maidmansion
+    when:
+    - vivivar_get("vivi_total_pantycelica_maidmansion") == None
+    line: 920
+  - var: vivivar
+    key: vivi_total_pantycelica_maidmansion
+    when:
+    - not (vivivar_get("vivi_total_pantycelica_maidmansion") == None)
+    line: 922
+  - var: vivivar
+    key: vivi_day_pantycelica_maidmansion
+    line: 923
 vivipanties_piss:
   id: vivipanties_piss
   file: renpy_events_pinkpanties.rpy
   line: 928
+  var_sets:
+  - var: vivivar
+    key: vivi_total_pantycelica_piss
+    when:
+    - vivivar_get("vivi_total_pantycelica_piss") == None
+    line: 1046
+  - var: vivivar
+    key: vivi_total_pantycelica_piss
+    when:
+    - not (vivivar_get("vivi_total_pantycelica_piss") == None)
+    line: 1049
+  - var: vivivar
+    key: vivi_totaltimeinmin_pantycelica_piss
+    line: 1050
   achievements:
   - name: Pissed Panties
     when:
@@ -10637,6 +13853,20 @@ vivipanties_icearmorcelica_molest:
   leads_to:
   - event: events_move_enemies_to_npc_location
     line: 1178
+  var_sets:
+  - var: vivivar
+    key: vivi_total_pantycelica_icearmorcelica_molest
+    when:
+    - vivivar_get("vivi_total_pantycelica_icearmorcelica_molest") == None
+    line: 1181
+  - var: vivivar
+    key: vivi_total_pantycelica_icearmorcelica_molest
+    when:
+    - not (vivivar_get("vivi_total_pantycelica_icearmorcelica_molest") == None)
+    line: 1183
+  - var: vivivar
+    key: vivi_totaltimeinmin_pantycelica_icearmorcelica_molest
+    line: 1184
 vivipanties_icearmorcelica_buttlick:
   id: vivipanties_icearmorcelica_buttlick
   file: renpy_events_pinkpanties.rpy
@@ -10644,6 +13874,20 @@ vivipanties_icearmorcelica_buttlick:
   leads_to:
   - event: events_move_enemies_to_npc_location
     line: 1340
+  var_sets:
+  - var: vivivar
+    key: vivi_total_pantycelica_icearmorcelica_buttlick
+    when:
+    - vivivar_get("vivi_total_pantycelica_icearmorcelica_buttlick") == None
+    line: 1343
+  - var: vivivar
+    key: vivi_total_pantycelica_icearmorcelica_buttlick
+    when:
+    - not (vivivar_get("vivi_total_pantycelica_icearmorcelica_buttlick") == None)
+    line: 1345
+  - var: vivivar
+    key: vivi_totaltimeinmin_pantycelica_icearmorcelica_buttlick
+    line: 1346
 vivipanties_icearmorcelica_bed_clitpanty_vivi:
   id: vivipanties_icearmorcelica_bed_clitpanty_vivi
   file: renpy_events_pinkpanties.rpy
@@ -10651,6 +13895,20 @@ vivipanties_icearmorcelica_bed_clitpanty_vivi:
   leads_to:
   - event: events_move_enemies_to_npc_location
     line: 1536
+  var_sets:
+  - var: vivivar
+    key: vivi_total_pantycelica_icearmorcelica_bed_clitpanty_vivi
+    when:
+    - vivivar_get("vivi_total_pantycelica_icearmorcelica_bed_clitpanty_vivi") == None
+    line: 1544
+  - var: vivivar
+    key: vivi_total_pantycelica_icearmorcelica_bed_clitpanty_vivi
+    when:
+    - not (vivivar_get("vivi_total_pantycelica_icearmorcelica_bed_clitpanty_vivi") == None)
+    line: 1546
+  - var: vivivar
+    key: vivi_totaltimeinmin_pantycelica_icearmorcelica_bed_clitpanty_vivi
+    line: 1547
 icearmorpanties_acts:
   id: icearmorpanties_acts
   file: renpy_events_pinkpanties.rpy
@@ -10679,6 +13937,41 @@ events_jump_into_panties:
   id: events_jump_into_panties
   file: renpy_events_pinkpanties.rpy
   line: 2261
+  var_sets:
+  - var: icearmorvar
+    key: icearmor_total_pantycelica
+    when:
+    - panty_wearer_enemy == e_celica
+    - icearmorvar_get("icearmor_total_pantycelica") == None
+    line: 2362
+  - var: icearmorvar
+    key: icearmor_total_pantycelica
+    when:
+    - panty_wearer_enemy == e_celica
+    - not (icearmorvar_get("icearmor_total_pantycelica") == None)
+    line: 2364
+  - var: icearmorvar
+    key: icearmor_day_pantycelica
+    when:
+    - panty_wearer_enemy == e_celica
+    line: 2365
+  - var: vivivar
+    key: vivi_total_pantycelica
+    when:
+    - panty_wearer_enemy == e_vivi
+    - vivivar_get("vivi_total_pantycelica") == None
+    line: 2489
+  - var: vivivar
+    key: vivi_total_pantycelica
+    when:
+    - panty_wearer_enemy == e_vivi
+    - not (vivivar_get("vivi_total_pantycelica") == None)
+    line: 2491
+  - var: vivivar
+    key: vivi_day_pantycelica
+    when:
+    - panty_wearer_enemy == e_vivi
+    line: 2492
 pinkpanties_talk:
   id: pinkpanties_talk
   file: renpy_events_pinkpanties.rpy
@@ -10702,6 +13995,102 @@ events_battle_pirate:
     - e_galiene in permanent_allies
     - flag_list.get_value_prefixnum("event_pirate") == 0
     line: 132
+  var_sets:
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - flag_list.has("force_quit_battle")
+    - e_galiene in permanent_allies
+    - piratevar_get("times_possess_galiene") == None
+    line: 135
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - flag_list.has("force_quit_battle")
+    - e_galiene in permanent_allies
+    - not (piratevar_get("times_possess_galiene") == None)
+    line: 137
+  - var: piratevar
+    key: possess_galiene_day
+    when:
+    - flag_list.has("force_quit_battle")
+    - e_galiene in permanent_allies
+    line: 138
+  - var: piratevar
+    key: times_won
+    when:
+    - flag_list.has("force_quit_battle")
+    - piratevar_get("times_won") == None
+    line: 402
+  - var: piratevar
+    key: times_won
+    when:
+    - flag_list.has("force_quit_battle")
+    - not (piratevar_get("times_won") == None)
+    line: 404
+  - var: piratevar
+    key: won_day
+    when:
+    - flag_list.has("force_quit_battle")
+    line: 405
+  - var: piratevar
+    key: times_defeated
+    when:
+    - not (flag_list.has("force_quit_battle"))
+    - flag_list.get_value_prefixnum("event_pirate") >=4
+    - piratevar_get("times_defeated") == None
+    line: 434
+  - var: piratevar
+    key: times_defeated
+    when:
+    - not (flag_list.has("force_quit_battle"))
+    - flag_list.get_value_prefixnum("event_pirate") >=4
+    - not (piratevar_get("times_defeated") == None)
+    line: 437
+  - var: piratevar
+    key: defeat_day
+    when:
+    - not (flag_list.has("force_quit_battle"))
+    - flag_list.get_value_prefixnum("event_pirate") >=4
+    line: 438
+  - var: piratevar
+    key: times_defeated
+    when:
+    - not (flag_list.has("force_quit_battle"))
+    - not (flag_list.get_value_prefixnum("event_pirate") >=4)
+    - piratevar_get("times_defeated") == None
+    line: 464
+  - var: piratevar
+    key: times_defeated
+    when:
+    - not (flag_list.has("force_quit_battle"))
+    - not (flag_list.get_value_prefixnum("event_pirate") >=4)
+    - not (piratevar_get("times_defeated") == None)
+    line: 466
+  - var: piratevar
+    key: defeat_day
+    when:
+    - not (flag_list.has("force_quit_battle"))
+    - not (flag_list.get_value_prefixnum("event_pirate") >=4)
+    line: 467
+  - var: piratevar
+    key: total_days_possess_galiene
+    when:
+    - not (flag_list.has("force_quit_battle"))
+    - not (flag_list.get_value_prefixnum("event_pirate") >=4)
+    - get_mood(e_galiene) == "dizzy"
+    - piratevar_get("possess_galiene_day") != None
+    - piratevar_get("total_days_possess_galiene") == None
+    line: 490
+  - var: piratevar
+    key: total_days_possess_galiene
+    when:
+    - not (flag_list.has("force_quit_battle"))
+    - not (flag_list.get_value_prefixnum("event_pirate") >=4)
+    - get_mood(e_galiene) == "dizzy"
+    - piratevar_get("possess_galiene_day") != None
+    - not (piratevar_get("total_days_possess_galiene") == None)
+    line: 492
   affinity:
   - character: e_pirate
     op: inc
@@ -10838,6 +14227,24 @@ events_nel_visits_the_pirateship:
     when:
     - pass_time_check_event(scene_name)
     line: 1583
+  var_sets:
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - pass_time_check_event(scene_name)
+    - piratevar_get("times_possess_galiene") == None
+    line: 1881
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - pass_time_check_event(scene_name)
+    - not (piratevar_get("times_possess_galiene") == None)
+    line: 1883
+  - var: piratevar
+    key: possess_galiene_day
+    when:
+    - pass_time_check_event(scene_name)
+    line: 1884
   story_flags:
   - flag: event_pirate
     value: 7_pirate_galiene_relationship_with_nel_celica
@@ -10882,6 +14289,27 @@ events_pirate_wants_recruits_at_the_cave:
     when:
     - pass_time_check_event(scene_name)
     line: 2193
+  var_sets:
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - pass_time_check_event(scene_name)
+    - e_galiene in get_ally_list()
+    - piratevar_get("times_possess_galiene") == None
+    line: 2246
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - pass_time_check_event(scene_name)
+    - e_galiene in get_ally_list()
+    - not (piratevar_get("times_possess_galiene") == None)
+    line: 2248
+  - var: piratevar
+    key: possess_galiene_day
+    when:
+    - pass_time_check_event(scene_name)
+    - e_galiene in get_ally_list()
+    line: 2249
   story_flags:
   - flag: event_pirate
     value: 8_pirate_instructs_celica_bring_recruits_to_cave
@@ -10921,6 +14349,44 @@ events_pirate_fingerfucks_nel:
   id: events_pirate_fingerfucks_nel
   file: renpy_events_pirate.rpy
   line: 2618
+  var_sets:
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - pass_time_check_event(scene_name)
+    - e_galiene in get_ally_list()
+    - piratevar_get("times_possess_galiene") == None
+    line: 2693
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - pass_time_check_event(scene_name)
+    - e_galiene in get_ally_list()
+    - not (piratevar_get("times_possess_galiene") == None)
+    line: 2695
+  - var: piratevar
+    key: possess_galiene_day
+    when:
+    - pass_time_check_event(scene_name)
+    - e_galiene in get_ally_list()
+    line: 2696
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - pass_time_check_event(scene_name)
+    - piratevar_get("times_possess_galiene") == None
+    line: 2741
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - pass_time_check_event(scene_name)
+    - not (piratevar_get("times_possess_galiene") == None)
+    line: 2743
+  - var: piratevar
+    key: possess_galiene_day
+    when:
+    - pass_time_check_event(scene_name)
+    line: 2744
   affinity:
   - character: e_pirate
     op: inc
@@ -11025,6 +14491,12 @@ events_pirate_sunbathes:
     when:
     - pass_time_check_event(scene_name)
     line: 4267
+  var_sets:
+  - var: piratevar
+    key: force_sunbath_on_quarterdeck
+    when:
+    - pass_time_check_event(scene_name)
+    line: 4275
   story_flags:
   - flag: event_pirate
     value: 10_pirate_sunbathes_during_day
@@ -11202,6 +14674,77 @@ pirate_talk:
     line: 6638
   - event: events_talk_end
     line: 6667
+  var_sets:
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - menu choice "Talk" (shown if flag_list.get_value_prefixnum("event_pirate") < 7 and c_enemy == e_pirate)
+    - flag_list.get_value_prefixnum("event_pirate") >= 5
+    - not (not e_galiene in permanent_allies)
+    - piratevar_get("times_possess_galiene") == None
+    line: 6216
+  - var: piratevar
+    key: times_possess_galiene
+    when:
+    - menu choice "Talk" (shown if flag_list.get_value_prefixnum("event_pirate") < 7 and c_enemy == e_pirate)
+    - flag_list.get_value_prefixnum("event_pirate") >= 5
+    - not (not e_galiene in permanent_allies)
+    - not (piratevar_get("times_possess_galiene") == None)
+    line: 6218
+  - var: piratevar
+    key: possess_galiene_day
+    when:
+    - menu choice "Talk" (shown if flag_list.get_value_prefixnum("event_pirate") < 7 and c_enemy == e_pirate)
+    - flag_list.get_value_prefixnum("event_pirate") >= 5
+    - not (not e_galiene in permanent_allies)
+    line: 6219
+  - var: piratevar
+    key: total_days_possess_galiene
+    when:
+    - menu choice "Give me back, Galiene!" (shown if c_enemy == e_galiene and ally_count() < 3 and has_body(get_enemy_player()))
+    - flag_list.get_value_prefixnum("event_pirate") >=5
+    - not (not world_is_ghostship(get_world()) and flag_list.get_value_prefixnum('event_pirate') <= 10)
+    - not get_enemy_player() != e_celica
+    - not get_possessions_victim(get_spirit_from_body(c_enemy)) != None
+    - piratevar_get("possess_galiene_day") != None
+    - piratevar_get("total_days_possess_galiene") == None
+    line: 6505
+  - var: piratevar
+    key: total_days_possess_galiene
+    when:
+    - menu choice "Give me back, Galiene!" (shown if c_enemy == e_galiene and ally_count() < 3 and has_body(get_enemy_player()))
+    - flag_list.get_value_prefixnum("event_pirate") >=5
+    - not (not world_is_ghostship(get_world()) and flag_list.get_value_prefixnum('event_pirate') <= 10)
+    - not get_enemy_player() != e_celica
+    - not get_possessions_victim(get_spirit_from_body(c_enemy)) != None
+    - piratevar_get("possess_galiene_day") != None
+    - not (piratevar_get("total_days_possess_galiene") == None)
+    line: 6507
+  - var: piratevar
+    key: pirate_ship_location
+    when:
+    - flag_list.get_value_prefixnum("event_pirate") in [12]
+    line: 6760
+  - var: piratevar
+    key: pirate_ship_location_update_day
+    when:
+    - flag_list.get_value_prefixnum("event_pirate") >= 11
+    - piratevar_get("pirate_ship_location_update_day") == None
+    line: 6764
+  - var: piratevar
+    key: pirate_ship_location
+    when:
+    - flag_list.get_value_prefixnum("event_pirate") >= 11
+    - piratevar_get("pirate_ship_location_update_day") != int(get_day_num())
+    - not world_is_ghostship(get_world()) or is_status(s_deepsleep)
+    line: 6767
+  - var: piratevar
+    key: pirate_ship_location_update_day
+    when:
+    - flag_list.get_value_prefixnum("event_pirate") >= 11
+    - piratevar_get("pirate_ship_location_update_day") != int(get_day_num())
+    - not world_is_ghostship(get_world()) or is_status(s_deepsleep)
+    line: 6768
   story_flags:
   - flag: event_pirate
     value: 2_tried_reasoning
@@ -11671,6 +15214,25 @@ events_selena_visits_sleeping_celica:
     - flag_list.get_value_prefixnum('event_succubus') == 2
     - relationship_is_status_normal(e_selena) == 'normal'
     source: scheduler.rpy:309
+  var_sets:
+  - var: succubusvar
+    key: times_fingersex_celica
+    when:
+    - pass_time_check_event(scene_name)
+    - succubusvar_get("times_fingersex_celica") == None
+    line: 791
+  - var: succubusvar
+    key: times_fingersex_celica
+    when:
+    - pass_time_check_event(scene_name)
+    - not (succubusvar_get("times_fingersex_celica") == None)
+    line: 793
+  - var: succubusvar
+    key: went_dreamworld_today
+    when:
+    - pass_time_check_event(scene_name)
+    - succubusvar_get("went_dreamworld_today") == True
+    line: 881
   affinity:
   - character: e_selena
     op: inc
@@ -11931,6 +15493,43 @@ events_slimegirl_appear:
     - not (flag_list.has("force_quit_battle"))
     - flag_list.get_value_prefixnum("event_slimegirl") == 1
     line: 339
+  var_sets:
+  - var: slimegirlvar
+    key: times_won
+    when:
+    - pass_time_check_event(scene_name)
+    - flag_list.has("force_quit_battle")
+    - affinity_get(e_slimegirl) == 0.9
+    - slimegirlvar_get("times_won") == None
+    line: 306
+  - var: slimegirlvar
+    key: times_won
+    when:
+    - pass_time_check_event(scene_name)
+    - flag_list.has("force_quit_battle")
+    - affinity_get(e_slimegirl) == 0.9
+    - not (slimegirlvar_get("times_won") == None)
+    line: 308
+  - var: slimegirlvar
+    key: defeated_day
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    line: 330
+  - var: slimegirlvar
+    key: times_defeated
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    - slimegirlvar_get("times_defeated") == None
+    line: 332
+  - var: slimegirlvar
+    key: times_defeated
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.has("force_quit_battle"))
+    - not (slimegirlvar_get("times_defeated") == None)
+    line: 334
 slimegirl_won_battle:
   id: slimegirl_won_battle
   file: renpy_events_slimegirl.rpy
@@ -11944,6 +15543,17 @@ slimegirl_won_battle:
     when:
     - flag_list.get_value_prefixnum("event_slimegirl") >= 6
     line: 559
+  var_sets:
+  - var: slimegirlvar
+    key: times_won
+    when:
+    - slimegirlvar_get("times_won") == None
+    line: 374
+  - var: slimegirlvar
+    key: times_won
+    when:
+    - not (slimegirlvar_get("times_won") == None)
+    line: 376
   cross_flags:
   - flag: violet_slimecockfucks_celica
     when:
@@ -11999,6 +15609,17 @@ events_slimegirl_mimic_magic:
     when:
     - pass_time_check_event(scene_name)
     line: 1097
+  var_sets:
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - pass_time_check_event(scene_name)
+    line: 1125
+  - var: slimegirlvar
+    key: copy_move
+    when:
+    - pass_time_check_event(scene_name)
+    line: 1132
   story_flags:
   - flag: event_slimegirl
     value: 6_forced_to_wear
@@ -12032,6 +15653,12 @@ events_slimegirl_use_celica_for_magic:
     - pass_time_check_event(scene_name)
     - count_item(slimegirlvar_get("slimesuititem")) > 0
     line: 1196
+  var_sets:
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - pass_time_check_event(scene_name)
+    line: 1514
   story_flags:
   - flag: event_slimegirl
     value: 7_learned_charm_spell
@@ -12059,6 +15686,17 @@ events_slimegirl_goes_fullbody:
     - pass_time_check_event(scene_name)
     - count_item(slimegirlvar_get("slimesuititem")) > 0
     line: 1581
+  var_sets:
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - pass_time_check_event(scene_name)
+    line: 1685
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - pass_time_check_event(scene_name)
+    line: 1686
   story_flags:
   - flag: event_slimegirl
     value: 8_fullbody_wear
@@ -12070,6 +15708,17 @@ events_slimegirl_morphs_into_panties:
   id: events_slimegirl_morphs_into_panties
   file: renpy_events_slimegirl.rpy
   line: 1952
+  var_sets:
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - pass_time_check_event(scene_name)
+    line: 2033
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - pass_time_check_event(scene_name)
+    line: 2034
   story_flags:
   - flag: event_slimegirl
     value: 9_panty_morph
@@ -12131,6 +15780,12 @@ events_slimegirl_latex_disguise:
     - pass_time_check_event(scene_name)
     - flag_list.get_value_prefixnum("event_fargrim") <= 2
     line: 3090
+  var_sets:
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - pass_time_check_event(scene_name)
+    line: 2956
 events_slimegirl_auction_reconnaissance:
   id: events_slimegirl_auction_reconnaissance
   file: renpy_events_slimegirl.rpy
@@ -12239,6 +15894,13 @@ events_slimegirl_meet_mirania:
     - pass_time_check_event(scene_name)
     - slimegirlvar_get("latex_level") != 2
     line: 4945
+  var_sets:
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - pass_time_check_event(scene_name)
+    - slimegirlvar_get("latex_level") != 2
+    line: 5089
   story_flags:
   - flag: event_mirania
     value: 1_meet_mirania
@@ -12262,10 +15924,69 @@ events_slimegirl_forced_to_wear:
   id: events_slimegirl_forced_to_wear
   file: renpy_events_slimegirl.rpy
   line: 5335
+  var_sets:
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - pass_time_check_event(scene_name)
+    line: 5375
 events_slimesuit_molest:
   id: events_slimesuit_molest
   file: renpy_events_slimegirl.rpy
   line: 5414
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:415
+    when:
+    - inenemy in [e_slimegirl,None]
+    - not get_enemy_player() != e_celica
+    - not enemy_get_possession_status(e_celica) != None
+    - not len(get_location_npc_list(in_location=get_location())) > 0
+    - not count_item(slimegirlvar_get('slimesuititem')) == 0
+    - not (is_being_grabbed(e_celica) and get_first_grab(e_celica)[1] != e_slimegirl)
+    - pass_time_check_event("events_slimesuit_molest")
+  var_sets:
+  - var: slimegirlvar
+    key: times_slimesuit_milk_magic
+    when:
+    - pass_time_check_event(scene_name)
+    - slimegirlvar_get("times_slimesuit_milk_magic") == None
+    line: 5444
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - pass_time_check_event(scene_name)
+    - not (slimegirlvar_get("times_slimesuit_milk_magic") == None)
+    - slimegirlvar_get("times_slimesuit_milk_magic") == 0
+    - before_suittype != ""
+    line: 5456
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - pass_time_check_event(scene_name)
+    - not (slimegirlvar_get("times_slimesuit_milk_magic") == None)
+    - not (slimegirlvar_get("times_slimesuit_milk_magic") == 0)
+    - before_suittype != ""
+    line: 5469
+  - var: slimegirlvar
+    key: times_slimesuit_milk_magic
+    when:
+    - pass_time_check_event(scene_name)
+    - not (slimegirlvar_get("times_slimesuit_milk_magic") == None)
+    line: 5482
+  - var: slimegirlvar
+    key: HP
+    when:
+    - pass_time_check_event(scene_name)
+    - not (slimegirlvar_get("times_slimesuit_milk_magic") == None)
+    line: 5498
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - pass_time_check_event(scene_name)
+    - not (slimegirlvar_get("times_slimesuit_milk_magic") == None)
+    - before_suittype != ""
+    line: 5520
   achievements:
   - name: Magic Milk
     when:
@@ -12276,6 +15997,41 @@ events_slimegirl_straponfucks_evie:
   id: events_slimegirl_straponfucks_evie
   file: renpy_events_slimegirl.rpy
   line: 5538
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:413
+    when:
+    - inenemy in [e_slimegirl,None]
+    - not get_enemy_player() != e_celica
+    - not enemy_get_possession_status(e_celica) != None
+    - not len(get_location_npc_list(in_location=get_location())) > 0
+    - not count_item(slimegirlvar_get('slimesuititem')) == 0
+    - not (is_being_grabbed(e_celica) and get_first_grab(e_celica)[1] != e_slimegirl)
+    - flag_list.get_value_prefixnum("event_slimegirl") >= 13
+    - is_crossrelationship("nel_straponfucks_evie")
+    - not is_crossrelationship("violet_straponfucks_evie")
+    - not ally_has(e_evie)
+    - relationship_is_status_normal(e_evie) == 'normal'
+    - npc_can_be_found(e_evie)
+    - ally_count() == 0
+  - from: null
+    source: renpy_events_interrupts.rpy:479
+    when:
+    - inenemy in [e_slimegirl,None]
+    - not flag_list.get_value_prefixnum('event_slimegirl') < 12
+    - not get_enemy_player() != e_celica
+    - not enemy_get_possession_status(e_celica) != None
+    - not len(get_location_npc_list(in_location=current_location)) > 0
+    - not (get_kitsuneshrine_value(e_celica, e_slimegirl) <= 0 and slimegirlvar_get('takeover_day') == int(get_day_num()))
+    - not count_item(slimegirlvar_get('slimesuititem')) == 0
+    - not (is_being_grabbed(e_celica) and get_first_grab(e_celica)[1] != e_slimegirl)
+    - slimegirlvar_get("slimesuit") == "enabled" or get_kitsuneshrine_value(e_celica, e_slimegirl) >=5
+    - is_crossrelationship("violet_straponfucks_evie")
+    - not ally_has(e_evie)
+    - relationship_is_status_normal(e_evie) == 'normal'
+    - npc_can_be_found(e_evie)
+    - ally_count() == 0
+    - scheduler_day_run('events_slimegirl_straponfucks_evie') + 1 < int(get_day_num())
   leads_to:
   - event: events_slimesuit_changetype
     when:
@@ -12292,6 +16048,10 @@ events_slimegirl_straponfucks_evie:
     when:
     - not is_crossrelationship("violet_straponfucks_evie")
     line: 6043
+  var_sets:
+  - var: slimegirlvar
+    key: latex_level
+    line: 6051
 events_slimegirl_becomes_celestian:
   id: events_slimegirl_becomes_celestian
   file: renpy_events_slimegirl.rpy
@@ -12353,10 +16113,137 @@ events_violet_visits_slimebed_sleeping_celica:
   id: events_violet_visits_slimebed_sleeping_celica
   file: renpy_events_slimegirl.rpy
   line: 6893
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:129
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - len(wakeup_normal_event_list) == 0
+    - len(wakeup_priority_event_list) == 0
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - get_home() == l_lighthouseviolet
+    - get_possessions_victim(slimegirl_get_enemy()) == None
+    - get_possessions_possessor(e_celica) == None
+    - flag_list.get_value_prefixnum('event_slimegirl') >= 18
+    - decide_probability_simple(0.5 + 0.1 * get_kitsuneshrine_value(e_celica, e_slimegirl))
+  var_sets:
+  - var: slimegirlvar
+    key: times_slimebedcunnilingus_celica
+    when:
+    - pass_time_check_event(scene_name)
+    - slimegirlvar_get("times_slimebedcunnilingus_celica") == None
+    line: 7075
+  - var: slimegirlvar
+    key: times_slimebedcunnilingus_celica
+    when:
+    - pass_time_check_event(scene_name)
+    - not (slimegirlvar_get("times_slimebedcunnilingus_celica") == None)
+    line: 7077
 events_slimesuit_changetype:
   id: events_slimesuit_changetype
   file: renpy_events_slimegirl.rpy
   line: 7115
+  var_sets:
+  - var: slimegirlvar
+    key: slimegirl_enemy
+    when:
+    - intype == "slimegirl_is_human"
+    - slimegirl_get_enemy() == e_slimegirl
+    line: 7178
+  - var: slimegirlvar
+    key: slimegirl_enemy
+    when:
+    - intype == "slimegirl_is_slime"
+    - slimegirl_get_enemy() == e_violet
+    line: 7190
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - intype == "normal"
+    - slimegirlvar_get("slimesuittype") != "normal"
+    - slimegirlvar_get("slimesuittype") == "latex"
+    line: 7212
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - intype == "normal"
+    - slimegirlvar_get("slimesuittype") != "normal"
+    line: 7217
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - intype == "full"
+    - slimegirlvar_get("slimesuittype") != "full"
+    - slimegirlvar_get("slimesuittype") == "latex"
+    line: 7226
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - intype == "full"
+    - slimegirlvar_get("slimesuittype") != "full"
+    line: 7231
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - intype == "panties"
+    - slimegirlvar_get("slimesuittype") != "panties"
+    - slimegirlvar_get("slimesuittype") == "latex"
+    line: 7241
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - intype == "panties"
+    - slimegirlvar_get("slimesuittype") != "panties"
+    line: 7243
+  - var: slimegirlvar
+    key: slimesuittype
+    when:
+    - intype == "latex"
+    - slimegirlvar_get("slimesuittype") != "latex"
+    line: 7251
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - intype == "latex"
+    - slimegirlvar_get("slimesuittype") != "latex"
+    line: 7252
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - intype == "latex_armsshow"
+    line: 7275
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - intype == "latex_armshide"
+    line: 7295
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - intype == "latex_headshow"
+    line: 7317
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - intype == "latex_headhide"
+    line: 7341
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - intype == "latex_violetshow"
+    line: 7363
+  - var: slimegirlvar
+    key: total_level4_decisions
+    when:
+    - intype == "latex_violetshow"
+    line: 7364
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - intype == "latex_violethide"
+    line: 7380
 violet_latex_increase_takes_over:
   id: violet_latex_increase_takes_over
   file: renpy_events_slimegirl.rpy
@@ -12418,6 +16305,12 @@ latexsuit_violet_decides:
     - not is_setup_frame_active()
     - violet_decision == "celestian_masturbate"
     line: 7672
+  var_sets:
+  - var: slimegirlvar
+    key: total_level4_decisions
+    when:
+    - not is_setup_frame_active()
+    line: 7681
 allytalk_slimegirl:
   id: allytalk_slimegirl
   file: renpy_events_slimegirl.rpy
@@ -12492,6 +16385,41 @@ allytalk_violet:
     line: 7889
   - event: events_talk_end
     line: 7893
+  var_sets:
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - menu choice "Ask Violet to release you." (shown if slimegirlvar_get("slimesuittype") == "latex" and slimegirlvar_get("latex_level") in [2,3] and flag_list.get_value_prefixnum("event_slimegirl") >= 12 and get_enemy_player()== e_celica)
+    line: 7809
+  - var: slimegirlvar
+    key: HP
+    when:
+    - menu choice "Try to remove her!" (shown if slimegirlvar_get("slimesuit") == "enabled" and slimegirlvar_get("latex_level") in [0,None] and get_enemy_player()== e_celica)
+    - not (len(get_location_npc_list(in_location=get_location())) > 0 or ally_count() > 0)
+    line: 7855
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - menu choice "Try to remove her!" (shown if slimegirlvar_get("slimesuit") == "enabled" and slimegirlvar_get("latex_level") in [0,None] and get_enemy_player()== e_celica)
+    - not (len(get_location_npc_list(in_location=get_location())) > 0 or ally_count() > 0)
+    - slimegirlvar_get("HP") <= 0
+    line: 7858
+  - var: slimegirlvar
+    key: times_slimesuit_riped_by_celica
+    when:
+    - menu choice "Try to remove her!" (shown if slimegirlvar_get("slimesuit") == "enabled" and slimegirlvar_get("latex_level") in [0,None] and get_enemy_player()== e_celica)
+    - not (len(get_location_npc_list(in_location=get_location())) > 0 or ally_count() > 0)
+    - slimegirlvar_get("HP") <= 0
+    - slimegirlvar_get("times_slimesuit_riped_by_celica") == None
+    line: 7861
+  - var: slimegirlvar
+    key: times_slimesuit_riped_by_celica
+    when:
+    - menu choice "Try to remove her!" (shown if slimegirlvar_get("slimesuit") == "enabled" and slimegirlvar_get("latex_level") in [0,None] and get_enemy_player()== e_celica)
+    - not (len(get_location_npc_list(in_location=get_location())) > 0 or ally_count() > 0)
+    - slimegirlvar_get("HP") <= 0
+    - not (slimegirlvar_get("times_slimesuit_riped_by_celica") == None)
+    line: 7863
 violet_talk:
   id: violet_talk
   file: renpy_events_slimegirl.rpy
@@ -12567,6 +16495,81 @@ slimegirl_talk:
     line: 8354
   - event: events_talk_end
     line: 8410
+  var_sets:
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - menu choice "Talk"
+    - flag_list.get_value_prefixnum('event_slimegirl') >= 7
+    - get_enemy_player() == e_celica
+    - menu choice "Yes"
+    line: 8053
+  - var: slimegirlvar
+    key: defeated_day
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (flag_list.has("force_quit_battle"))
+    line: 8381
+  - var: slimegirlvar
+    key: times_defeated
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (flag_list.has("force_quit_battle"))
+    - slimegirlvar_get("times_defeated") == None
+    line: 8384
+  - var: slimegirlvar
+    key: times_defeated
+    when:
+    - menu choice "Fight her!" (shown if relationship_can_be_fought(get_enemy_player(),c_enemy))
+    - not (flag_list.has("force_quit_battle"))
+    - not (slimegirlvar_get("times_defeated") == None)
+    line: 8386
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - varname == 'slimesuit'
+    - var1 in ['disabled', 'disabled_but_keep']
+    line: 8501
+  - var: slimegirlvar
+    key: slimesuit
+    when:
+    - varname == 'slimesuittype'
+    - var1 != None
+    - slimegirlvar_get("slimesuittype") != var1
+    - slimegirlvar_get("slimesuit") == "enabled"
+    line: 8508
+  - var: slimegirlvar
+    key: HP
+    when:
+    - varname == 'slimesuittype'
+    - var1 != None
+    - slimegirlvar_get("slimesuittype") != var1
+    - slimegirlvar_get("slimesuit") == "enabled"
+    line: 8511
+  - var: slimegirlvar
+    key: MP
+    when:
+    - varname == 'slimesuittype'
+    - var1 != None
+    - slimegirlvar_get("slimesuittype") != var1
+    - slimegirlvar_get("slimesuit") == "enabled"
+    line: 8512
+  - var: slimegirlvar
+    key: latex_level
+    when:
+    - varname == 'slimesuittype'
+    - var1 != None
+    - slimegirlvar_get("slimesuittype") != var1
+    - var1 != "latex"
+    line: 8518
+  - var: slimegirlvar
+    key: refresh_copy_moves
+    when:
+    - check_if_defined('e_slimegirl')
+    - check_if_defined('e_violet')
+    - hasattr(e_slimegirl, 'grabby_where')
+    - (flag_list.get_value_prefixnum("event_slimegirl") >= 6 and flag_list.get_value_prefixnum("event_slimegirl") < 18) or slimegirl_is_ally
+    line: 8719
   story_flags:
   - flag: event_slimegirl
     value: 5_talked_about_her_past
@@ -12586,6 +16589,25 @@ events_appear_dreamworld:
   id: events_appear_dreamworld
   file: renpy_events_succubus.rpy
   line: 10
+  var_sets:
+  - var: succubusvar
+    key: times_dreamworld
+    when:
+    - succubusvar_get("times_dreamworld") == None or flag_list.has("enable_event_viewer")
+    line: 22
+  - var: succubusvar
+    key: times_dreamworld
+    when:
+    - not (succubusvar_get("times_dreamworld") == None or flag_list.has("enable_event_viewer"))
+    line: 27
+  - var: succubusvar
+    key: dreamworld_day
+    line: 28
+  - var: succubusvar
+    key: went_dreamworld_today
+    when:
+    - succubusvar_get("went_dreamworld_today") in [None,False]
+    line: 31
   story_flags:
   - flag: event_selena
     value: 9_talked_in_demon_form
@@ -12781,6 +16803,20 @@ events_sylvia_sleep_visit:
   id: events_sylvia_sleep_visit
   file: renpy_events_sylvia.rpy
   line: 9
+  launched_from:
+  - from: wake_up
+    source: renpy_events.rpy:108
+    when:
+    - pass_time_check_event("wake_up")
+    - not (get_enemy_player() == e_celica and is_equiped(i_succubus_ring) and succubusvar_get("went_dreamworld_today") in [None,False])
+    - get_enemy_player() == e_celica
+    - enemy_get_possession_status(get_enemy_player()) == None
+    - flag_list.get_value_prefixnum('event_sylvia') == 0
+    - get_location() == l_snowcastlebedroom
+    - flag_list.get_value_prefixnum('event_xantherus') >= 1
+    - scheduler_day_run('events_xantherus_and_the_darkworld_shards') + 4 < int(get_day_num())
+    - interrupt_decide_takeover('wakeup', 'events_sylvia_sleep_visit', e_sylvia)
+    - not player_in_onsen()
   story_flags:
   - flag: event_sylvia
     value: 1_located_the_grave
@@ -12834,6 +16870,77 @@ events_sylvia_visits_sleeping_xantherus:
     - not (not related_item_exists(i_bansheedress))
     - flag_list.get_value_prefixnum("event_sylvia") <= 3
     line: 1219
+  var_sets:
+  - var: sylviavar
+    key: sylvia_total_xantherus_bedfuck
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.get_value_prefixnum("event_sylvia") < 4)
+    - sylviavar_get("sylvia_total_xantherus_bedfuck") == None
+    line: 1156
+  - var: sylviavar
+    key: sylvia_total_xantherus_bedfuck
+    when:
+    - pass_time_check_event(scene_name)
+    - not (flag_list.get_value_prefixnum("event_sylvia") < 4)
+    - not (sylviavar_get("sylvia_total_xantherus_bedfuck") == None)
+    line: 1158
+  - var: sylviavar
+    key: sylvia_total_xantherus_bedblowjob
+    when:
+    - pass_time_check_event(scene_name)
+    - sylviavar_get("sylvia_total_xantherus_bedblowjob") == None
+    line: 1164
+  - var: sylviavar
+    key: sylvia_total_xantherus_bedblowjob
+    when:
+    - pass_time_check_event(scene_name)
+    - not (sylviavar_get("sylvia_total_xantherus_bedblowjob") == None)
+    line: 1166
+  - var: sylviavar
+    key: sylvia_gift
+    when:
+    - pass_time_check_event(scene_name)
+    - sylviavar_get("sylvia_gift") == None
+    - not related_item_exists(i_bansheedress)
+    - not related_item_exists(i_bansheeblindfold) or not related_item_exists(i_bansheeblindfold)
+    - not related_item_exists(i_bansheeblindfold)
+    line: 1177
+  - var: sylviavar
+    key: sylvia_gift
+    when:
+    - pass_time_check_event(scene_name)
+    - sylviavar_get("sylvia_gift") == None
+    - not related_item_exists(i_bansheedress)
+    - not related_item_exists(i_bansheeblindfold) or not related_item_exists(i_bansheeblindfold)
+    - not related_item_exists(i_bansheeshoes)
+    line: 1181
+  - var: sylviavar
+    key: sylvia_gift
+    when:
+    - pass_time_check_event(scene_name)
+    - sylviavar_get("sylvia_gift") == None
+    - not related_item_exists(i_bansheedress)
+    - not related_item_exists(i_bansheebra) or not related_item_exists(i_bansheepanties)
+    - not related_item_exists(i_bansheebra)
+    line: 1186
+  - var: sylviavar
+    key: sylvia_gift
+    when:
+    - pass_time_check_event(scene_name)
+    - sylviavar_get("sylvia_gift") == None
+    - not related_item_exists(i_bansheedress)
+    - not related_item_exists(i_bansheebra) or not related_item_exists(i_bansheepanties)
+    - not related_item_exists(i_bansheepanties)
+    line: 1190
+  - var: sylviavar
+    key: sylvia_gift
+    when:
+    - pass_time_check_event(scene_name)
+    - sylviavar_get("sylvia_gift") == None
+    - not related_item_exists(i_bansheedress)
+    - not related_item_exists(i_bansheedress)
+    line: 1194
   items_gained:
   - item: i_bansheeblindfold
     qty: 1
@@ -12893,6 +17000,12 @@ sylvia_acts:
   id: sylvia_acts
   file: renpy_events_sylvia.rpy
   line: 1258
+  var_sets:
+  - var: sylviavar
+    key: choice
+    when:
+    - enemy_has_status(e_celica,s_possessionsylvia)
+    line: 1338
   leads_to:
   - event: events_sylvia_visits_sleeping_xantherus
     when:
@@ -12921,10 +17034,23 @@ sylvia_talk:
     line: 1509
   - event: events_talk_end
     line: 1521
+  var_sets:
+  - var: sylviavar
+    key: sylvia_gift
+    when:
+    - menu choice "I'll lend you my body for a bit." (shown if enemy_possession_is_allowed(c_enemy,get_enemy_player()) and flag_list.get_value_prefixnum("event_sylvia") >=2)
+    - menu choice "Yes"
+    line: 1507
 events_tailorshop_first_visit:
   id: events_tailorshop_first_visit
   file: renpy_events_tailor.rpy
   line: 9
+  launched_from:
+  - from: events_plaza_tailor_meet
+    source: renpy_events_plaza.rpy:338
+    when:
+    - pass_time_check_event(scene_name)
+    - menu choice "Try to help…"
 tailor_talk:
   id: tailor_talk
   file: renpy_events_tailor.rpy
@@ -13247,6 +17373,41 @@ events_topi_fight:
   id: events_topi_fight
   file: renpy_events_topi.rpy
   line: 2295
+  var_sets:
+  - var: topivar
+    key: topi_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - topivar_get("topi_total_battles_lost") == None
+    line: 2333
+  - var: topivar
+    key: topi_total_battles_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    - not (topivar_get("topi_total_battles_lost") == None)
+    line: 2335
+  - var: topivar
+    key: topi_day_battle_lost
+    when:
+    - not flag_list.has("force_quit_battle")
+    line: 2336
+  - var: topivar
+    key: topi_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - topivar_get("topi_total_battles_won") == None
+    line: 2372
+  - var: topivar
+    key: topi_total_battles_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    - not (topivar_get("topi_total_battles_won") == None)
+    line: 2374
+  - var: topivar
+    key: topi_day_battle_won
+    when:
+    - not (not flag_list.has("force_quit_battle"))
+    line: 2375
 topi_acts:
   id: topi_acts
   file: renpy_events_topi.rpy
@@ -13306,6 +17467,11 @@ events_toystore_dwarf_meet:
   id: events_toystore_dwarf_meet
   file: renpy_events_toymaker.rpy
   line: 14
+  launched_from:
+  - from: events_guild_toymaker_visit
+    source: renpy_events_guild.rpy:622
+    when:
+    - pass_time_check_event(scene_name)
   story_flags:
   - flag: event_toymaker
     value: 2_accept_fairy_quest
@@ -13430,6 +17596,9 @@ events_traveler_first_meet:
     conditions:
     - scheduler_has_run('events_evie_learn_dred_valley')
     source: scheduler.rpy:75
+  launched_from:
+  - from: null
+    source: renpy_events_barkeeper.rpy:1479
   unlocks:
   - area: l_darkwoods
     when:
@@ -13571,6 +17740,13 @@ events_celica_rescues_busty:
   id: events_celica_rescues_busty
   file: renpy_events_velvetia.rpy
   line: 685
+  var_sets:
+  - var: cursedcitadelvar
+    key: reveal_wall
+    line: 905
+  - var: cursedcitadelvar
+    key: reveal_furniture
+    line: 906
   story_flags:
   - flag: event_velvetia
     value: 2_rescued_busty
@@ -13597,10 +17773,24 @@ events_celica_rescues_booty:
     when:
     - flag_list.get_value_prefixnum("event_fortus") < 3
     line: 1823
+  var_sets:
+  - var: cursedcitadelvar
+    key: reveal_wall
+    line: 1403
+  - var: cursedcitadelvar
+    key: reveal_furniture
+    line: 1404
 events_velvetia_becomes_celestian:
   id: events_velvetia_becomes_celestian
   file: renpy_events_velvetia.rpy
   line: 1854
+  var_sets:
+  - var: cursedcitadelvar
+    key: reveal_wall
+    line: 2011
+  - var: cursedcitadelvar
+    key: reveal_furniture
+    line: 2012
   cross_flags:
   - flag: velvetia_can_transform_celestian
     line: 2119
@@ -13725,6 +17915,16 @@ events_glace_and_vivi_mansion_maid:
   id: events_glace_and_vivi_mansion_maid
   file: renpy_events_vivi.rpy
   line: 782
+  launched_from:
+  - from: null
+    source: renpy_events_interrupts.rpy:430
+    when:
+    - inenemy in [e_icearmor,None]
+    - flag_list.get_value_prefixnum('event_icearmor') == 5
+    - flag_list.get_value_prefixnum('event_vivi') == 2
+    - affinity_get(e_icearmor) == 2.9
+    - scheduler_has_run('events_first_masquerade_party_with_edgar')
+    - pass_time_check_event("events_glace_and_vivi_mansion_maid")
   items_gained:
   - item: i_coin
     qty: 500
@@ -13798,6 +17998,61 @@ events_vivi_fight:
   id: events_vivi_fight
   file: renpy_events_vivi.rpy
   line: 3185
+  var_sets:
+  - var: vivivar
+    key: times_fought_vivi
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - vivivar_get("times_fought_vivi") == None
+    line: 3217
+  - var: vivivar
+    key: times_fought_vivi
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("enable_event_viewer")
+    - not (vivivar_get("times_fought_vivi") == None)
+    line: 3219
+  - var: vivivar
+    key: vivi_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - vivivar_get("vivi_total_battles_lost") == None
+    line: 3257
+  - var: vivivar
+    key: vivi_total_battles_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    - not (vivivar_get("vivi_total_battles_lost") == None)
+    line: 3259
+  - var: vivivar
+    key: vivi_day_battle_lost
+    when:
+    - pass_time_check_event(scene_name)
+    - not flag_list.has("force_quit_battle")
+    line: 3260
+  - var: vivivar
+    key: vivi_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - vivivar_get("vivi_total_battles_won") == None
+    line: 3298
+  - var: vivivar
+    key: vivi_total_battles_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    - not (vivivar_get("vivi_total_battles_won") == None)
+    line: 3300
+  - var: vivivar
+    key: vivi_day_battle_won
+    when:
+    - pass_time_check_event(scene_name)
+    - not (not flag_list.has("force_quit_battle"))
+    line: 3301
   leads_to:
   - event: events_icearmor_fight
     when:
