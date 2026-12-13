@@ -7,3 +7,4 @@ work/
 pytest-tmp/
 CLAUDE.local.md
 .claude/
+.cache/

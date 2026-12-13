@@ -9,6 +9,7 @@ import pytest
 from PIL import Image
 
 from townofmagic.paths import GENERATED, GUIDE
+from townofmagic.release import common
 from townofmagic.walkthrough import changes, yamlio
 lazy from townofmagic.walkthrough.book import Book
 
@@ -242,3 +243,9 @@ def test_static_assets_are_cache_busted(site: Path) -> None:
     links = re.findall(r'static/([\w.-]+\.(?:js|css))(\?v=[0-9a-f]{10})?"', page)
     assert links
     assert all(stamp for _, stamp in links), links
+
+
+def test_sidebar_links_the_offline_zip_of_this_release(site: Path) -> None:
+    url = common.asset_url("walkthrough", common.zip_name("walkthrough"))
+    html = (site / "index.html").read_text(encoding="utf-8")
+    assert f'id="offline-dl" href="{url}"' in html

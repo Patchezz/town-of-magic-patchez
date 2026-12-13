@@ -41,8 +41,8 @@ jobs:
           echo "release tags: ${tags:-none (site only)}"
       - name: Install Chromium (site PDF)
         run: uv run playwright install --with-deps chromium
-      - name: Build the site and the PDF into public/
-        run: uv run tom-build
+      - name: Build the site and the PDF into public/ (smallest PDF for the release)
+        run: uv run tom-build --small-pdf
       - name: Package every tagged component (all must succeed)
         env:
           TAGS: ${{ steps.tags.outputs.tags }}

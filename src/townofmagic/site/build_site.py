@@ -17,7 +17,9 @@ from townofmagic.walkthrough import pdf
 from townofmagic.walkthrough.build import build
 
 
-def build_all(out: Path, *, check: bool = False, with_pdf: bool = True) -> int:
+def build_all(
+    out: Path, *, check: bool = False, with_pdf: bool = True, small_pdf: bool = False
+) -> int:
     """Build the site into `out`; the PDF too unless `with_pdf` is false."""
     extra = downloads_context(with_pdf=with_pdf and not check)
     if check:
@@ -29,7 +31,10 @@ def build_all(out: Path, *, check: bool = False, with_pdf: bool = True) -> int:
         if print_dir is not None:
             target = out / common.pdf_name()
             pdf.render(
-                print_dir, target, common.read_version("walkthrough")["game_version"]
+                print_dir,
+                target,
+                common.read_version("walkthrough")["game_version"],
+                small=small_pdf,
             )
             print(pdf.verify(target))
             print("wrote", target.name)
@@ -42,9 +47,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--no-pdf", action="store_true", help="do not build the PDF edition"
     )
+    ap.add_argument(
+        "--small-pdf",
+        action="store_true",
+        help="smallest PDF: merges duplicate pictures, ~35 s slower (releases)",
+    )
     ap.add_argument("--out", type=Path, default=ROOT / "public")
     a = ap.parse_args(argv)
-    return build_all(a.out, check=a.check, with_pdf=not a.no_pdf)
+    return build_all(a.out, check=a.check, with_pdf=not a.no_pdf, small_pdf=a.small_pdf)
 
 
 if __name__ == "__main__":

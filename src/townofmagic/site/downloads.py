@@ -40,6 +40,7 @@ def downloads_context(*, with_pdf: bool) -> Obj:
     base = common.project()["project"]["release_base_url"].rstrip("/")
     return {
         "pdf_name": common.pdf_name() if with_pdf else None,
+        "offline_url": common.asset_url("walkthrough", common.zip_name("walkthrough")),
         "downloads": rows,
         "site_url": common.SITE_URL,
         "releases_url": base.rsplit("/tag", 1)[0],

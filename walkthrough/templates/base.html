@@ -32,6 +32,7 @@
   {% endfor %}
   {% if downloads is defined %}<div class="chblock" data-ch="downloads"><a class="ch" href="#downloads">Downloads (guide, mods)</a></div>{% endif %}
   {% if pdf_name %}<a class="ch ext" href="@ROOT@{{ pdf_name }}">PDF edition (A4, with links)</a>{% endif %}
+  {% if offline_url %}<a class="ch ext" id="offline-dl" href="{{ offline_url }}">Offline copy (zip, one HTML file)</a>{% endif %}
 </nav>{% endblock %}
 <main>
 {% block body %}{% endblock %}

@@ -18,9 +18,10 @@ the README header, the site footer and every release note.
 
 ## Commands
 - `uv run tom-verify --quick`: ruff, format, mypy, pyrefly, default tests, build check (~7 s).
-- `uv run tom-verify`: everything, incl. the site, pdf and game tiers (~50 s). Run it once
+- `uv run tom-verify`: everything, incl. the site, pdf, package and game tiers, in parallel
+  with one shared site+PDF build (~20 s). Run it once
   before you call a change done, and report its summary block as printed.
-- `uv run tom-build [--no-pdf] [--check]`: site into `public/index.html` (+ PDF, ~15 s).
+- `uv run tom-build [--no-pdf] [--check]`: site into `public/index.html` (+ PDF, ~7 s; releases use `--small-pdf`).
 - Targeted tests: `uv run pytest -q -m site -k <name>`. Plain `pytest` skips the
   site/pdf/game markers.
 - `uv run tom-update --game <dir>` / `tom-extract`: re-read game data into

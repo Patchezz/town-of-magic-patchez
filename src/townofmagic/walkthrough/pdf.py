@@ -56,8 +56,8 @@ def launch(p: Playwright) -> Browser:
     sys.exit(NO_CHROMIUM)
 
 
-def render(print_dir: Path, out: Path, version: str) -> None:
-    """Print `print_dir/print.html` to an A4 PDF at `out`."""
+def render(print_dir: Path, out: Path, version: str, *, small: bool = False) -> None:
+    """Print `print_dir/print.html` to an A4 PDF at `out` (`small`: see scrub)."""
     title = TITLE.format(version=version)
     with sync_playwright() as p:
         browser = launch(p)
@@ -76,7 +76,7 @@ def render(print_dir: Path, out: Path, version: str) -> None:
             margin={"top": "15mm", "bottom": "15mm", "left": "14mm", "right": "14mm"},
         )
         browser.close()
-    scrub(out, title)
+    scrub(out, title, small=small)
 
 
 BIG_IMAGE = 40 * 1024  # bytes of the stored stream; smaller pictures stay lossless
@@ -111,8 +111,11 @@ def shrink_images(doc: pymupdf.Document) -> int:
     return count
 
 
-def scrub(pdf: Path, title: str) -> None:
-    """Reset metadata (no author, no creator) and keep bookmarks and links."""
+def scrub(pdf: Path, title: str, *, small: bool = False) -> None:
+    """Reset metadata (no author, no creator), shrink big pictures, keep bookmarks and
+    links. `small` also merges the duplicate pictures Chromium embeds once per page
+    (garbage=4): about 1 MB smaller but ~35 s instead of ~0.5 s, so only the release
+    build uses it (`tom-build --small-pdf` in publish.yml)."""
     doc = pymupdf.open(pdf)
     doc.set_metadata(
         {
@@ -129,7 +132,7 @@ def scrub(pdf: Path, title: str) -> None:
     shrink_images(doc)
     tmp = pdf.with_suffix(".tmp")
     # object streams: ~7000 links and ~900 bookmarks are otherwise ~48000 plain objects
-    doc.save(tmp, garbage=4, deflate=True, use_objstms=1)
+    doc.save(tmp, garbage=4 if small else 1, deflate=True, use_objstms=1)
     doc.close()
     tmp.replace(pdf)
 
