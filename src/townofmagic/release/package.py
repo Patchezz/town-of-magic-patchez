@@ -5,8 +5,8 @@
     uv run tom-package mclg --notes        # print the release notes
 
 mclg:        dist/TownOfMagic-MCLG-<version>.zip
-walkthrough: dist/TownOfMagic-Walkthrough-<version>.zip (the offline copy: index.html,
-             README.txt, CREDITS.md, guide/) and, next to it,
+walkthrough: dist/TownOfMagic-Walkthrough-<version>.zip (the offline copy: three files,
+             index.html with everything inside, README.txt, CREDITS.md) and, next to it,
              dist/TownOfMagic-Walkthrough-<version>.pdf (its own release asset; the
              zip has no PDF, its PDF links point at the release download)
 
@@ -15,6 +15,7 @@ timestamps, no absolute paths.
 """
 
 import argparse
+import base64
 import re
 import sys
 import tempfile
@@ -63,6 +64,7 @@ This is an illustrated guide to the game Town of Magic, checked against game
 version {game_version}.
 
   HOW TO USE: open index.html in any web browser. It works offline.
+  It is a single self-contained file: nothing else is needed.
 
   Online (always the latest guide): {online}
   PDF edition (A4, clickable links): {pdf_url}
@@ -71,23 +73,52 @@ version {game_version}.
 Credits: guide by shadow (original PDF, up to 0.67), MCLG mod by Fantasmic,
 game by Deimus. Updated and rebuilt by Patchez. See CREDITS.md.
 """
-REF = re.compile(r'(\b(?:href|src))="((?:static|assets)/[^"]*)"')
-ASSET = re.compile(r'(?:href|src)="(assets/[^"?#]*)')
+MIME = {
+    ".webp": "image/webp",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".woff2": "font/woff2",
+}
+CSS_LINK = re.compile(r'<link rel="stylesheet" href="(static/[^"]+?)(?:\?[^"]*)?">')
+JS_TAG = re.compile(r'<script src="(static/[^"]+?)(?:\?[^"]*)?"></script>')
+URL_REF = re.compile(r'url\("(fonts/[^"]+)"\)')
+ASSET_REF = re.compile(r'\b(src|href)="(assets/[^"?#]+)"')
 
 
-def offline_index(html: str, pdf_url: str) -> str:
-    """The guide page for the zip: assets live in guide/, the PDF is a release asset."""
-    html = REF.sub(r'\1="guide/\2"', html)
+def data_uri(path: Path) -> str:
+    mime = MIME.get(path.suffix.lower(), "application/octet-stream")
+    return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
+
+
+def offline_index(html: str, site: Path, pdf_url: str) -> str:
+    """The guide as ONE file: styles, scripts, fonts and pictures are inline.
+
+    (One file extracts and opens fast; 500+ small files do not on Windows.) The PDF
+    is a release asset, so its links point at the release download.
+    """
+
+    def css(m: re.Match[str]) -> str:
+        text = (site / m[1]).read_text(encoding="utf-8")
+        text = URL_REF.sub(lambda f: f'url("{data_uri(site / "static" / f[1])}")', text)
+        return f"<style>{text}</style>"
+
+    def script(m: re.Match[str]) -> str:
+        text = (site / m[1]).read_text(encoding="utf-8")
+        return f"<script>{text.replace('</script', '<\\/script')}</script>"
+
+    html = CSS_LINK.sub(css, html)
+    html = JS_TAG.sub(script, html)
+    html = ASSET_REF.sub(lambda m: f'{m[1]}="{data_uri(site / m[2])}"', html)
     return html.replace(f'href="{common.pdf_name()}"', f'href="{pdf_url}"')
 
 
 def offline_files(site: Path) -> dict[str, Path | bytes]:
-    """Files of the walkthrough zip from a built site (no PDF, no redirect pages)."""
+    """The three files of the walkthrough zip, from a built site (no PDF)."""
     pdf_url = common.asset_url("walkthrough", common.pdf_name())
     html = (site / "index.html").read_text(encoding="utf-8")
-    used = set(ASSET.findall(html))
-    files: dict[str, Path | bytes] = {
-        "index.html": offline_index(html, pdf_url).encode("utf-8"),
+    return {
+        "index.html": offline_index(html, site, pdf_url).encode("utf-8"),
         "CREDITS.md": ROOT / "CREDITS.md",
         "README.txt": README.format(
             version=common.version_string("walkthrough"),
@@ -99,17 +130,6 @@ def offline_files(site: Path) -> dict[str, Path | bytes]:
             ],
         ).encode("utf-8"),
     }
-    files |= {
-        arc: path
-        for arc, path in tree(site / "static", "guide/static/").items()
-        if not arc.endswith("search_index.json")
-    }
-    files |= {
-        arc: path
-        for arc, path in tree(site / "assets", "guide/assets/").items()
-        if arc.removeprefix("guide/") in used
-    }
-    return files
 
 
 def package(component: str, *, with_pdf: bool = True) -> list[Path]:

@@ -96,6 +96,7 @@ def make_env(book: Book, extra: Obj) -> Environment:
         "HIDDEN_ITEMS": HIDDEN_ITEMS,
         "meta": book.data.get("meta", {}),
         "baseline": BASELINE_VERSION,
+        "guide_version": common.version_string("walkthrough"),
         "pdf_name": extra.get("pdf_name"),
         "enemy_index": book.enemy_index,
         "versions": book.version_info(),

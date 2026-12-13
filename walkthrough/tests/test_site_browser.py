@@ -18,6 +18,7 @@ lazy from pathlib import Path
 import pytest
 
 from townofmagic.paths import GUIDE
+from townofmagic.release import common
 from townofmagic.walkthrough import yamlio
 
 if TYPE_CHECKING:
@@ -488,3 +489,10 @@ def test_page_weight_budget(site: Path) -> None:
     )
     assert html < 1_600_000, html
     assert pictures < 3_000_000, pictures
+
+
+def test_top_bar_shows_the_full_guide_version(page: Page, site: Path) -> None:
+    page.goto((site / INDEX).as_uri(), wait_until="load")
+    version = common.version_string("walkthrough")
+    assert version in page.locator("header.top").inner_text()
+    assert version in page.locator("footer").inner_text()

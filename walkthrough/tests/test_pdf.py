@@ -213,3 +213,11 @@ def test_links_are_visible_in_print(print_dir: Path, browser: Browser) -> None:
     page.close()
     assert style["link"] != style["text"]
     assert "underline" in style["line"] or style["border"] != "none"
+
+
+def test_pdf_cover_and_last_chapter_show_the_version(
+    pdf_doc: pymupdf.Document,
+) -> None:
+    version = common.version_string("walkthrough")
+    assert version in pdf_doc[0].get_text()
+    assert version in pdf_doc[len(pdf_doc) - 1].get_text()

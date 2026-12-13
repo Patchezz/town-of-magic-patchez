@@ -7,7 +7,7 @@
   {% if book.cover_image %}<img src="{{ img(book.cover_image) }}" alt="">{% endif %}
   <h1>{{ book.title }}</h1>
   <p class="byline">{{ md(book.byline, true) }}</p>
-  <p class="ver">Updated for game version {{ book.game_version }}</p>
+  <p class="ver">Guide {{ guide_version }} · for game {{ book.game_version }}</p>
 </div>
 {{ md(book.intro) }}
 {% for ch in chapters %}
@@ -39,6 +39,7 @@
 </div>
 <div class="pagebreak"></div>
 <h1 class="chapter" id="ch-downloads">Downloads &amp; credits</h1>
+<p>This is guide version <b>{{ guide_version }}</b>, for game version {{ book.game_version }}.</p>
 <ul class="dash dlcredits">
 <li>This guide online (always the latest): <a href="{{ site_url }}">{{ site_url }}</a></li>
 <li>All releases: <a href="{{ releases_url }}">{{ releases_url }}</a></li>

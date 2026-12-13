@@ -43,9 +43,12 @@ def test_zip_root_has_exactly_the_entry_points(unzipped: Path) -> None:
         "index.html",
         "README.txt",
         "CREDITS.md",
-        "guide",
     }
     assert not list(unzipped.rglob("*.pdf"))
+    assert [p for p in unzipped.rglob("*") if p.is_dir()] == []
+    html = (unzipped / "index.html").read_text(encoding="utf-8")
+    assert not re.findall(r'(?:src|href)="(?:guide|static|assets)/', html)
+    assert '<link rel="stylesheet"' not in html
     readme = (unzipped / "README.txt").read_text(encoding="utf-8")
     assert "index.html" in readme
     assert "https://patchezz.github.io/town-of-magic-patchez/" in readme
@@ -63,34 +66,39 @@ def test_every_pdf_link_is_the_release_download(unzipped: Path) -> None:
 
 
 def test_offline_page_works_from_file_url(unzipped: Path, page: Page) -> None:
+    page_url = (unzipped / "index.html").as_uri()
+    requests: list[str] = []
+    page.on("request", lambda r: requests.append(r.url))
     failed: list[str] = []
     page.on("requestfailed", lambda r: failed.append(r.url))
-    page.on(
-        "response",
-        lambda r: failed.append(r.url) if r.status >= 400 else None,
-    )
     errors: list[str] = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto((unzipped / "index.html").as_uri(), wait_until="load")
-    # walk down the page so the lazy pictures load
-    height = page.evaluate("document.documentElement.scrollHeight")
-    for y in range(0, int(height), 4000):
-        page.evaluate(f"window.scrollTo(0, {y})")
-        page.wait_for_timeout(60)
-    page.wait_for_load_state("networkidle")
-    broken = page.evaluate(
-        "[...document.images].filter(i => i.complete && !i.naturalWidth)"
-        ".map(i => i.getAttribute('src'))"
+    page.goto(page_url, wait_until="load")
+    # make every lazy picture load, then wait for all of them
+    page.evaluate("[...document.images].forEach(i => { i.loading = 'eager'; })")
+    page.wait_for_function(
+        "[...document.images].every(i => i.complete && i.naturalWidth > 0)",
+        timeout=30000,
     )
-    assert broken == []
-    assert page.evaluate("[...document.images].some(i => i.naturalWidth > 0)")
-    # the stylesheet and the bundled font were applied
+    assert page.evaluate("document.images.length") > 300
+    # nothing but the page itself and data: URIs was requested
+    assert [u for u in requests if u != page_url and not u.startswith("data:")] == []
+    assert failed == []
+    # the bundled font is the one in use
     assert page.evaluate("document.fonts.check('16px Carlito')")
+    assert page.evaluate(
+        "[...document.fonts].some(f => f.family.includes('Carlito')"
+        " && f.status === 'loaded')"
+    )
     page.fill("#q", "elven")
     page.wait_for_selector("#qr a")
     assert page.locator("#qr a").count() > 0
     page.keyboard.press("Escape")
     page.select_option("#vsel", "0.76.006")
     assert page.locator(".chg-add").count() > 0
-    assert failed == []
+    assert (
+        page.locator("header.top")
+        .inner_text()
+        .count(common.version_string("walkthrough"))
+    )
     assert errors == []
