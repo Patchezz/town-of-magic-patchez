@@ -31,6 +31,7 @@ lazy from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
+from townofmagic.release import common
 from townofmagic.site.images import Picture, convert_all
 from townofmagic.walkthrough.book import (
     BASELINE_VERSION,
@@ -117,7 +118,7 @@ def render_pages(book: Book, extra: Obj) -> Site:
         site.pages[url] = env.get_template(template).render(page_url=url, **ctx)
 
     render(PAGE, "index.html", **extra)
-    render(PRINT_PAGE, "print.html", az_index=az_index(book.entries()))
+    render(PRINT_PAGE, "print.html", az_index=az_index(book.entries()), **extra)
     # the old per-chapter addresses keep working: each one redirects into the page
     old = {c["id"]: c["title"] for c in site.chapters}
     if "downloads" in extra:
@@ -201,7 +202,9 @@ def to_print_links(body: str, chapter_ids: set[str]) -> str:
         target = m.group(1)
         if target in chapter_ids:
             return f'href="#ch-{target}"'
-        return f'href="#{target}"' if target in have else m.group(0)
+        if target in have:
+            return f'href="#{target}"'
+        return f'href="{common.SITE_URL}#{target}"'  # never a relative file link
 
     return re.sub(rf'href="{re.escape(PAGE)}#([^"]+)"', anchor, body)
 

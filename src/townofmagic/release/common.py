@@ -7,6 +7,8 @@ lazy from pathlib import Path
 
 from townofmagic.paths import ROOT
 
+SITE_URL = "https://patchezz.github.io/town-of-magic-patchez/"
+
 CREDITS: list[str] = [
     "Game: **Town of Magic** by **Deimus**.",
     (
@@ -79,6 +81,18 @@ def tag_name(component: str) -> str:
 def release_url(component: str) -> str:
     base = project()["project"]["release_base_url"].rstrip("/")
     return f"{base}/{tag_name(component)}"
+
+
+def zip_name(component: str) -> str:
+    """File name of the component's release zip."""
+    comp = project()["components"][component]
+    return f"TownOfMagic-{comp['package_name']}-{version_string(component)}.zip"
+
+
+def asset_url(component: str, filename: str) -> str:
+    """Direct download URL of a file attached to the component's release."""
+    base = project()["project"]["release_base_url"].rstrip("/").rsplit("/tag", 1)[0]
+    return f"{base}/download/{tag_name(component)}/{filename}"
 
 
 def pdf_name() -> str:

@@ -5,7 +5,7 @@ against, and a revision number that goes up when a release is fixed.</p>
 <tr><th>Component</th><th>Version</th><th>What it is</th><th>Download</th></tr>
 {% for c in downloads %}
 <tr><td><b>{{ c.title }}</b></td><td>{{ c.version }}</td><td>{{ c.description }}</td>
-<td><a href="{{ c.url }}">{{ c.tag }}</a>{% if c.pdf %}<br><a href="{{ c.pdf }}">PDF edition ({{ c.pdf }})</a>{% endif %}</td></tr>
+<td>{% for f in c.files %}<a href="{{ f.url }}">{{ f.label }}</a><br>{% endfor %}<a class="muted" href="{{ c.url }}">release page ({{ c.tag }})</a></td></tr>
 {% endfor %}
 </table>
 <p class="muted">Links point to the release page of that exact version. Newer or older versions are listed on the

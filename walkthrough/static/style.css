@@ -133,7 +133,10 @@ input.filter { width: 320px; padding: 5px 10px; margin: 6px 0 12px; }
 @media print {
   header.top, nav.side, footer, input.filter, .chgremoved { display: none; }
   body { background: #fff; } main { box-shadow: none; margin: 0; padding: 0; }
-  a { color: inherit; text-decoration: none; }
+  /* links are dark blue (still dark in grayscale) with a thin dotted underline */
+  a { color: #1a2f7a; text-decoration: underline dotted; text-decoration-thickness: 0.6px; text-underline-offset: 1.5px; }
+  .azindex a, a.lewdtag { color: inherit; text-decoration: none; }
+  .dlcredits a { overflow-wrap: anywhere; }
   section.sec { break-inside: avoid-page; }
   h1.chapter { break-before: page; }
   /* a heading never ends a page, and its picture stays with it (the PDF link targets the section) */

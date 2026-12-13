@@ -41,6 +41,8 @@ jobs:
         run: uv run pytest -m site
       - name: pytest -m pdf (the A4 PDF)
         run: uv run pytest -m pdf --basetemp=pytest-tmp
+      - name: pytest -m package (the offline zip, from file://)
+        run: uv run pytest -m package
       - name: Keep the built PDF when its test fails
         if: failure()
         uses: actions/upload-artifact@v7

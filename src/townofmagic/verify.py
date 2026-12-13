@@ -29,6 +29,7 @@ CHECKS: list[Check] = [
     Check("pytest", [UV, "run", "pytest", "-q"]),
     Check("pytest -m site", [UV, "run", "pytest", "-q", "-m", "site"], slow=True),
     Check("pytest -m pdf", [UV, "run", "pytest", "-q", "-m", "pdf"], slow=True),
+    Check("pytest -m package", [UV, "run", "pytest", "-q", "-m", "package"], slow=True),
     Check("pytest -m game", [UV, "run", "pytest", "-q", "-m", "game"], slow=True),
     Check("tom-build --check", [UV, "run", "tom-build", "--check", "--no-pdf"]),
 ]

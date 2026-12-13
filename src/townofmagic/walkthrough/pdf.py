@@ -13,6 +13,7 @@ import argparse
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 
 lazy import pymupdf
 lazy from playwright.sync_api import Browser, Playwright, sync_playwright
@@ -78,6 +79,38 @@ def render(print_dir: Path, out: Path, version: str) -> None:
     scrub(out, title)
 
 
+BIG_IMAGE = 40 * 1024  # bytes of the stored stream; smaller pictures stay lossless
+JPEG_QUALITY = 80
+
+
+def shrink_images(doc: pymupdf.Document) -> int:
+    """Re-encode big opaque pictures as JPEG; icons and transparent ones stay lossless.
+
+    Keeps the PDF under the 10 MB attachment limit of the forum. Returns how many.
+    """
+    done: set[int] = set()
+    count = 0
+    d: Any = doc  # pymupdf's own typing lacks these calls
+    for page in d:
+        for xref, smask, *_ in page.get_images(full=True):
+            if xref in done or smask:
+                continue
+            done.add(xref)
+            old = len(d.xref_stream_raw(xref))
+            if old <= BIG_IMAGE:
+                continue
+            pix: Any = pymupdf.Pixmap(doc, xref)
+            if pix.alpha:
+                continue
+            if pix.colorspace is None or pix.colorspace.n not in (1, 3):
+                pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+            jpeg = pix.tobytes("jpeg", jpg_quality=JPEG_QUALITY)
+            if len(jpeg) < old:
+                page.replace_image(xref, stream=jpeg)
+                count += 1
+    return count
+
+
 def scrub(pdf: Path, title: str) -> None:
     """Reset metadata (no author, no creator) and keep bookmarks and links."""
     doc = pymupdf.open(pdf)
@@ -93,8 +126,10 @@ def scrub(pdf: Path, title: str) -> None:
             "modDate": "",
         }
     )
+    shrink_images(doc)
     tmp = pdf.with_suffix(".tmp")
-    doc.save(tmp, garbage=3, deflate=True)
+    # object streams: ~7000 links and ~900 bookmarks are otherwise ~48000 plain objects
+    doc.save(tmp, garbage=4, deflate=True, use_objstms=1)
     doc.close()
     tmp.replace(pdf)
 
@@ -132,6 +167,7 @@ def verify(pdf: Path) -> dict[str, int]:
     internal, bad, external = count_links(doc)
     assert internal > 100, f"only {internal} internal links"
     assert bad == 0, f"{bad} internal links do not resolve to a page"
+    assert external > 0, "no web links (URI) in the PDF"
     toc = doc.get_toc()
     assert len(toc) >= 8, "no bookmarks (outline)"
     meta = doc.metadata or {}

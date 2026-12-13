@@ -14,6 +14,7 @@ from townofmagic.walkthrough import pdf as make_pdf
 
 if TYPE_CHECKING:
     import pymupdf
+    from playwright.sync_api import Browser
 
 pytestmark = [pytest.mark.pdf, pytest.mark.xdist_group("pdf")]
 
@@ -137,3 +138,78 @@ def test_internal_links_stay_on_real_pages(pdf_doc: pymupdf.Document) -> None:
     internal, bad, _ = make_pdf.count_links(pdf_doc)
     assert internal > 4000
     assert bad == 0
+
+
+MAX_BYTES = 9 * 1024 * 1024  # the forum's attachment limit is 10 MB
+
+
+def test_pdf_fits_the_forum_limit(pdf_file: Path) -> None:
+    assert pdf_file.stat().st_size < MAX_BYTES
+
+
+def test_pdf_has_the_web_links(pdf_doc: pymupdf.Document) -> None:
+    import pymupdf  # noqa: PLC0415 - see conftest.py
+
+    uris = [
+        lk["uri"]
+        for page in pdf_doc
+        for lk in page.get_links()
+        if lk["kind"] == pymupdf.LINK_URI
+    ]
+    assert len(uris) >= 4
+    assert not [u for u in uris if u.lower().startswith("file:")]
+    joined = " ".join(uris)
+    assert "attachments.f95zone.to" in joined  # shadow
+    assert "f95zone.to/threads/town-of-magic-more-celica" in joined  # Fantasmic
+    assert common.SITE_URL in uris
+    assert common.project()["project"]["release_base_url"].rsplit("/tag", 1)[0] in uris
+    assert common.asset_url("walkthrough", common.zip_name("walkthrough")) in uris
+    assert common.asset_url("mclg", common.zip_name("mclg")) in uris
+    assert not [u for u in uris if u.endswith(".pdf") and "Walkthrough" in u]
+
+
+@pytest.fixture(scope="module")
+def print_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    out = tmp_path_factory.mktemp("print") / "print"
+    make_pdf.build_print_site(out)
+    return out
+
+
+def test_every_internal_link_of_the_print_page_is_in_the_pdf(
+    print_dir: Path, pdf_doc: pymupdf.Document
+) -> None:
+    import re  # noqa: PLC0415
+
+    html = (print_dir / "print.html").read_text(encoding="utf-8")
+    anchors = len(re.findall(r'href="#', html))
+    assert not re.findall(r'href="(?:\./)?index\.html', html)
+    internal, bad, _ = make_pdf.count_links(pdf_doc)
+    assert internal >= anchors
+    assert bad == 0
+
+
+def test_bookmarks_include_the_closing_chapter(pdf_doc: pymupdf.Document) -> None:
+    toc = pdf_doc.get_toc()
+    assert len(toc) > 100
+    titles = [t for lvl, t, _ in toc if lvl == 1]
+    assert "Downloads & credits" in titles
+    assert titles[-1] == "Downloads & credits"
+
+
+def test_links_are_visible_in_print(print_dir: Path, browser: Browser) -> None:
+    page = browser.new_page()
+    page.goto((print_dir / "print.html").as_uri(), wait_until="load")
+    page.emulate_media(media="print")
+    style = page.evaluate(
+        """() => {
+        const a = document.querySelector('section.sec p a[href^="#"]');
+        const p = a.closest('p');
+        const s = getComputedStyle(a);
+        return {link: s.color, text: getComputedStyle(p).color,
+                line: s.textDecorationLine + ' ' + s.textDecorationStyle,
+                border: s.borderBottomStyle};
+    }"""
+    )
+    page.close()
+    assert style["link"] != style["text"]
+    assert "underline" in style["line"] or style["border"] != "none"

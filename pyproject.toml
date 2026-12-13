@@ -65,11 +65,12 @@ testpaths = ["mods", "walkthrough"]
 markers = [
     "game: boots the real game (needs TOM_GAME_DIR or mods/mclg/tests/local.toml)",
     "pdf: builds the PDF (needs Chromium)",
+    "package: unzips the walkthrough zip and opens it from file:// (needs Chromium)",
     "site: opens the built pages in a browser (needs Chromium)",
 ]
 # Parallel by default; tests of one xdist_group run in one worker (loadgroup). A -m on
 # the command line replaces the marker filter below, e.g. `pytest -m site`.
-addopts = "-n auto --maxprocesses 6 --dist loadgroup -m 'not game and not pdf and not site'"
+addopts = "-n auto --maxprocesses 6 --dist loadgroup -m 'not game and not pdf and not site and not package'"
 
 [tool.mypy]
 strict = true
