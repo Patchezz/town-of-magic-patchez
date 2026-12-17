@@ -147,6 +147,13 @@ init 999 python:
             renpy.show_screen("preferences")
             renpy.pause(0.3)
             out["button_after_preferences"] = renpy.get_screen("mclg_menu_button") is not None
+            renpy.screenshot(_os.path.join(base, "zz_shot_menu.png"))
+            # the same menu without the button: a picture diff finds the button's box
+            config.interact_callbacks.remove(mclg_interact)
+            renpy.hide_screen("mclg_menu_button")
+            renpy.pause(0.3)
+            renpy.screenshot(_os.path.join(base, "zz_shot_menu_plain.png"))
+            config.interact_callbacks.append(mclg_interact)
             renpy.hide_screen("preferences")
             renpy.hide_screen("mclg_menu_button")
             renpy.show_screen("mclg_menu")

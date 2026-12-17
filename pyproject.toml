@@ -29,6 +29,8 @@ tom-package = "townofmagic.release.package:main"
 tom-release = "townofmagic.release.release:main"
 tom-verify = "townofmagic.verify:main"
 tom-lust = "townofmagic.mclg.lust:main"
+tom-mclg-shots = "townofmagic.mclg.shots:main"
+tom-gamecheck = "townofmagic.walkthrough.gamecheck:main"
 
 [dependency-groups]
 dev = [

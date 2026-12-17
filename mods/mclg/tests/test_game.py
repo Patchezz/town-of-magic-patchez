@@ -308,11 +308,16 @@ def test_mod_screens_render_and_the_button_appears(
     assert s["menu_shown"]
     assert s["button_after_menu"]
     assert s["lust_after_toggles"] is True
-    shot = sandbox / "zz_test_screen.png"
-    if shot.exists():  # for a human to look at (work/ is gitignored); not asserted
-        out = HERE.parents[2] / "work" / "last-menu-screenshot.png"
-        out.parent.mkdir(exist_ok=True)
-        shutil.copy(shot, out)
+    shots = {  # for a human to look at (work/ is gitignored) and for tom-mclg-shots
+        "zz_test_screen.png": "last-menu-screenshot.png",
+        "zz_shot_menu.png": "shot-menu.png",
+        "zz_shot_menu_plain.png": "shot-menu-plain.png",
+    }
+    for name, target in shots.items():
+        if (sandbox / name).exists():
+            out = HERE.parents[2] / "work" / target
+            out.parent.mkdir(exist_ok=True)
+            shutil.copy(sandbox / name, out)
 
 
 def test_right_click_menu_gets_the_button_and_the_button_opens_the_page(

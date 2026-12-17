@@ -5,6 +5,8 @@
 Runs `tom-update` (unpack, decompile, extract, data snapshot), then writes
 `work/newversion-<version>.md` with what you still have to do:
 
+* a health check of the new scripts (hidden or machine-built code, vanished labels,
+  loose files: the developer has broken and obscured things before; see gamecheck.py);
 * every row the new version added, changed or removed (against the previous snapshot);
 * new enemies, locations and shops that no guide page mentions yet;
 * the build check (links to things the new version renamed or removed);
@@ -20,7 +22,7 @@ import sys
 from pathlib import Path
 
 from townofmagic.paths import GENERATED, GUIDE, ROOT, VERSIONS
-from townofmagic.walkthrough import changes, trace, update, yamlio
+from townofmagic.walkthrough import changes, gamecheck, trace, update, yamlio
 from townofmagic.walkthrough.models import SNAPSHOT_FIELDS, Obj
 
 NEEDS_TEXT = ("enemies", "locations", "shops")
@@ -162,6 +164,15 @@ def main(argv: list[str] | None = None) -> int:
     tables = load_tables()
     res = changes.compute(VERSIONS, tables, skip=new).get(old)
     report = [f"# New game version: {old} -> {new}", ""]
+    scan = gamecheck.Scan(a.work, a.game, gamecheck.previous_profile(new))
+    findings = gamecheck.run(scan)
+    gamecheck.save_profile(new, scan)
+    report += [
+        "## 0. Game health (read first; the developer has broken mods before)",
+        "",
+        *gamecheck.render(findings),
+        "",
+    ]
     if res is None:
         report.append(
             f"Nothing to compare: the data was already at {old} (or has no snapshot). "
@@ -206,6 +217,7 @@ def main(argv: list[str] | None = None) -> int:
         "",
         "## Next",
         "",
+        "0. Any BAD in section 0: stop and find out why before trusting this version.",
         "1. Write the guide text for section 2 (`walkthrough/content/`).",
         "2. Read the changed rows in section 1 on the site (Highlight changes since).",
         "3. Fix the MCLG patch for every MISSING target, then `uv run tom-verify`.",
