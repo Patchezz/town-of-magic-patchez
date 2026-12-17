@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any
 lazy from collections.abc import Sequence
 
+from townofmagic.mclg import lust
 from townofmagic.mclg.sim import Env, fmt, has_expr, run_item_block
 
 MISSING, UNDEFINED = "<missing>", "<undefined>"
@@ -259,6 +260,94 @@ def build_from_reference(game: Path, ref: Path) -> list[Target]:
     ]
 
 
+# --- targets derived from the game itself (rules, not a reference port) ---------------
+#
+# These are recomputed from the game's scripts every time, also with --from-snapshot,
+# so a game update that adds or removes an attack shows up as a changed snapshot.
+
+DERIVED_KINDS = ("reward_shared", "extra_value", "lust")
+SHARED_REWARD_RX = re.compile(r"^\s*(e_\w+)\.reward\s*=\s*(e_\w+)\.reward\s*$")
+
+# (enemy, key of its extra dict, new value): Fantasmic lowered Glace's HP on purpose
+EXTRA_VALUES = (("e_icearmorglace", "maxhp_multi", "1.1"),)
+
+
+def shared_reward_targets(text: str, targets: list[Target]) -> list[Target]:
+    """Colour variants that reuse a changed enemy's reward list (`e_slime_B.reward =
+    e_slime_A.reward`) get the same change, as in the original mod, which edited the
+    file."""
+    base = {t["object"]: t for t in targets if t["kind"] == "reward"}
+    alias = {
+        m.group(1): m.group(2)
+        for ln in text.split("\n")
+        if (m := SHARED_REWARD_RX.match(ln))
+    }
+    out: list[Target] = []
+    for name in sorted(alias):
+        src = alias[name]
+        while src in alias:  # chains: low = high, high = base
+            src = alias[src]
+        if src in base and name not in base:
+            out.append(
+                {
+                    "kind": "reward_shared",
+                    "object": name,
+                    "attribute": "reward",
+                    "source": src,
+                    "original": base[src]["original"],
+                    "expected": base[src]["expected"],
+                    "game": True,
+                }
+            )
+    return out
+
+
+def extra_value_targets(text: str) -> list[Target]:
+    out: list[Target] = []
+    for enemy, key, new in EXTRA_VALUES:
+        m = re.search(
+            rf"^\s*{enemy}\.extra\s*=\s*\{{.*?\"{key}\"\s*:\s*([-\d.]+)",
+            text,
+            re.MULTILINE,
+        )
+        out.append(
+            {
+                "kind": "extra_value",
+                "object": enemy,
+                "attribute": f"extra[{key}]",
+                "original": m.group(1) if m else MISSING,
+                "expected": new,
+                "game": True,
+            }
+        )
+    return out
+
+
+def lust_targets(game: Path) -> list[Target]:
+    """Every enemy attack with the lust field (see townofmagic.mclg.lust)."""
+    out: list[Target] = []
+    for (enemy, attack), values in sorted(lust.grouped(lust.scan(game)).items()):
+        out.append(
+            {
+                "kind": "lust",
+                "object": enemy,
+                "attribute": attack,
+                "original": ",".join(values),
+                "expected": ",".join(lust.scaled(v) for v in values),
+                "game": True,
+            }
+        )
+    return out
+
+
+def derived_targets(game: Path, targets: list[Target], text: str) -> list[Target]:
+    return [
+        *shared_reward_targets(text, targets),
+        *extra_value_targets(text),
+        *lust_targets(game),
+    ]
+
+
 # --- targets refreshed from a newer game ------------------------------------------
 
 
@@ -286,13 +375,18 @@ def refresh_target(old_t: Target, game: Path, text: str) -> Target:
 
 
 def build(game: Path, ref: Path | None, old: Snapshot | None) -> Snapshot:
+    text = all_text(game)
     if old is None:
         assert ref is not None
-        return {"game_version": "0.77.5", "targets": build_from_reference(game, ref)}
-    text = all_text(game)
+        targets = build_from_reference(game, ref)
+        version = "0.77.5"
+    else:
+        kept = [t for t in old["targets"] if t["kind"] not in DERIVED_KINDS]
+        targets = [refresh_target(t, game, text) for t in kept]
+        version = old.get("game_version", "0.77.5")
     return {
-        "game_version": old.get("game_version", "0.77.5"),
-        "targets": [refresh_target(t, game, text) for t in old["targets"]],
+        "game_version": version,
+        "targets": [*targets, *derived_targets(game, targets, text)],
     }
 
 
@@ -341,6 +435,11 @@ def main(argv: list[str] | None = None) -> int:
     print(f"wrote {a.out} ({len(snap['targets'])} targets)")
     for t in bad:
         print(f"MISSING in this game: {t['kind']} {t['object']}.{t['attribute']}")
+    if (
+        old
+    ):  # attacks that gained, lost or changed the lust field since the old snapshot
+        for ln in lust.compare(lust.grouped(lust.scan(a.game)), lust.snapshot_set(old)):
+            print(f"LUST {ln}")
     return 1 if bad else 0
 
 

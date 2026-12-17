@@ -138,17 +138,22 @@ def offline_files(site: Path) -> dict[str, Path | bytes]:
     }
 
 
+def mclg_files() -> dict[str, Path | bytes]:
+    """What the MCLG zip holds: the patch folder, its README and the credits."""
+    files: dict[str, Path | bytes] = {"CREDITS.md": ROOT / "CREDITS.md"}
+    files |= tree(ROOT / "mods" / "mclg" / "game", "game/")
+    files["README.md"] = ROOT / "mods" / "mclg" / "README.md"
+    return files
+
+
 def package(component: str, *, with_pdf: bool = True) -> list[Path]:
     comp = common.project()["components"][component]
     version = common.version_string(component)
     out = ROOT / "dist" / f"TownOfMagic-{comp['package_name']}-{version}.zip"
     out.parent.mkdir(parents=True, exist_ok=True)  # CI checkouts have no dist/
-    files: dict[str, Path | bytes] = {"CREDITS.md": ROOT / "CREDITS.md"}
     made = [out]
     if component == "mclg":
-        files |= tree(ROOT / "mods" / "mclg" / "game", "game/")
-        files["README.md"] = ROOT / "mods" / "mclg" / "README.md"
-        write_zip(out, files)
+        write_zip(out, mclg_files())
     elif component == "walkthrough":
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp) / "public"

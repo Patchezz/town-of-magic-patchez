@@ -43,7 +43,8 @@ the README header, the site footer and every release note.
 | PDF | `src/townofmagic/walkthrough/pdf.py` |
 | Game extraction | `src/townofmagic/walkthrough/` (`extract.py`, `extract_images.py`, `rpa.py`, `gamedata.py`) |
 | Releases, host settings | `src/townofmagic/release/`, `project.toml` (only `release_base_url` is host-specific) |
-| MCLG mod | `mods/mclg/game/zz_mclg_patch.rpy`, `mod.toml`, `UNPATCHED.md`, `README.md` (new game version steps), `tests/` |
+| MCLG mod | `mods/mclg/game/zz_mclg_patch.rpy` (switches, sync, menu button), `mod.toml`, `UNPATCHED.md`, `README.md` (switches, new game version steps), `tests/` |
+| MCLG targets, lust-attack scanner | `src/townofmagic/mclg/snapshot.py`, `lust.py` (`uv run tom-lust --game <decompiled dir>`) |
 | Tests | `walkthrough/tests/` (`test_site_browser.py` = Playwright; shared builds in `conftest.py`) |
 | CI | `.github/workflows/tests.yml` (gate), `publish.yml` (releases + Pages, all-or-nothing) |
 
@@ -68,9 +69,13 @@ the README header, the site footer and every release note.
   `mods/mclg/mod.toml`); tags `walkthrough/v0.77.5-r1`, `mclg/v0.77.5-r1`. A broken
   release is fixed by bumping N. `pyproject.toml`'s version follows the walkthrough's game
   version (PEP 440 cannot hold per-component revisions).
+- A component whose release would be identical to its last one (same files apart from the
+  revision number; `release/fingerprint.py`, stored in the tag) is not released and not bumped;
+  `--force` overrides, a new `--game-version` is always released.
 - Work happens on a local `dev` branch. `main` gets exactly one commit per release,
   written by `uv run tom-release <components> [--bump | --game-version X]` (a snapshot
-  of dev). Push `main` and the new tags together: `git push --atomic origin main <tags>`.
+  of dev); it first runs `tom-verify` on the tree unless that tree already passed (`--skip-verify` to
+  skip), so the push hook does not rerun the slow tests. Push `main` and the new tags together: `git push --atomic origin main <tags>`.
   `publish.yml` then tests, packages every tagged component, and creates their releases
   only if all of them succeeded (never one alone); Pages deploys once the repo is public.
 
@@ -83,7 +88,8 @@ the README header, the site footer and every release note.
    targets re-read from the new scripts (`MISSING` = patch must change; it writes the new
    `game-<version>-targets.json`). It commits and releases nothing.
 2. Write guide text for the report's gaps; review the "changes since" lists on the site.
-3. MCLG: fix the patch for every `MISSING` target, point `FIXTURE` in
+3. MCLG: fix the patch for every `MISSING` target (the report also lists the enemy attacks the
+   lust rule now hits: check they make sense), point `FIXTURE` in
    `mods/mclg/tests/conftest.py` at the new file, `tom-verify` with the game tier.
 4. `uv run tom-release walkthrough mclg --game-version <new>`.
 

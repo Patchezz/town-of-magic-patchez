@@ -1323,6 +1323,264 @@
    "original": "",
    "expected": "no-op in 0.77.5: flag_chlist_has() always returns False",
    "game": false
+  },
+  {
+   "kind": "reward_shared",
+   "object": "e_cyclopus_B",
+   "attribute": "reward",
+   "source": "e_cyclopus_A",
+   "original": "[(i_coin, 30), (i_xp, 450), (i_sp, 30)]",
+   "expected": "[(i_coin, 45.0), (i_xp, 675.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward_shared",
+   "object": "e_cyclopus_C",
+   "attribute": "reward",
+   "source": "e_cyclopus_A",
+   "original": "[(i_coin, 30), (i_xp, 450), (i_sp, 30)]",
+   "expected": "[(i_coin, 45.0), (i_xp, 675.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward_shared",
+   "object": "e_darkfairy_B",
+   "attribute": "reward",
+   "source": "e_darkfairy_A",
+   "original": "[(i_coin, 30), (i_xp, 375), (i_sp, 30)]",
+   "expected": "[(i_coin, 45.0), (i_xp, 562.5), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward_shared",
+   "object": "e_darkknight_B",
+   "attribute": "reward",
+   "source": "e_darkknight_A",
+   "original": "[(i_coin, 70), (i_xp, 1050), (i_sp, 30)]",
+   "expected": "[(i_coin, 105.0), (i_xp, 1575.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward_shared",
+   "object": "e_fireray_B",
+   "attribute": "reward",
+   "source": "e_fireray_A",
+   "original": "[(i_coin, 30), (i_xp, 300), (i_sp, 30)]",
+   "expected": "[(i_coin, 45.0), (i_xp, 450.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward_shared",
+   "object": "e_manastalker_B",
+   "attribute": "reward",
+   "source": "e_manastalker_A",
+   "original": "[(i_coin, 100), (i_xp, 900), (i_sp, 30)]",
+   "expected": "[(i_coin, 150.0), (i_xp, 1350.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward_shared",
+   "object": "e_rockspitter_B",
+   "attribute": "reward",
+   "source": "e_rockspitter_A",
+   "original": "[(i_coin, 25), (i_xp, 150), (i_sp, 30)]",
+   "expected": "[(i_coin, 37.5), (i_xp, 225.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward_shared",
+   "object": "e_rockspitter_C",
+   "attribute": "reward",
+   "source": "e_rockspitter_A",
+   "original": "[(i_coin, 25), (i_xp, 150), (i_sp, 30)]",
+   "expected": "[(i_coin, 37.5), (i_xp, 225.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward_shared",
+   "object": "e_slime_B",
+   "attribute": "reward",
+   "source": "e_slime_A",
+   "original": "[(i_coin, 8), (i_xp, 60), (i_sp, 30)]",
+   "expected": "[(i_coin, 12.0), (i_xp, 90.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "reward_shared",
+   "object": "e_slime_C",
+   "attribute": "reward",
+   "source": "e_slime_A",
+   "original": "[(i_coin, 8), (i_xp, 60), (i_sp, 30)]",
+   "expected": "[(i_coin, 12.0), (i_xp, 90.0), (i_sp, 45.0)]",
+   "game": true
+  },
+  {
+   "kind": "extra_value",
+   "object": "e_icearmorglace",
+   "attribute": "extra[maxhp_multi]",
+   "original": "1.5",
+   "expected": "1.1",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_anubis_A",
+   "attribute": "_fuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_cellshroom_A",
+   "attribute": "_cagefuck",
+   "original": "20.0",
+   "expected": "40.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_cozzy",
+   "attribute": "_grab_chairsit_hug_fuck",
+   "original": "20.0",
+   "expected": "40.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_cozzy",
+   "attribute": "_grab_chairsit_legsup_fuck",
+   "original": "20.0",
+   "expected": "40.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_darkcape_A",
+   "attribute": "_fuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_darkknight_A",
+   "attribute": "_fuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_demongluttony",
+   "attribute": "_tentaclefuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_demongreed",
+   "attribute": "_fuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_demonlust",
+   "attribute": "_force_cunnilingus",
+   "original": "15.5",
+   "expected": "31.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_demonpride",
+   "attribute": "_fuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_demonwrath",
+   "attribute": "_facefuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_grimmerock_A",
+   "attribute": "_fuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_icegolem_A",
+   "attribute": "_fuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_liam",
+   "attribute": "_blowjob",
+   "original": "25.0",
+   "expected": "50.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_liam",
+   "attribute": "_invisifap",
+   "original": "20.0,20.0",
+   "expected": "40.0,40.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_liam",
+   "attribute": "_invisimolest",
+   "original": "15.0,15.0",
+   "expected": "30.0,30.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_mastercyclopus",
+   "attribute": "_pussy_raiselegsfuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_spider_A",
+   "attribute": "_pussy_fuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_undead_A",
+   "attribute": "_fuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
+  },
+  {
+   "kind": "lust",
+   "object": "e_voidgazer_A",
+   "attribute": "_fuck",
+   "original": "10.0",
+   "expected": "20.0",
+   "game": true
   }
  ]
 }

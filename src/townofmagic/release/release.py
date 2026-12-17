@@ -6,8 +6,14 @@ tree is exactly dev's, with the previous release as its parent, and tags it:
 
     uv run tom-release walkthrough mclg            # release the current versions
     uv run tom-release mclg --bump                 # 0.77.5-r1 -> -r2
+    (the tree is verified with `tom-verify` first unless it already passed, so the
+    push hook can skip its slow tests; `--skip-verify` turns that off)
     uv run tom-release walkthrough mclg --game-version 0.78.0   # -> 0.78.0-r1
     (a walkthrough --game-version also sets pyproject.toml and uv.lock)
+
+A component whose release would be identical to its previous one (same files, apart from
+the revision number, see release/fingerprint.py) is skipped, and nothing is bumped:
+`--force` releases it anyway. A new `--game-version` is always released.
 
 Tag: <component>/v<game_version>-r<N>. Publish with
 `git push --atomic origin main <tags>`: the publish workflow then releases all tagged
@@ -22,7 +28,7 @@ lazy from pathlib import Path
 
 from townofmagic import verified
 from townofmagic.paths import ROOT
-from townofmagic.release import common
+from townofmagic.release import common, fingerprint
 
 WORK_BRANCH = "dev"
 RELEASE_BRANCH = "main"
@@ -75,6 +81,55 @@ def snapshot_release(
     return sha, created
 
 
+def skip_identical(
+    components: list[str], game_version: str | None
+) -> tuple[list[str], dict[str, str]]:
+    """(components that changed since their last release, their fingerprints).
+
+    A component that would ship the same files as its previous release is reported and
+    dropped. A component with no usable earlier fingerprint, or one that moves to a new
+    game version, is kept (and, for the latter, fingerprinted after the bump).
+    """
+    keep: list[str] = []
+    fps: dict[str, str] = {}
+    for c in components:
+        if game_version and common.read_version(c)["game_version"] != game_version:
+            keep.append(c)
+            continue
+        fp = fingerprint.current(c)
+        prev = fingerprint.previous(c)
+        if prev is not None and prev[1] == fp:
+            print(
+                f"{c}: identical to {prev[0]} apart from the revision number; "
+                "nothing to release (--force to release it anyway)."
+            )
+            continue
+        if prev is not None and prev[1] is None:
+            print(f"{c}: no fingerprint recorded for {prev[0]}; releasing.")
+        keep.append(c)
+        fps[c] = fp
+    return keep, fps
+
+
+def ensure_verified() -> None:
+    """The tree being released must have passed the full `tom-verify`.
+
+    Verifying here (once, after any bump) records the tree, so the pre-push hook can
+    skip its slow local tests instead of running them on every push.
+    """
+    tree = git("rev-parse", "HEAD^{tree}")
+    if tree in verified.trees():
+        return
+    print("This tree has not passed tom-verify yet; running it before tagging ...")
+    done = subprocess.run(["uv", "run", "tom-verify"], cwd=ROOT, check=False)
+    if done.returncode:
+        raise GitError(
+            "tom-verify failed: nothing was tagged. Fix it and release again."
+        )
+    if tree not in verified.trees():
+        raise GitError("tom-verify passed but the tree was not recorded (dirty tree?).")
+
+
 def bump(component: str, bump_rev: bool, game_version: str | None) -> list[str]:
     """Rewrite a component's version file (and pyproject for the guide); return the
     changed paths."""
@@ -109,6 +164,16 @@ def main() -> int:
     ap.add_argument("components", nargs="+", choices=common.component_ids())
     ap.add_argument("--bump", action="store_true", help="revision + 1")
     ap.add_argument("--game-version", help="new game version; revision resets to 1")
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="release even if the files are identical to the previous release",
+    )
+    ap.add_argument(
+        "--skip-verify",
+        action="store_true",
+        help="do not run tom-verify first (the push hook then runs the slow tests)",
+    )
     a = ap.parse_args()
     if a.bump and a.game_version:
         ap.error("use --bump or --game-version, not both")
@@ -117,25 +182,37 @@ def main() -> int:
             sys.exit(f"Release from the `{WORK_BRANCH}` branch.")
         if git("status", "--porcelain"):
             sys.exit("Working tree is not clean. Commit or stash first.")
+        components: list[str] = list(a.components)
+        fps: dict[str, str] = {}
+        if not a.force:
+            components, fps = skip_identical(components, a.game_version)
+            if not components:
+                print("Nothing changed since the last releases: no release made.")
+                return 0
         if a.bump or a.game_version:
             before = git("rev-parse", "HEAD^{tree}")
-            files = [f for c in a.components for f in bump(c, a.bump, a.game_version)]
+            files = [f for c in components for f in bump(c, a.bump, a.game_version)]
             git("add", *files)
-            names = ", ".join(f"{c} {common.version_string(c)}" for c in a.components)
+            names = ", ".join(f"{c} {common.version_string(c)}" for c in components)
             git("commit", "-m", f"Release {names}")
             after = git("rev-parse", "HEAD^{tree}")
             if verified.carry_over(before, after, files):
                 print(
                     "Version bump of a verified tree: push hooks may skip local tests."
                 )
+        if not a.skip_verify:
+            ensure_verified()
         cfg = common.project()
         parts = [
             (cfg["components"][c]["title"], common.version_string(c))
-            for c in a.components
+            for c in components
         ]
+        for c in components:  # not known yet: --force, or a new game version
+            if c not in fps:
+                fps[c] = fingerprint.current(c)
         tags = [
-            (common.tag_name(c), f"{title} {version}")
-            for c, (title, version) in zip(a.components, parts, strict=True)
+            (common.tag_name(c), fingerprint.tag_message(title, version, fps[c]))
+            for c, (title, version) in zip(components, parts, strict=True)
         ]
         sha, created = snapshot_release(
             release_title(cfg["project"]["game"], parts), tags

@@ -107,3 +107,43 @@ def test_bump_with_other_changes_or_unverified_base_is_not_carried(
     commit(repo, "f.txt", "sneaky")
     assert not verified.carry_over(before, tree(repo), ["version.toml"])
     assert tree(repo) not in verified.trees()
+
+
+def test_release_verifies_an_unverified_tree_and_stops_on_failure(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen: list[list[str]] = []
+    recorded: set[str] = set()
+
+    class Done:
+        returncode = 0
+
+    def fake_run(cmd: list[str], **_kw: object) -> Done:
+        seen.append(cmd)
+        recorded.add("T1")
+        return Done()
+
+    def fake_git(*_args: str, **_kw: object) -> str:
+        return "T1"
+
+    def fake_trees() -> set[str]:
+        return set(recorded)
+
+    monkeypatch.setattr(release, "git", fake_git)
+    monkeypatch.setattr(verified, "trees", fake_trees)
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    release.ensure_verified()
+    assert seen == [["uv", "run", "tom-verify"]]
+    seen.clear()
+    release.ensure_verified()  # now listed: nothing runs
+    assert seen == []
+
+    recorded.clear()
+    Done.returncode = 1
+
+    def failing_run(cmd: list[str], **_kw: object) -> Done:
+        return Done()
+
+    monkeypatch.setattr(subprocess, "run", failing_run)
+    with pytest.raises(release.GitError, match="nothing was tagged"):
+        release.ensure_verified()

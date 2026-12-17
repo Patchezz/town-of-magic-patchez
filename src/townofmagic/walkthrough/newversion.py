@@ -94,6 +94,12 @@ def run_tool(*args: str) -> str:
     return (done.stdout + done.stderr).strip()
 
 
+LUST_HEADING = (
+    'Enemy attacks the "enemies climax faster" rule hits '
+    "(`uv run tom-lust --game <dir>` lists them):"
+)
+
+
 def mclg_report(work: Path, old: str, new: str) -> list[str]:
     """Re-read the MCLG targets from the new scripts; list the ones that vanished."""
     older = MCLG_FIXTURES / f"game-{old}-targets.json"
@@ -111,15 +117,24 @@ def mclg_report(work: Path, old: str, new: str) -> list[str]:
         "--game-version",
         new,
     )
-    return [
+    lines = text.splitlines()
+    lust = [ln for ln in lines if ln.startswith("LUST ")]
+    rest = [ln for ln in lines if not ln.startswith("LUST ")]
+    report = [
         (
             f"Wrote `{out.relative_to(ROOT)}`. Then point FIXTURE in "
             "`mods/mclg/tests/conftest.py` at it."
         ),
         "```",
-        *text.splitlines()[-12:],
+        *rest[-30:],
         "```",
+        "",
+        LUST_HEADING,
+        "",
     ]
+    if lust:
+        return [*report, "```", *lust, "```"]
+    return [*report, "Same attacks as in the previous version."]
 
 
 def main(argv: list[str] | None = None) -> int:

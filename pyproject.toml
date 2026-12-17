@@ -28,6 +28,7 @@ tom-extract = "townofmagic.walkthrough.extract:main"
 tom-package = "townofmagic.release.package:main"
 tom-release = "townofmagic.release.release:main"
 tom-verify = "townofmagic.verify:main"
+tom-lust = "townofmagic.mclg.lust:main"
 
 [dependency-groups]
 dev = [
